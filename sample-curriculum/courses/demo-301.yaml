@@ -14,16 +14,19 @@ prerequisites:
 prerequisite_skills:
   - Symmetric matrices and quadratic form gradients
   - Expectation, variance, and Jensen's inequality
-motivation: Training a model is almost always solving an optimization problem. Convex
-  optimization gives you exact optimality guarantees, duality intuition, and a principled
-  lens for gradient descent.
+motivation: >-
+  Training a model is almost always solving an optimization problem. Convex
+  optimization gives you exact optimality guarantees, duality intuition, and a
+  principled lens for gradient descent.
 aims:
   - Recognize convex sets and convex functions on sight.
-  - Understand KKT conditions and convergence rates of gradient descent on smooth
-    convex objectives.
+  - >-
+    Understand KKT conditions and convergence rates of gradient descent on
+    smooth convex objectives.
 learning_outcomes:
-  - Test convexity using first- and second-order conditions ($\nabla^2 f(x) \succeq
-    0$).
+  - >-
+    Test convexity using first- and second-order conditions ($\nabla^2 f(x)
+    \succeq 0$).
   - Derive the optimal step size for gradient descent on $L$-smooth objectives.
 primary_resources:
   - resource_id: boyd_vandenberghe
@@ -53,7 +56,8 @@ weeks:
         videos: []
         exercises:
           - type: book_exercise_set
-            ref: Boyd & Vandenberghe, Chapter 2 exercises (selected set-convexity
+            ref: >-
+              Boyd & Vandenberghe, Chapter 2 exercises (selected set-convexity
               proofs)
         checkpoint: Prove that the intersection of any family of convex sets is convex.
       - id: demo-301-w01-l2
@@ -66,10 +70,13 @@ weeks:
         videos: []
         exercises:
           - type: self_check_derivation
-            ref: Show that $f(x) = \frac{1}{2} x^T Q x + b^T x + c$ is convex iff
+            ref: >-
+              Show that $f(x) = \frac{1}{2} x^T Q x + b^T x + c$ is convex iff
               $Q \succeq 0$.
-        checkpoint: State the first-order convexity condition $$f(y) \ge f(x) + \nabla
-          f(x)^T (y - x)$$ and explain why any stationary point is globally optimal.
+        checkpoint: >-
+          State the first-order convexity condition $$f(y) \ge f(x) + \nabla
+          f(x)^T (y - x)$$ and explain why any stationary point is globally
+          optimal.
   - week: 2
     theme: Duality & Gradient Descent
     estimated_hours: 8
@@ -79,7 +86,9 @@ weeks:
         estimated_hours: 4
         readings:
           - resource_id: boyd_vandenberghe
-            sections: Chapter 5.1-5.5 (Lagrange dual function and KKT optimality conditions)
+            sections: >-
+              Chapter 5.1-5.5 (Lagrange dual function and KKT optimality
+              conditions)
         optional_open_courses:
           - resource_id: stanford_ee364a
             optional: true
@@ -87,8 +96,11 @@ weeks:
         videos: []
         exercises:
           - type: book_exercise_set
-            ref: Boyd & Vandenberghe, Chapter 5 exercises (compute dual of ridge regression)
-        checkpoint: List all four KKT conditions and explain complementary slackness
+            ref: >-
+              Boyd & Vandenberghe, Chapter 5 exercises (compute dual of ridge
+              regression)
+        checkpoint: >-
+          List all four KKT conditions and explain complementary slackness
           intuitively.
       - id: demo-301-w02-l2
         title: Gradient Descent & Smoothness
@@ -100,12 +112,15 @@ weeks:
         videos: []
         exercises:
           - type: coding_optional
-            ref: Implement gradient descent with fixed step size $\eta = 1/L$ on a
-              quadratic bowl and compare convergence for different condition numbers
-              $\kappa$.
-        checkpoint: Derive the descent lemma update rule and explain why ill-conditioning
+            ref: >-
+              Implement gradient descent with fixed step size $\eta = 1/L$ on a
+              quadratic bowl and compare convergence for different condition
+              numbers $\kappa$.
+        checkpoint: >-
+          Derive the descent lemma update rule and explain why ill-conditioning
           slows gradient descent.
 capstone:
   title: Ridge Regression Optimization Report
-  deliverable: A short write-up comparing the closed-form normal equations with gradient
+  deliverable: >-
+    A short write-up comparing the closed-form normal equations with gradient
     descent on a synthetic ill-conditioned dataset.

@@ -12,18 +12,24 @@ prerequisites: []
 prerequisite_skills:
   - High-school algebra and basic set notation
   - Comfort with summation notation and functions
-motivation: Every modern machine learning paper is written in the language of vector
-  spaces, linear maps, and short proofs. This course builds proof fluency alongside
-  geometric and algebraic intuition for linear algebra.
+motivation: >-
+  Every modern machine learning paper is written in the language of vector
+  spaces, linear maps, and short proofs. This course builds proof fluency
+  alongside geometric and algebraic intuition for linear algebra.
 aims:
-  - Write clear direct, contrapositive, contradiction, and induction proofs without
-    notes.
-  - Master finite-dimensional vector spaces, subspaces, eigenvalues, and symmetric
-    matrices.
+  - >-
+    Write clear direct, contrapositive, contradiction, and induction proofs
+    without notes.
+  - >-
+    Master finite-dimensional vector spaces, subspaces, eigenvalues, and
+    symmetric matrices.
 learning_outcomes:
-  - Prove core statements about subspaces, span, linear independence, and dimension.
-  - Compute and interpret gradients of quadratic forms such as $\nabla_x (x^T A x)
-    = (A + A^T)x$.
+  - >-
+    Prove core statements about subspaces, span, linear independence, and
+    dimension.
+  - >-
+    Compute and interpret gradients of quadratic forms such as $\nabla_x (x^T A
+    x) = (A + A^T)x$.
   - Diagonalize real symmetric matrices via the spectral theorem.
 primary_resources:
   - resource_id: axler_ladr4
@@ -53,8 +59,9 @@ weeks:
         exercises:
           - type: book_exercise_set
             ref: Hammack Book of Proof, 6-8 odd exercises across Ch. 4-6
-        checkpoint: Prove $\sqrt{2}$ is irrational and prove $n^2$ even $\implies
-          n$ even via contrapositive without notes.
+        checkpoint: >-
+          Prove $\sqrt{2}$ is irrational and prove $n^2$ even $\implies n$ even
+          via contrapositive without notes.
       - id: demo-101-w01-l2
         title: Mathematical Induction & Vector Space Axioms
         estimated_hours: 2.5
@@ -62,8 +69,9 @@ weeks:
           - resource_id: hammack_proof
             sections: Chapter 10 (Induction)
           - resource_id: axler_ladr4
-            sections: 'Chapter 1: 1A $\mathbb{R}^n$ and $\mathbb{C}^n$, 1B Definition
-              of Vector Space'
+            sections: >-
+              Chapter 1: 1A $\mathbb{R}^n$ and $\mathbb{C}^n$, 1B Definition of
+              Vector Space
         optional_open_courses:
           - resource_id: mit_1806
             optional: true
@@ -75,7 +83,8 @@ weeks:
         exercises:
           - type: book_exercise_set
             ref: Axler LADR 4e, Exercises 1B
-        checkpoint: Verify whether $\mathbb{R}^2$ with non-standard scalar multiplication
+        checkpoint: >-
+          Verify whether $\mathbb{R}^2$ with non-standard scalar multiplication
           satisfies all 8 vector space axioms.
       - id: demo-101-w01-l3
         title: Subspaces, Sums & Direct Sums
@@ -92,9 +101,12 @@ weeks:
             optional: true
         exercises:
           - type: book_exercise_set
-            ref: Axler LADR 4e, Exercises 1C (subspace criteria and direct-sum proofs)
-        checkpoint: Prove that a subset $U \subseteq V$ is a subspace iff it contains
-          $0$ and is closed under addition and scalar multiplication.
+            ref: >-
+              Axler LADR 4e, Exercises 1C (subspace criteria and direct-sum
+              proofs)
+        checkpoint: >-
+          Prove that a subset $U \subseteq V$ is a subspace iff it contains $0$
+          and is closed under addition and scalar multiplication.
   - week: 2
     theme: Linear Maps, Quadratic Forms & Spectral Theorem
     estimated_hours: 8
@@ -104,8 +116,9 @@ weeks:
         estimated_hours: 3
         readings:
           - resource_id: axler_ladr4
-            sections: 'Chapter 3: 3A Vector Space of Linear Maps, 3B Null Spaces and
-              Ranges'
+            sections: >-
+              Chapter 3: 3A Vector Space of Linear Maps, 3B Null Spaces and
+              Ranges
         optional_open_courses:
           - resource_id: mit_1806
             optional: true
@@ -113,9 +126,11 @@ weeks:
         videos: []
         exercises:
           - type: self_check_derivation
-            ref: 'State and prove the Fundamental Theorem of Linear Maps: $$\dim V
-              = \dim \operatorname{null} T + \dim \operatorname{range} T$$'
-        checkpoint: Given a matrix $A \in \mathbb{R}^{3 \times 4}$ of rank $2$, determine
+            ref: >-
+              State and prove the Fundamental Theorem of Linear Maps: $$\dim V =
+              \dim \operatorname{null} T + \dim \operatorname{range} T$$
+        checkpoint: >-
+          Given a matrix $A \in \mathbb{R}^{3 \times 4}$ of rank $2$, determine
           $\dim \operatorname{null} A$ and explain why $T$ cannot be injective.
       - id: demo-101-w02-l2
         title: Quadratic Form Gradients & Matrix Symmetry
@@ -130,13 +145,16 @@ weeks:
             optional: true
         exercises:
           - type: self_check_derivation
-            ref: Derive $\frac{\partial}{\partial x}(x^T A x)$ and verify it simplifies
-              to $2Ax$ when $A = A^T$.
+            ref: >-
+              Derive $\frac{\partial}{\partial x}(x^T A x)$ and verify it
+              simplifies to $2Ax$ when $A = A^T$.
           - type: coding_optional
-            ref: Check your analytical gradient against finite differences in NumPy
+            ref: >-
+              Check your analytical gradient against finite differences in NumPy
               for 5 random symmetric matrices.
-        checkpoint: Prove that for any symmetric matrix $A \in \mathbb{R}^{n \times
-          n}$, eigenvectors corresponding to distinct eigenvalues are orthogonal.
+        checkpoint: >-
+          Prove that for any symmetric matrix $A \in \mathbb{R}^{n \times n}$,
+          eigenvectors corresponding to distinct eigenvalues are orthogonal.
       - id: demo-101-w02-l3
         title: The Real Spectral Theorem
         estimated_hours: 2.5
@@ -147,12 +165,15 @@ weeks:
         videos: []
         exercises:
           - type: book_exercise_set
-            ref: Axler LADR 4e, Exercises 7B (selected orthogonal diagonalization
+            ref: >-
+              Axler LADR 4e, Exercises 7B (selected orthogonal diagonalization
               problems)
-        checkpoint: Write out the spectral decomposition $$A = Q \Lambda Q^T$$ and
-          show how it determines positive definiteness from the sign of $\lambda_i$.
+        checkpoint: >-
+          Write out the spectral decomposition $$A = Q \Lambda Q^T$$ and show
+          how it determines positive definiteness from the sign of $\lambda_i$.
 capstone:
   title: Spectral Theorem & Quadratic Forms Summary Sheet
-  deliverable: A concise two-page handwritten proof sheet deriving the Rank-Nullity
-    Theorem, orthogonality of symmetric eigenvectors, and the gradient of a quadratic
-    form.
+  deliverable: >-
+    A concise two-page handwritten proof sheet deriving the Rank-Nullity
+    Theorem, orthogonality of symmetric eigenvectors, and the gradient of a
+    quadratic form.
