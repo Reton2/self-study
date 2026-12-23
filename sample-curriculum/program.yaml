@@ -4,7 +4,7 @@ program:
   description: >-
     A structured self-study syllabus covering proofs, linear algebra,
     probability, and convex optimization.
-  version: 1.0.0
+  version: 1.1.0
   updated: '2026-12-22'
   weekly_hour_target: 8
   taxonomies:
