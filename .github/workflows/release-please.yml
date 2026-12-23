@@ -1,0 +1,59 @@
+name: Release Programs
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      paths_released: ${{ steps.release.outputs.paths_released }}
+    steps:
+      - name: Run Release Please
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish-packages:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.releases_created == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        path: ${{ fromJson(needs.release-please.outputs.paths_released) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PROGRAM_PATH: ${{ matrix.path }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Package and upload program archive
+        run: |
+          set -euo pipefail
+
+          COMPONENT=$(jq -r --arg p "${PROGRAM_PATH}" '.packages[$p].component // $p' release-please-config.json)
+          VERSION=$(jq -r --arg p "${PROGRAM_PATH}" '.[$p]' .release-please-manifest.json)
+          TAG="${COMPONENT}-v${VERSION}"
+          ARCHIVE_PATH="${RUNNER_TEMP}/${TAG}.zip"
+
+          (
+            cd "${PROGRAM_PATH}"
+            zip -r "${ARCHIVE_PATH}" . -x "version.txt" ".DS_Store" "*/.DS_Store"
+          )
+
+          gh release upload "${TAG}" "${ARCHIVE_PATH}" --clobber
