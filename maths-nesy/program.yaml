@@ -1,7 +1,7 @@
 program:
   id: ml-math-nesy-mastery
   title: Machine Learning Mathematics & Neuro-Symbolic AI
-  version: 0.0.0
+  version: 1.0.0
   updated: '2026-12-22'
   weekly_hour_target: 10
   taxonomies:
