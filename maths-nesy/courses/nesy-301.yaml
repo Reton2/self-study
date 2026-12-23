@@ -1,6 +1,6 @@
 id: nesy-301
 slug: differentiable-reasoning-neurosymbolic-programming-nlp
-title: "Differentiable Reasoning, Neuro-Symbolic Programming & NeSy for NLP"
+title: Differentiable Reasoning, Neuro-Symbolic Programming & NeSy for NLP
 track: nesy
 tier: 3
 plan: core
@@ -13,343 +13,514 @@ prerequisites:
   - math-203
   - nesy-201
 prerequisite_skills:
-  - "Familiarity with NLP and Transformer architectures, convex/differentiable optimization, and WMC/semiring arithmetic circuits"
-motivation: "Synthesizes modern Neuro-Symbolic AI into research readiness with a focus on structured language and reasoning tasks: Marra et al.'s 7-dimensional NeSy unification, DeepProbLog, fuzzy Logic Tensor Networks, differentiable proving, abductive learning, formal verification, Chaudhuri et al.'s Neurosymbolic Programming, and solver-augmented LLMs."
+  - >-
+    Familiarity with NLP and Transformer architectures, convex/differentiable
+    optimization, and WMC/semiring arithmetic circuits
+motivation: >-
+  Synthesizes modern Neuro-Symbolic AI into research readiness with a focus on
+  structured language and reasoning tasks: Marra et al.'s 7-dimensional NeSy
+  unification, DeepProbLog, fuzzy Logic Tensor Networks, differentiable proving,
+  abductive learning, formal verification, Chaudhuri et al.'s Neurosymbolic
+  Programming, and solver-augmented LLMs.
 aims:
-  - "Evaluate NeSy architectures rigorously along coupling tightness, semantics (fuzzy vs. probabilistic), differentiability, verification, and who executes reasoning at test time."
-  - "Apply NeSy formalisms to knowledge-base QA, commonsense reasoning, morpho-phonology/semantic parsing, program synthesis, and verified LLM reasoning."
+  - >-
+    Evaluate NeSy architectures rigorously along coupling tightness, semantics
+    (fuzzy vs. probabilistic), differentiability, verification, and who executes
+    reasoning at test time.
+  - >-
+    Apply NeSy formalisms to knowledge-base QA, commonsense reasoning,
+    morpho-phonology/semantic parsing, program synthesis, and verified LLM
+    reasoning.
 learning_outcomes:
-  - "Compare DeepProbLog, Logic Tensor Networks, semantic-loss regularization, abductive learning, and differentiable proving mathematically."
-  - "Formalize neurosymbolic programs $(\\alpha, \\theta)$ with explicit DSLs, library learning, knowledge compilation, or solver-in-the-loop verification."
-  - "Critique state-of-the-art NeSy+NLP papers and identify publishable research gaps."
+  - >-
+    Compare DeepProbLog, Logic Tensor Networks, semantic-loss regularization,
+    abductive learning, and differentiable proving mathematically.
+  - >-
+    Formalize neurosymbolic programs $(\alpha, \theta)$ with explicit DSLs,
+    library learning, knowledge compilation, or solver-in-the-loop verification.
+  - >-
+    Critique state-of-the-art NeSy+NLP papers and identify publishable research
+    gaps.
 primary_resources:
   - resource_id: hitzler_sarker_2022
-    focus: "Chapters 1, 2, 4, 5, 7, 8, 10-17"
+    focus: Chapters 1, 2, 4, 5, 7, 8, 10-17
   - resource_id: marra_2024
-    focus: "Full Artificial Intelligence (2024) 7-dimensional StarAI-to-NeSy survey"
+    focus: Full Artificial Intelligence (2024) 7-dimensional StarAI-to-NeSy survey
   - resource_id: chaudhuri_2021
-    focus: "Full Neurosymbolic Programming monograph & tutorial (Week 7)"
+    focus: Full Neurosymbolic Programming monograph & tutorial (Week 7)
 supplementary_resources:
   - resource_id: hitzler_compendium_2023
-    focus: "Selected reference chapters on ontologies, embeddings, and theory"
+    focus: Selected reference chapters on ontologies, embeddings, and theory
   - resource_id: garcez_2002
-    focus: "Historical foundations (KBANN / CILP lineage)"
+    focus: Historical foundations (KBANN / CILP lineage)
   - resource_id: darwiche_marquis_2002
-    focus: "Shi, Shih, Darwiche & Choi (KR 2020) formal neural verification via SDD compilation"
+    focus: >-
+      Shi, Shih, Darwiche & Choi (KR 2020) formal neural verification via SDD
+      compilation
   - resource_id: nesy_frontier_papers
-    focus: "Kautz AAAI 2020, Ellis et al. 2021, Dagstuhl 25291, 2025-2026 NeSy-LLM reviews"
+    focus: >-
+      Kautz AAAI 2020, Ellis et al. 2021, Dagstuhl 25291, 2025-2026 NeSy-LLM
+      reviews
 optional_open_courses:
   - resource_id: harvard_cs2520r
     optional: true
-    focus: "Harvard CS2520R Neurosymbolic Programming seminar syllabus & 4-question paper critique rubric"
+    focus: >-
+      Harvard CS2520R Neurosymbolic Programming seminar syllabus & 4-question
+      paper critique rubric
   - resource_id: ucla_cs267a
     optional: true
-    focus: "UCLA CS267A modules on Semantic Loss & Neuro-Symbolic Probabilistic Circuits"
+    focus: >-
+      UCLA CS267A modules on Semantic Loss & Neuro-Symbolic Probabilistic
+      Circuits
 weeks:
   - week: 1
-    theme: "Unifying Taxonomies: 7 Mathematical Dimensions & Test-Time Reasoning"
+    theme: 'Unifying Taxonomies: 7 Mathematical Dimensions & Test-Time Reasoning'
     estimated_hours: 9
     lessons:
-      - id: "nesy-301-w01-l1"
-        title: "Historical Lineage (KBANN/CILP) & Kautz's Taxonomy"
+      - id: nesy-301-w01-l1
+        title: Historical Lineage (KBANN/CILP) & Kautz's Taxonomy
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Preface; Chapter 1: Neural-Symbolic Learning and Reasoning: A Survey"
+            sections: >-
+              Preface; Chapter 1: Neural-Symbolic Learning and Reasoning: A
+              Survey
           - resource_id: garcez_2002
-            sections: "Selected intro on KBANN/CILP rule extraction & insertion"
+            sections: Selected intro on KBANN/CILP rule extraction & insertion
           - resource_id: nesy_frontier_papers
-            sections: "Kautz (AAAI 2020) 6-type taxonomy"
+            sections: Kautz (AAAI 2020) 6-type taxonomy
         videos:
-          - title: "Henry Kautz, AAAI 2020 Engelmore Lecture: 'The Third AI Summer'"
-            source: "AAAI (YouTube)"
+          - title: 'Henry Kautz, AAAI 2020 Engelmore Lecture: ''The Third AI Summer'''
+            source: AAAI (YouTube)
             optional: true
         exercises:
           - type: self_check_derivation
-            ref: "Classify 6 classic hybrid AI systems across Kautz's 6 architectural types."
-        checkpoint: "Explain why architectural boxes alone ('System 1 + System 2') fail to distinguish mathematical semantics."
-      - id: "nesy-301-w01-l2"
-        title: "Marra et al.'s 7 Mathematical Dimensions of NeSy"
+            ref: >-
+              Classify 6 classic hybrid AI systems across Kautz's 6
+              architectural types.
+        checkpoint: >-
+          Explain why architectural boxes alone ('System 1 + System 2') fail to
+          distinguish mathematical semantics.
+      - id: nesy-301-w01-l2
+        title: Marra et al.'s 7 Mathematical Dimensions of NeSy
         estimated_hours: 3
         readings:
           - resource_id: marra_2024
-            sections: "Complete 7-dimensional framework (model vs. proof, syntax, semantics, learning, representations, pure logic recovery, tasks)"
+            sections: >-
+              Complete 7-dimensional framework (model vs. proof, syntax,
+              semantics, learning, representations, pure logic recovery, tasks)
         exercises:
           - type: self_check_derivation
-            ref: "Classify 8 NLP+reasoning papers along Marra et al.'s 7 dimensions."
-        checkpoint: "State all 7 dimensions and explain how they unify StarAI and modern deep NeSy."
-      - id: "nesy-301-w01-l3"
-        title: "Test-Time Reasoning & Open Theoretical Foundations"
+            ref: Classify 8 NLP+reasoning papers along Marra et al.'s 7 dimensions.
+        checkpoint: >-
+          State all 7 dimensions and explain how they unify StarAI and modern
+          deep NeSy.
+      - id: nesy-301-w01-l3
+        title: Test-Time Reasoning & Open Theoretical Foundations
         estimated_hours: 3
         readings:
           - resource_id: nesy_frontier_papers
-            sections: "Dagstuhl Report 25291 (Sec. 4.1 defining NeSy & theory ambition); test-time reasoning classification"
+            sections: >-
+              Dagstuhl Report 25291 (Sec. 4.1 defining NeSy & theory ambition);
+              test-time reasoning classification
         optional_open_courses:
           - resource_id: harvard_cs2520r
             optional: true
-            sections: "Opening seminar framing & 4-question paper discussion template"
+            sections: Opening seminar framing & 4-question paper discussion template
         exercises:
           - type: self_check_derivation
-            ref: "Audit which component actually executes reasoning at test time (neural weights vs. external solver) in 5 recent LLM-reasoning papers."
-        checkpoint: "Articulate three formal theoretical questions a real theory of NeSy must answer."
+            ref: >-
+              Audit which component actually executes reasoning at test time
+              (neural weights vs. external solver) in 5 recent LLM-reasoning
+              papers.
+        checkpoint: >-
+          Articulate three formal theoretical questions a real theory of NeSy
+          must answer.
   - week: 2
-    theme: "Exact Probabilistic Neural Integration: DeepProbLog & Semantic Loss"
+    theme: 'Exact Probabilistic Neural Integration: DeepProbLog & Semantic Loss'
     estimated_hours: 9
     lessons:
-      - id: "nesy-301-w02-l1"
-        title: "Neural Predicates & End-to-End DeepProbLog"
+      - id: nesy-301-w02-l1
+        title: Neural Predicates & End-to-End DeepProbLog
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 7: Neuro-Symbolic AI = Neural + Logical + Probabilistic AI (DeepProbLog)"
+            sections: >-
+              Chapter 7: Neuro-Symbolic AI = Neural + Logical + Probabilistic AI
+              (DeepProbLog)
         exercises:
           - type: self_check_derivation
-            ref: "Trace the exact gradient $\\partial \\mathcal{L}/\\partial \\theta$ flowing from a ProbLog query loss through an arithmetic circuit into a neural network."
-        checkpoint: "Explain how neural predicates replace fixed probabilities in ProbLog without changing Distribution Semantics."
-      - id: "nesy-301-w02-l2"
-        title: "Semantic Loss & Constraint-Based Regularization"
+            ref: >-
+              Trace the exact gradient $\partial \mathcal{L}/\partial \theta$
+              flowing from a ProbLog query loss through an arithmetic circuit
+              into a neural network.
+        checkpoint: >-
+          Explain how neural predicates replace fixed probabilities in ProbLog
+          without changing Distribution Semantics.
+      - id: nesy-301-w02-l2
+        title: Semantic Loss & Constraint-Based Regularization
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 8: A Constraint-Based Approach to Neuro-Symbolic AI"
+            sections: 'Chapter 8: A Constraint-Based Approach to Neuro-Symbolic AI'
         optional_open_courses:
           - resource_id: ucla_cs267a
             optional: true
-            sections: "Modules on Semantic Loss & Neuro-Symbolic Probabilistic Circuits"
+            sections: Modules on Semantic Loss & Neuro-Symbolic Probabilistic Circuits
         exercises:
           - type: self_check_derivation
-            ref: "Compare exact WMC semantic loss vs. hard constraint projection on a toy mutually-exclusive NLP tagging task."
-        checkpoint: "Prove that Semantic Loss equals $-\\log \\sum_{x \\models \\alpha} \\prod_i p_i^{x_i}(1-p_i)^{1-x_i}$ and vanishes iff the output satisfies $\\alpha$ with probability 1."
-      - id: "nesy-301-w02-l3"
-        title: "Self-Supervised Probabilistic Logic & Scalability Bottlenecks"
+            ref: >-
+              Compare exact WMC semantic loss vs. hard constraint projection on
+              a toy mutually-exclusive NLP tagging task.
+        checkpoint: >-
+          Prove that Semantic Loss equals $-\log \sum_{x \models \alpha} \prod_i
+          p_i^{x_i}(1-p_i)^{1-x_i}$ and vanishes iff the output satisfies
+          $\alpha$ with probability 1.
+      - id: nesy-301-w02-l3
+        title: Self-Supervised Probabilistic Logic & Scalability Bottlenecks
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 14: Probabilistic Logic & Deep Learning for Self-Supervised Learning"
+            sections: >-
+              Chapter 14: Probabilistic Logic & Deep Learning for
+              Self-Supervised Learning
         exercises:
           - type: self_check_derivation
-            ref: "Identify the exact scalability bottleneck of exact grounding/compilation and compare two principled mitigations (e.g., WMS, top-k proofs)."
-        checkpoint: "Explain when exact WMC is worth its compilation cost vs. when sampling or relaxation is mandatory."
+            ref: >-
+              Identify the exact scalability bottleneck of exact
+              grounding/compilation and compare two principled mitigations
+              (e.g., WMS, top-k proofs).
+        checkpoint: >-
+          Explain when exact WMC is worth its compilation cost vs. when sampling
+          or relaxation is mandatory.
   - week: 3
-    theme: "Fuzzy-Logic Relaxations: Logic Tensor Networks (LTNs)"
+    theme: 'Fuzzy-Logic Relaxations: Logic Tensor Networks (LTNs)'
     estimated_hours: 9
     lessons:
-      - id: "nesy-301-w03-l1"
-        title: "Real Logic, Grounding & T-Norm Connectives"
+      - id: nesy-301-w03-l1
+        title: Real Logic, Grounding & T-Norm Connectives
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 17: Logic Tensor Networks (Real Logic, Grounding, T-Norms)"
+            sections: 'Chapter 17: Logic Tensor Networks (Real Logic, Grounding, T-Norms)'
         exercises:
           - type: self_check_derivation
-            ref: "Write the continuous truth-value formulas for conjunction, disjunction, and implication under Gödel, Łukasiewicz, and Product t-norms."
-        checkpoint: "Explain how LTNs ground constants as tensors, predicates as neural nets, and logical formulas as differentiable computation graphs."
-      - id: "nesy-301-w03-l2"
-        title: "Quantifier Aggregators & Gradient Pathologies"
+            ref: >-
+              Write the continuous truth-value formulas for conjunction,
+              disjunction, and implication under Gödel, Łukasiewicz, and Product
+              t-norms.
+        checkpoint: >-
+          Explain how LTNs ground constants as tensors, predicates as neural
+          nets, and logical formulas as differentiable computation graphs.
+      - id: nesy-301-w03-l2
+        title: Quantifier Aggregators & Gradient Pathologies
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 17: Logic Tensor Networks (pMeanError Aggregators & Optimization Stability)"
+            sections: >-
+              Chapter 17: Logic Tensor Networks (pMeanError Aggregators &
+              Optimization Stability)
         exercises:
           - type: self_check_derivation
-            ref: "Differentiate Product, Gödel, and Łukasiewicz t-norm implications w.r.t. antecedent truth value and locate dead-gradient (vanishing) regions."
-        checkpoint: "Explain why Product t-norm + generalized mean (`pMeanError`) is preferred over Gödel/Łukasiewicz for gradient-based training."
-      - id: "nesy-301-w03-l3"
-        title: "Fuzzy vs. Probabilistic Semantics Audit"
+            ref: >-
+              Differentiate Product, Gödel, and Łukasiewicz t-norm implications
+              w.r.t. antecedent truth value and locate dead-gradient (vanishing)
+              regions.
+        checkpoint: >-
+          Explain why Product t-norm + generalized mean (`pMeanError`) is
+          preferred over Gödel/Łukasiewicz for gradient-based training.
+      - id: nesy-301-w03-l3
+        title: Fuzzy vs. Probabilistic Semantics Audit
         estimated_hours: 3
         readings:
           - resource_id: marra_2024
-            sections: "Fuzzy vs. probabilistic semantics comparative analysis"
+            sections: Fuzzy vs. probabilistic semantics comparative analysis
         exercises:
           - type: self_check_derivation
-            ref: "Give a concrete pair of logically equivalent formulas ($\\phi \\equiv \\psi$) that yield different fuzzy truth values under Product t-norm but identical probabilities under Distribution Semantics."
-        checkpoint: "Articulate the exact mathematical trade-off between LTN scalability (linear in formula size) and DeepProbLog semantic exactness."
+            ref: >-
+              Give a concrete pair of logically equivalent formulas ($\phi
+              \equiv \psi$) that yield different fuzzy truth values under
+              Product t-norm but identical probabilities under Distribution
+              Semantics.
+        checkpoint: >-
+          Articulate the exact mathematical trade-off between LTN scalability
+          (linear in formula size) and DeepProbLog semantic exactness.
   - week: 4
-    theme: "Differentiable Theorem Proving & Latent-Space Reasoning"
+    theme: Differentiable Theorem Proving & Latent-Space Reasoning
     estimated_hours: 9
     lessons:
-      - id: "nesy-301-w04-l1"
-        title: "Soft Unification & End-to-End Differentiable Proving (NTPs)"
+      - id: nesy-301-w04-l1
+        title: Soft Unification & End-to-End Differentiable Proving (NTPs)
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 12: End-to-End Differentiable Proving"
+            sections: 'Chapter 12: End-to-End Differentiable Proving'
         exercises:
           - type: self_check_derivation
-            ref: "Derive how similarity-kernel soft unification replaces discrete equality in backward chaining and trace multi-hop score compounding."
-        checkpoint: "Explain how Neural Theorem Provers induce interpretable relational rules via gradient descent over embedding space."
-      - id: "nesy-301-w04-l2"
-        title: "Graph Reasoning Networks & Relational Message Passing"
+            ref: >-
+              Derive how similarity-kernel soft unification replaces discrete
+              equality in backward chaining and trace multi-hop score
+              compounding.
+        checkpoint: >-
+          Explain how Neural Theorem Provers induce interpretable relational
+          rules via gradient descent over embedding space.
+      - id: nesy-301-w04-l2
+        title: Graph Reasoning Networks & Relational Message Passing
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 4: Graph Reasoning Networks"
+            sections: 'Chapter 4: Graph Reasoning Networks'
         exercises:
           - type: self_check_derivation
-            ref: "Compare message passing in a GNN with $k$-hop relational path queries in Datalog."
-        checkpoint: "Identify the expressive limits of standard 1-WL GNNs for counting and multi-hop logical reasoning."
-      - id: "nesy-301-w04-l3"
-        title: "Symbolic Reasoning in Latent Space"
+            ref: >-
+              Compare message passing in a GNN with $k$-hop relational path
+              queries in Datalog.
+        checkpoint: >-
+          Identify the expressive limits of standard 1-WL GNNs for counting and
+          multi-hop logical reasoning.
+      - id: nesy-301-w04-l3
+        title: Symbolic Reasoning in Latent Space
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 2: Symbolic Reasoning in Latent Space"
+            sections: 'Chapter 2: Symbolic Reasoning in Latent Space'
         exercises:
           - type: self_check_derivation
-            ref: "Contrast explicit symbolic state transitions with learned latent-space planning transitions."
-        checkpoint: "Explain the trade-off between symbolic exactness and embedding-space generalization in multi-hop relational rules."
+            ref: >-
+              Contrast explicit symbolic state transitions with learned
+              latent-space planning transitions.
+        checkpoint: >-
+          Explain the trade-off between symbolic exactness and embedding-space
+          generalization in multi-hop relational rules.
   - week: 5
-    theme: "Abductive Learning, Formal Verification & Explainability"
+    theme: Abductive Learning, Formal Verification & Explainability
     estimated_hours: 9
     lessons:
-      - id: "nesy-301-w05-l1"
-        title: "Abductive Learning (ABL): Perception + Discrete Abduction"
+      - id: nesy-301-w05-l1
+        title: 'Abductive Learning (ABL): Perception + Discrete Abduction'
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 16: Abductive Learning"
+            sections: 'Chapter 16: Abductive Learning'
         exercises:
           - type: self_check_derivation
-            ref: "Formulate an abductive pseudo-label revision objective that maximizes consistency with a fixed KB while minimizing label edits."
-        checkpoint: "Detail when non-differentiable abduction beats end-to-end gradient relaxation (e.g., black-box solvers or combinatorial constraints)."
-      - id: "nesy-301-w05-l2"
-        title: "Tractable Compilation of Neural Networks & Formal Verification"
+            ref: >-
+              Formulate an abductive pseudo-label revision objective that
+              maximizes consistency with a fixed KB while minimizing label
+              edits.
+        checkpoint: >-
+          Detail when non-differentiable abduction beats end-to-end gradient
+          relaxation (e.g., black-box solvers or combinatorial constraints).
+      - id: nesy-301-w05-l2
+        title: Tractable Compilation of Neural Networks & Formal Verification
         estimated_hours: 3
         readings:
           - resource_id: darwiche_marquis_2002
-            sections: "Shi, Shih, Darwiche & Choi (KR 2020): On Tractable Representations of Binary Neural Networks"
+            sections: >-
+              Shi, Shih, Darwiche & Choi (KR 2020): On Tractable Representations
+              of Binary Neural Networks
         videos:
-          - title: "Reasoning about the Behavior of AI Systems (IJCAI 2019 Lecture)"
-            source: "Adnan Darwiche, UCLA Reasoning Lab (YouTube)"
+          - title: Reasoning about the Behavior of AI Systems (IJCAI 2019 Lecture)
+            source: Adnan Darwiche, UCLA Reasoning Lab (YouTube)
             optional: true
         exercises:
           - type: self_check_derivation
-            ref: "Define a sufficient reason (prime implicant) and monotonic robustness query over a compiled SDD classifier."
-        checkpoint: "Explain how compiling a neural classifier into an SDD enables exact formal explanations rather than post-hoc heuristics."
-      - id: "nesy-301-w05-l3"
-        title: "Concept-Level Explanations & Hierarchical NeSy Control"
+            ref: >-
+              Define a sufficient reason (prime implicant) and monotonic
+              robustness query over a compiled SDD classifier.
+        checkpoint: >-
+          Explain how compiling a neural classifier into an SDD enables exact
+          formal explanations rather than post-hoc heuristics.
+      - id: nesy-301-w05-l3
+        title: Concept-Level Explanations & Hierarchical NeSy Control
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 15 (Human-Centered Concept Explanations); Chapter 10 (Explainable NeSy Hierarchical RL overview)"
+            sections: >-
+              Chapter 15 (Human-Centered Concept Explanations); Chapter 10
+              (Explainable NeSy Hierarchical RL overview)
         exercises:
           - type: self_check_derivation
-            ref: "Contrast concept-bottleneck explanations with formal prime-implicant explanations."
-        checkpoint: "Identify two failure modes where concept-bottleneck models leak information outside their symbolic concepts."
+            ref: >-
+              Contrast concept-bottleneck explanations with formal
+              prime-implicant explanations.
+        checkpoint: >-
+          Identify two failure modes where concept-bottleneck models leak
+          information outside their symbolic concepts.
   - week: 6
-    theme: "NeSy for NLP: Knowledge Bases, Semantics, Morphology & Commonsense QA"
+    theme: 'NeSy for NLP: Knowledge Bases, Semantics, Morphology & Commonsense QA'
     estimated_hours: 9
     lessons:
-      - id: "nesy-301-w06-l1"
-        title: "Answering Natural Language Questions with NeSy Knowledge Bases"
+      - id: nesy-301-w06-l1
+        title: Answering Natural Language Questions with NeSy Knowledge Bases
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 5 (Answering NL Questions with NeSy KBs); Chapter 11 (NeSy Semantic Reasoning)"
+            sections: >-
+              Chapter 5 (Answering NL Questions with NeSy KBs); Chapter 11 (NeSy
+              Semantic Reasoning)
         exercises:
           - type: self_check_derivation
-            ref: "Contrast purely neural RAG/CoT over text against explicit knowledge-graph / formal-logic query synthesis."
-        checkpoint: "Identify where semantic parsing into executable logical forms outperforms end-to-end neural QA (and where it is brittle)."
-      - id: "nesy-301-w06-l2"
-        title: "Commonsense QA, Ontologies & Knowledge Graph Integration"
+            ref: >-
+              Contrast purely neural RAG/CoT over text against explicit
+              knowledge-graph / formal-logic query synthesis.
+        checkpoint: >-
+          Identify where semantic parsing into executable logical forms
+          outperforms end-to-end neural QA (and where it is brittle).
+      - id: nesy-301-w06-l2
+        title: Commonsense QA, Ontologies & Knowledge Graph Integration
         estimated_hours: 3
         readings:
           - resource_id: hitzler_sarker_2022
-            sections: "Chapter 13: Commonsense QA"
+            sections: 'Chapter 13: Commonsense QA'
           - resource_id: hitzler_compendium_2023
-            sections: "Selected chapters on Knowledge Graphs, ontologies, and NeSy-NLP integration"
+            sections: >-
+              Selected chapters on Knowledge Graphs, ontologies, and NeSy-NLP
+              integration
         exercises:
           - type: self_check_derivation
-            ref: "Design a hybrid scoring pipeline combining pretrained LM probabilities with ontology consistency constraints."
-        checkpoint: "Explain why open-world commonsense reasoning challenges closed-world logic programming assumptions."
-      - id: "nesy-301-w06-l3"
-        title: "Symbolic Rule Synthesis in Human Languages & Seminar Critique"
+            ref: >-
+              Design a hybrid scoring pipeline combining pretrained LM
+              probabilities with ontology consistency constraints.
+        checkpoint: >-
+          Explain why open-world commonsense reasoning challenges closed-world
+          logic programming assumptions.
+      - id: nesy-301-w06-l3
+        title: Symbolic Rule Synthesis in Human Languages & Seminar Critique
         estimated_hours: 3
         readings:
           - resource_id: nesy_frontier_papers
-            sections: "Ellis et al. (2021): Synthesizing interpretable morpho-phonological rules across 58 human languages via SAT"
+            sections: >-
+              Ellis et al. (2021): Synthesizing interpretable
+              morpho-phonological rules across 58 human languages via SAT
         optional_open_courses:
           - resource_id: harvard_cs2520r
             optional: true
-            sections: "Apply CS2520R 4-question critique rubric to two ACL/EMNLP/NeurIPS NeSy-NLP papers"
+            sections: >-
+              Apply CS2520R 4-question critique rubric to two ACL/EMNLP/NeurIPS
+              NeSy-NLP papers
         exercises:
           - type: self_check_derivation
-            ref: "Answer CS2520R's 4 critique questions on each paper: key idea, reproducibility, primitives, means of combination & abstraction."
-        checkpoint: "Explain how SAT-guided rule synthesis achieves sample-efficient linguistic generalization from tiny datasets."
+            ref: >-
+              Answer CS2520R's 4 critique questions on each paper: key idea,
+              reproducibility, primitives, means of combination & abstraction.
+        checkpoint: >-
+          Explain how SAT-guided rule synthesis achieves sample-efficient
+          linguistic generalization from tiny datasets.
   - week: 7
-    theme: "Neurosymbolic Programming & Solver-Augmented LLMs"
+    theme: Neurosymbolic Programming & Solver-Augmented LLMs
     estimated_hours: 9
     lessons:
-      - id: "nesy-301-w07-l1"
-        title: "Neurosymbolic Function Representations $(\\alpha, \\theta)$ & DSLs"
+      - id: nesy-301-w07-l1
+        title: Neurosymbolic Function Representations $(\alpha, \theta)$ & DSLs
         estimated_hours: 3
         readings:
           - resource_id: chaudhuri_2021
-            sections: "Part 1: Neurosymbolic Programs $(\\alpha, \\theta)$, Domain-Specific Languages & Program Spaces"
+            sections: >-
+              Part 1: Neurosymbolic Programs $(\alpha, \theta)$, Domain-Specific
+              Languages & Program Spaces
         optional_open_courses:
           - resource_id: harvard_cs2520r
             optional: true
-            sections: "Core syllabus readings on Neurosymbolic Programming & DSL Design"
+            sections: Core syllabus readings on Neurosymbolic Programming & DSL Design
         exercises:
           - type: self_check_derivation
-            ref: "Specify a compact DSL (primitives, combinators, types) for a structured NLP reasoning task."
-        checkpoint: "Formalize the joint optimization problem $\\min_{\\alpha \\in \\mathcal{L}, \\theta \\in \\Theta} \\mathcal{J}(\\alpha, \\theta)$ over discrete program architecture $\\alpha$ and neural weights $\\theta$."
-      - id: "nesy-301-w07-l2"
-        title: "Program Synthesis, Wake-Sleep & Library Learning"
+            ref: >-
+              Specify a compact DSL (primitives, combinators, types) for a
+              structured NLP reasoning task.
+        checkpoint: >-
+          Formalize the joint optimization problem $\min_{\alpha \in
+          \mathcal{L}, \theta \in \Theta} \mathcal{J}(\alpha, \theta)$ over
+          discrete program architecture $\alpha$ and neural weights $\theta$.
+      - id: nesy-301-w07-l2
+        title: Program Synthesis, Wake-Sleep & Library Learning
         estimated_hours: 3
         readings:
           - resource_id: chaudhuri_2021
-            sections: "Part 2: Learning Algorithms (Neural-Guided Search, Differentiable Relaxations, Library Learning / DreamCoder)"
+            sections: >-
+              Part 2: Learning Algorithms (Neural-Guided Search, Differentiable
+              Relaxations, Library Learning / DreamCoder)
         exercises:
           - type: self_check_derivation
-            ref: "Trace one Wake-Sleep iteration separating neural recognition training, program search, and library compression."
-        checkpoint: "Explain how library learning discovers reusable symbolic abstractions that shorten future search depth."
-      - id: "nesy-301-w07-l3"
-        title: "Solver-Augmented LLMs & Verifiable Reasoning"
+            ref: >-
+              Trace one Wake-Sleep iteration separating neural recognition
+              training, program search, and library compression.
+        checkpoint: >-
+          Explain how library learning discovers reusable symbolic abstractions
+          that shorten future search depth.
+      - id: nesy-301-w07-l3
+        title: Solver-Augmented LLMs & Verifiable Reasoning
         estimated_hours: 3
         readings:
           - resource_id: nesy_frontier_papers
-            sections: "Dagstuhl 25291 breakout report on NeSy in the Age of Generative AI; 2025-2026 NeSy-LLM systematic reviews"
+            sections: >-
+              Dagstuhl 25291 breakout report on NeSy in the Age of Generative
+              AI; 2025-2026 NeSy-LLM systematic reviews
         exercises:
           - type: self_check_derivation
-            ref: "Design an LLM-to-SAT/ASP/Prolog autoformalization loop with solver feedback and catalog its exact failure modes."
-        checkpoint: "Pinpoint what formal guarantees survive (and what silently breaks—e.g., autoformalization mismatch) when an LLM emits code for a deterministic solver."
+            ref: >-
+              Design an LLM-to-SAT/ASP/Prolog autoformalization loop with solver
+              feedback and catalog its exact failure modes.
+        checkpoint: >-
+          Pinpoint what formal guarantees survive (and what silently
+          breaks—e.g., autoformalization mismatch) when an LLM emits code for a
+          deterministic solver.
   - week: 8
-    theme: "Research Proposal & Capstone Synthesis"
+    theme: Research Proposal & Capstone Synthesis
     estimated_hours: 9
     lessons:
-      - id: "nesy-301-w08-l1"
-        title: "Problem Scoping & Gap Analysis"
+      - id: nesy-301-w08-l1
+        title: Problem Scoping & Gap Analysis
         estimated_hours: 3
         readings:
           - resource_id: marra_2024
-            sections: "Re-read open challenges & future directions"
+            sections: Re-read open challenges & future directions
           - resource_id: nesy_frontier_papers
-            sections: "Re-read open challenges sections of Dagstuhl Report 25291 and 2025-2026 NeSy-LLM reviews"
+            sections: >-
+              Re-read open challenges sections of Dagstuhl Report 25291 and
+              2025-2026 NeSy-LLM reviews
         exercises:
           - type: self_check_derivation
-            ref: "Draft a 1-page problem statement identifying a concrete NLP reasoning failure mode and its formal symbolic structure."
-        checkpoint: "Verify that the chosen problem cannot be solved trivially by scaling pure prompting or RAG."
-      - id: "nesy-301-w08-l2"
-        title: "Mathematical Formalization: Semantics, Inference & Complexity"
+            ref: >-
+              Draft a 1-page problem statement identifying a concrete NLP
+              reasoning failure mode and its formal symbolic structure.
+        checkpoint: >-
+          Verify that the chosen problem cannot be solved trivially by scaling
+          pure prompting or RAG.
+      - id: nesy-301-w08-l2
+        title: 'Mathematical Formalization: Semantics, Inference & Complexity'
         estimated_hours: 3
         readings:
           - resource_id: marra_2024
-            sections: "Cross-check the proposed system against all 7 dimensions"
+            sections: Cross-check the proposed system against all 7 dimensions
         exercises:
           - type: self_check_derivation
-            ref: "Write the exact objective function, inference semantics, gradient estimator, and worst-case complexity bound of the proposed NeSy-NLP system."
-        checkpoint: "Confirm every mathematical assumption against math-202, math-203, and nesy-201 theorems."
-      - id: "nesy-301-w08-l3"
-        title: "Evaluation Plan, Ablations & Critical Self-Review"
+            ref: >-
+              Write the exact objective function, inference semantics, gradient
+              estimator, and worst-case complexity bound of the proposed
+              NeSy-NLP system.
+        checkpoint: >-
+          Confirm every mathematical assumption against math-202, math-203, and
+          nesy-201 theorems.
+      - id: nesy-301-w08-l3
+        title: Evaluation Plan, Ablations & Critical Self-Review
         estimated_hours: 3
         readings:
           - resource_id: chaudhuri_2021
-            sections: "Review evaluation & generalization benchmarks in Neurosymbolic Programming"
+            sections: >-
+              Review evaluation & generalization benchmarks in Neurosymbolic
+              Programming
         exercises:
           - type: self_check_derivation
-            ref: "Finalize the 4-6 page proposal with baselines, compositional-generalization ablations, and failure-mode analysis."
-        checkpoint: "Review the proposal critically to verify that the symbolic component genuinely executes test-time reasoning."
+            ref: >-
+              Finalize the 4-6 page proposal with baselines,
+              compositional-generalization ablations, and failure-mode analysis.
+        checkpoint: >-
+          Review the proposal critically to verify that the symbolic component
+          genuinely executes test-time reasoning.
 capstone:
-  title: "NeSy-NLP Research Proposal & Proof Spec"
-  deliverable: "A 4-6 page technical proposal formalizing a hybrid neural-symbolic NLP model (architecture, semantics, inference/training algorithm, guarantees, test-time solver role, and evaluation benchmarks)."
+  title: NeSy-NLP Research Proposal & Proof Spec
+  deliverable: >-
+    A 4-6 page technical proposal formalizing a hybrid neural-symbolic NLP model
+    (architecture, semantics, inference/training algorithm, guarantees,
+    test-time solver role, and evaluation benchmarks).
