@@ -1,0 +1,112 @@
+program:
+  id: demo-foundations
+  title: "Foundations of Machine Learning"
+  description: "A structured self-study syllabus covering proofs, linear algebra, probability, and convex optimization."
+  version: "0.0.0"
+  updated: "2026-12-22"
+  weekly_hour_target: 8
+  taxonomies:
+    tracks:
+      core: { label: "Mathematics", accent: "blue" }
+      prob: { label: "Probability & Stats", accent: "violet" }
+      applied: { label: "Optimization & ML", accent: "emerald" }
+    plans:
+      essential: { label: "Core Track", description: "Essential sequence for independent study" }
+      extended: { label: "Extended Track", description: "Deeper theory and research papers" }
+    levels:
+      intro: { label: "Introductory", order: 1 }
+      intermediate: { label: "Intermediate", order: 2 }
+      advanced: { label: "Advanced", order: 3 }
+    resource_kinds:
+      book: { label: "Book", priority: 1 }
+      open_course: { label: "Open Course", priority: 2 }
+      paper: { label: "Paper", priority: 3 }
+      video_series: { label: "Video Series", priority: 4 }
+    exercise_types:
+      book_exercise_set: { label: "Book Exercises" }
+      self_check_derivation: { label: "Self-Check Derivation" }
+      coding_optional: { label: "Optional Coding Lab" }
+  pacing_profiles: {}
+  dependency_order:
+    - demo-101
+    - demo-201
+    - demo-301
+
+resources:
+  hammack_proof:
+    kind: book
+    priority_tier: 1
+    title: "Book of Proof"
+    authors: ["Richard Hammack"]
+    edition: "3rd ed., 2018"
+    access: "open_pdf"
+    url: "https://richardhammack.github.io/BookOfProof/"
+  axler_ladr4:
+    kind: book
+    priority_tier: 1
+    title: "Linear Algebra Done Right"
+    authors: ["Sheldon Axler"]
+    edition: "4th ed., 2024"
+    access: "open_pdf"
+    url: "https://linear.axler.net/"
+  blitzstein_hwang:
+    kind: book
+    priority_tier: 1
+    title: "Introduction to Probability"
+    authors: ["Joseph K. Blitzstein", "Jessica Hwang"]
+    edition: "2nd ed., 2019"
+    access: "open_pdf"
+    url: "https://projects.iq.harvard.edu/stat110/home"
+  boyd_vandenberghe:
+    kind: book
+    priority_tier: 1
+    title: "Convex Optimization"
+    authors: ["Stephen Boyd", "Lieven Vandenberghe"]
+    edition: "1st ed., 2004"
+    access: "open_pdf"
+    url: "https://web.stanford.edu/~boyd/cvxbook/"
+  mit_1806:
+    kind: open_course
+    priority_tier: 2
+    institution: "MIT OCW"
+    title: "18.06 Linear Algebra"
+    authors: ["Gilbert Strang"]
+    edition: "Fall 2011"
+    access: "open_course"
+    url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+  harvard_stat110:
+    kind: open_course
+    priority_tier: 2
+    institution: "Harvard University"
+    title: "Stat 110: Probability"
+    authors: ["Joseph K. Blitzstein"]
+    edition: "Fall 2011"
+    access: "open_course"
+    url: "https://projects.iq.harvard.edu/stat110/youtube"
+  stanford_ee364a:
+    kind: open_course
+    priority_tier: 2
+    institution: "Stanford University"
+    title: "EE364a: Convex Optimization I"
+    authors: ["Stephen Boyd"]
+    edition: "2023"
+    access: "open_course"
+    url: "https://web.stanford.edu/class/ee364a/"
+  shannon_1948:
+    kind: paper
+    priority_tier: 3
+    institution: "Bell Labs"
+    title: "A Mathematical Theory of Communication"
+    authors: ["Claude E. Shannon"]
+    edition: "1948"
+    access: "open_pdf"
+    url: "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"
+  three_blue_one_brown:
+    kind: video_series
+    priority_tier: 4
+    institution: "3Blue1Brown"
+    title: "Essence of Linear Algebra"
+    authors: ["Grant Sanderson"]
+    edition: "2016"
+    access: "youtube"
+    url: "https://www.3blue1brown.com/topics/linear-algebra"

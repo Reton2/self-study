@@ -1,0 +1,103 @@
+id: demo-301
+slug: convex-optimization-and-estimation
+title: "Convex Optimization & Estimation"
+track: applied
+tier: 3
+plan: extended
+level: advanced
+duration_weeks: 2
+weekly_hours: 8
+total_hours: 16
+prerequisites:
+  - demo-101
+  - demo-201
+prerequisite_skills:
+  - "Symmetric matrices and quadratic form gradients"
+  - "Expectation, variance, and Jensen's inequality"
+motivation: "Training a model is almost always solving an optimization problem. Convex optimization gives you exact optimality guarantees, duality intuition, and a principled lens for gradient descent."
+aims:
+  - "Recognize convex sets and convex functions on sight."
+  - "Understand KKT conditions and convergence rates of gradient descent on smooth convex objectives."
+learning_outcomes:
+  - "Test convexity using first- and second-order conditions ($\\nabla^2 f(x) \\succeq 0$)."
+  - "Derive the optimal step size for gradient descent on $L$-smooth objectives."
+primary_resources:
+  - resource_id: boyd_vandenberghe
+    focus: "Chapters 2, 3, 5, and 9"
+supplementary_resources:
+  - resource_id: axler_ladr4
+    focus: "Reference on positive semidefinite operators"
+optional_open_courses:
+  - resource_id: stanford_ee364a
+    optional: true
+    focus: "Selected lectures on convexity and duality"
+weeks:
+  - week: 1
+    theme: "Convex Sets & Functions"
+    estimated_hours: 8
+    lessons:
+      - id: "demo-301-w01-l1"
+        title: "Convex Sets, Epigraphs & Hyperplanes"
+        estimated_hours: 4
+        readings:
+          - resource_id: boyd_vandenberghe
+            sections: "Chapter 2 (Convex Sets)"
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: "Lectures 2–3 (Convex Sets)"
+        videos: []
+        exercises:
+          - type: book_exercise_set
+            ref: "Boyd & Vandenberghe, Chapter 2 exercises (selected set-convexity proofs)"
+        checkpoint: "Prove that the intersection of any family of convex sets is convex."
+
+      - id: "demo-301-w01-l2"
+        title: "First- and Second-Order Convexity Conditions"
+        estimated_hours: 4
+        readings:
+          - resource_id: boyd_vandenberghe
+            sections: "Chapter 3.1 (Basic properties and examples)"
+        optional_open_courses: []
+        videos: []
+        exercises:
+          - type: self_check_derivation
+            ref: "Show that $f(x) = \\frac{1}{2} x^T Q x + b^T x + c$ is convex iff $Q \\succeq 0$."
+        checkpoint: "State the first-order convexity condition $$f(y) \\ge f(x) + \\nabla f(x)^T (y - x)$$ and explain why any stationary point is globally optimal."
+
+  - week: 2
+    theme: "Duality & Gradient Descent"
+    estimated_hours: 8
+    lessons:
+      - id: "demo-301-w02-l1"
+        title: "Lagrangian Duality & KKT Conditions"
+        estimated_hours: 4
+        readings:
+          - resource_id: boyd_vandenberghe
+            sections: "Chapter 5.1–5.5 (Lagrange dual function and KKT optimality conditions)"
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: "Lectures 10–11 (Duality)"
+        videos: []
+        exercises:
+          - type: book_exercise_set
+            ref: "Boyd & Vandenberghe, Chapter 5 exercises (compute dual of ridge regression)"
+        checkpoint: "List all four KKT conditions and explain complementary slackness intuitively."
+
+      - id: "demo-301-w02-l2"
+        title: "Gradient Descent & Smoothness"
+        estimated_hours: 4
+        readings:
+          - resource_id: boyd_vandenberghe
+            sections: "Chapter 9.1–9.3 (Unconstrained minimization & gradient descent)"
+        optional_open_courses: []
+        videos: []
+        exercises:
+          - type: coding_optional
+            ref: "Implement gradient descent with fixed step size $\\eta = 1/L$ on a quadratic bowl and compare convergence for different condition numbers $\\kappa$."
+        checkpoint: "Derive the descent lemma update rule and explain why ill-conditioning slows gradient descent."
+
+capstone:
+  title: "Ridge Regression Optimization Report"
+  deliverable: "A short write-up comparing the closed-form normal equations with gradient descent on a synthetic ill-conditioned dataset."

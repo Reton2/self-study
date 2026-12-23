@@ -5,8 +5,8 @@
   "include-component-in-tag": true,
   "include-v-in-tag": true,
   "packages": {
-    "maths-nesy": {
-      "component": "maths-nesy",
+    "sample-curriculum": {
+      "component": "sample-curriculum",
       "extra-files": [
         {
           "type": "yaml",

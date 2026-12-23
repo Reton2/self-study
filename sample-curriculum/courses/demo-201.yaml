@@ -1,0 +1,115 @@
+id: demo-201
+slug: probability-and-information-theory
+title: "Probability & Information Theory"
+track: prob
+tier: 2
+plan: essential
+level: intermediate
+duration_weeks: 2
+weekly_hours: 8
+total_hours: 16
+prerequisites:
+  - demo-101
+prerequisite_skills:
+  - "Basic calculus (single-variable derivatives and integrals)"
+  - "Proof comfort from Proofs & Linear Algebra"
+motivation: "Statistical learning is reasoning under uncertainty. This course connects rigorous probability axioms and expectation inequalities directly to entropy and KL divergence."
+aims:
+  - "Develop fluent conditioning and expectation arguments without relying on rote formulas."
+  - "Understand entropy, cross-entropy, and KL divergence as the foundation of modern loss functions."
+learning_outcomes:
+  - "Apply Bayes' theorem and the law of total probability cleanly to multi-stage problems."
+  - "Use Jensen's inequality to prove Gibbs' inequality: $D_{KL}(P \\| Q) \\ge 0$."
+  - "Derive Shannon entropy and connect maximum likelihood estimation to minimizing KL divergence."
+primary_resources:
+  - resource_id: blitzstein_hwang
+    focus: "Chapters 1–4 and 9 (conditioning, expectation, and variance)"
+  - resource_id: shannon_1948
+    focus: "Part I (discrete entropy axioms)"
+supplementary_resources: []
+optional_open_courses:
+  - resource_id: harvard_stat110
+    optional: true
+    focus: "Lectures 1–10 alongside Blitzstein & Hwang"
+weeks:
+  - week: 1
+    theme: "Conditioning, Random Variables & Expectation"
+    estimated_hours: 8
+    lessons:
+      - id: "demo-201-w01-l1"
+        title: "Conditioning & Bayes' Rule"
+        estimated_hours: 3
+        readings:
+          - resource_id: blitzstein_hwang
+            sections: "Chapter 2 (Conditional Probability)"
+        optional_open_courses:
+          - resource_id: harvard_stat110
+            optional: true
+            sections: "Lectures 4–6 (Conditioning & Bayes' Rule)"
+        videos: []
+        exercises:
+          - type: book_exercise_set
+            ref: "Blitzstein & Hwang, Ch. 2 Strategic Practice & selected problems"
+        checkpoint: "Derive Bayes' theorem from the definition of conditional probability and explain base-rate neglect with a concrete example."
+
+      - id: "demo-201-w01-l2"
+        title: "Expectation, Linearity & Indicator Variables"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: blitzstein_hwang
+            sections: "Chapter 4 (Expectation)"
+        optional_open_courses: []
+        videos: []
+        exercises:
+          - type: self_check_derivation
+            ref: "Use indicator random variables to derive the expected number of fixed points in a random permutation."
+        checkpoint: "Prove linearity of expectation $\\mathbb{E}[X + Y] = \\mathbb{E}[X] + \\mathbb{E}[Y]$ without assuming independence."
+
+      - id: "demo-201-w01-l3"
+        title: "Variance, Covariance & Jensen's Inequality"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: blitzstein_hwang
+            sections: "Chapter 4.6 & Chapter 7 (Covariance & Inequalities)"
+        optional_open_courses: []
+        videos: []
+        exercises:
+          - type: self_check_derivation
+            ref: "Prove $$\\operatorname{Var}(X) = \\mathbb{E}[X^2] - (\\mathbb{E}[X])^2$$ and show $\\mathbb{E}[g(X)] \\ge g(\\mathbb{E}[X])$ for convex $g$."
+        checkpoint: "Explain geometrically why Jensen's inequality reverses for concave functions like $\\log x$."
+
+  - week: 2
+    theme: "Entropy & KL Divergence"
+    estimated_hours: 8
+    lessons:
+      - id: "demo-201-w02-l1"
+        title: "Shannon Entropy & Surprise"
+        estimated_hours: 4
+        readings:
+          - resource_id: shannon_1948
+            sections: "Part I, Sections 6–7 (Choice, Uncertainty and Entropy)"
+        optional_open_courses: []
+        videos: []
+        exercises:
+          - type: self_check_derivation
+            ref: "Verify that for a Bernoulli($p$) variable, $$H(p) = -p \\log_2 p - (1-p)\\log_2(1-p)$$ is maximized at $p = 0.5$."
+        checkpoint: "Explain the additivity property of entropy for independent discrete random variables."
+
+      - id: "demo-201-w02-l2"
+        title: "KL Divergence & Gibbs' Inequality"
+        estimated_hours: 4
+        readings:
+          - resource_id: shannon_1948
+            sections: "Review discrete entropy definitions and relative entropy"
+        optional_open_courses: []
+        videos: []
+        exercises:
+          - type: self_check_derivation
+            ref: "Prove $D_{KL}(P \\| Q) \\ge 0$ via Jensen's inequality."
+          - type: coding_optional
+            ref: "Plot $D_{KL}(\\text{Bern}(0.3) \\| \\text{Bern}(q))$ for $q \\in (0, 1)$ and verify non-negativity numerically."
+        checkpoint: "Explain when equality holds in $D_{KL}(P \\| Q) = 0$ and why KL divergence is not symmetric."
+
+capstone:
+  title: "MLE as KL Minimization Note"
+  deliverable: "A short derivation showing that maximizing empirical log-likelihood is equivalent to minimizing $D_{KL}(\\hat{P}_{\\text{data}} \\| P_\\theta)$."
