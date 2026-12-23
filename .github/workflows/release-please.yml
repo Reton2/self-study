@@ -10,7 +10,11 @@ permissions:
   pull-requests: write
 
 jobs:
+  format-and-lint:
+    uses: ./.github/workflows/format-and-lint.yml
+
   release-please:
+    needs: format-and-lint
     runs-on: ubuntu-latest
     outputs:
       releases_created: ${{ steps.release.outputs.releases_created }}
