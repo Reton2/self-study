@@ -1,0 +1,466 @@
+id: nesy-201
+slug: statistical-relational-ai-probabilistic-logic-programming
+title: Statistical Relational AI & Probabilistic Logic Programming
+track: nesy
+tier: 2
+plan: core
+level: intermediate
+duration_weeks: 7
+weekly_hours: 9
+total_hours: 63
+prerequisites:
+  - math-203
+  - nesy-101
+prerequisite_skills:
+  - >-
+    Factor graphs, PGMs, EM, exact/approximate inference from math-203; Horn
+    clauses, BDDs, and ASP semantics from nesy-101
+motivation: >-
+  Neuro-Symbolic AI's mathematical spine is unifying logic + probability (StarAI
+  & PLP): turning logical queries into differentiable arithmetic circuits via
+  Weighted Model Counting (WMC), semirings (Algebraic ProbLog), and lifted
+  first-order inference.
+aims:
+  - >-
+    Master the Distribution Semantics across ProbLog, LPADs, Markov Logic
+    Networks, and CP-Logic.
+  - >-
+    Understand inference complexity (#P-hardness), knowledge compilation to
+    d-DNNF/SDD/arithmetic circuits, lifted WFOMC, and parameter/structure
+    learning.
+learning_outcomes:
+  - >-
+    Translate between probabilistic logic programs, Bayesian networks, and
+    Markov Logic Networks.
+  - >-
+    Reduce marginal query inference to Weighted Model Counting and evaluate it
+    on arithmetic circuits over arbitrary semirings.
+  - >-
+    Explain domain-liftable fragments (WFOMC), Weighted Model Integration
+    (hybrid continuous-discrete), and EM/gradient parameter learning for PLP.
+primary_resources:
+  - resource_id: riguzzi_plp2
+    focus: Chapters 2-5, 7-14, and 15.2 (NLP applications)
+  - resource_id: deraedt_starai
+    focus: Core chapters unifying logic, probability, and computation (incl. WFOMC)
+supplementary_resources:
+  - resource_id: hitzler_sarker_2022
+    focus: >-
+      Chapter 6 (Tractable Boolean and Arithmetic Circuits) and Chapter 7
+      (Neural + Logical + Probabilistic)
+  - resource_id: marra_2024
+    focus: Sections 1-3 mapping StarAI into the 7 dimensions of Neurosymbolic AI
+  - resource_id: darwiche_marquis_2002
+    focus: Knowledge compilation map (BDD, SDD, d-DNNF)
+  - resource_id: nesy_frontier_papers
+    focus: Maene et al. (2024) Weighted Model Sampling for scalable NeSy gradients
+optional_open_courses:
+  - resource_id: ucla_cs267a
+    optional: true
+    focus: >-
+      UCLA CS267A Probabilistic Programming and Relational Learning (Guy Van den
+      Broeck, Spring 2025 syllabus & readings)
+weeks:
+  - week: 1
+    theme: 'Distribution Semantics: ProbLog, LPADs & MLNs'
+    estimated_hours: 9
+    lessons:
+      - id: nesy-201-w01-l1
+        title: Distribution Semantics, ProbLog & LPADs
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 2: 2.1-2.5 (Distribution Semantics, ProbLog, LPADs &
+              Equivalence)
+        optional_open_courses:
+          - resource_id: ucla_cs267a
+            optional: true
+            sections: Opening modules on Probabilistic Logic & Relational Models
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Compute the exact probability of a query in a 3-fact ProbLog
+              program by enumerating total choices (possible worlds).
+        checkpoint: >-
+          Prove that ProbLog and LPADs have equivalent expressive power under
+          Distribution Semantics.
+      - id: nesy-201-w01-l2
+        title: Translating Bayesian Networks, CP-Logic & Markov Logic Networks
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 2: 2.6-2.8, 2.11 (BN Translation, CP-Logic, Markov Logic
+              Networks)
+          - resource_id: deraedt_starai
+            sections: Opening chapters contrasting directed vs. undirected StarAI models
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Encode a 3-node Bayesian network CPD table as ProbLog annotated
+              disjunctions and verify identical joint probabilities.
+        checkpoint: >-
+          Contrast directed Distribution Semantics (ProbLog) with undirected
+          weighted first-order clauses (MLNs).
+      - id: nesy-201-w01-l3
+        title: 'From StarAI to Neuro-Symbolic AI: The 7 Dimensions'
+        estimated_hours: 3
+        readings:
+          - resource_id: marra_2024
+            sections: >-
+              Sections 1-3 (Unifying StarAI and NeSy along 7 mathematical
+              dimensions)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Map ProbLog, MLNs, and Bayesian Networks onto Marra et al.'s
+              directed/undirected and model/proof axes.
+        checkpoint: >-
+          Explain the distinction between model-theoretic vs. proof-theoretic
+          semantics in relational AI.
+  - week: 2
+    theme: Function Symbols, Hybrid Programs & Probabilistic ASP
+    estimated_hours: 9
+    lessons:
+      - id: nesy-201-w02-l1
+        title: Function Symbols & Infinite Herbrand Universes
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 3: Semantics with Function Symbols (Covering Sets of
+              Explanations)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Write a recursive geometric coin-toss program in ProbLog and
+              verify its probability sums to 1 over infinite worlds.
+        checkpoint: >-
+          Explain why infinite Herbrand universes require cylinder sets and
+          pairwise-incompatible covering explanations.
+      - id: nesy-201-w02-l2
+        title: Distributional Clauses & Hybrid Discrete-Continuous Programs
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 4: Hybrid Programs & Distributional Clauses'
+        optional_open_courses:
+          - resource_id: ucla_cs267a
+            optional: true
+            sections: Modules on Probabilistic Programming Semantics
+        exercises:
+          - type: coding_optional
+            ref: >-
+              Model a simple recursive stochastic grammar or hybrid sensor rule
+              in ProbLog/cplint.
+        checkpoint: >-
+          Describe how Distributional Clauses attach continuous distributions
+          (e.g., Gaussians) to logical terms.
+      - id: nesy-201-w02-l3
+        title: Probabilistic Answer Set Programming (PASP)
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 6: 6.3 Probabilistic Answer Set Programming (Credal
+              Semantics)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Compute lower and upper credal probability bounds for a query in a
+              2-rule PASP program with multiple stable models.
+        checkpoint: >-
+          Explain why combining cycles, default negation, and probabilities
+          yields probability intervals (credal sets) rather than single point
+          probabilities.
+  - week: 3
+    theme: Inference Complexity & Tractable Boolean/Arithmetic Circuits
+    estimated_hours: 9
+    lessons:
+      - id: nesy-201-w03-l1
+        title: '#P-Completeness & Weighted Model Counting (WMC)'
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 7: Complexity of Inference'
+          - resource_id: hitzler_sarker_2022
+            sections: 'Chapter 6: Tractable Boolean and Arithmetic Circuits (first half)'
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Reduce a ProbLog marginal query $P(q)$ to a Weighted Model
+              Counting problem over propositional variables.
+        checkpoint: >-
+          Explain why exact probabilistic logic inference is #P-hard even when
+          satisfiability is easy.
+      - id: nesy-201-w03-l2
+        title: 'The Knowledge Compilation Map: BDD, SDD & d-DNNF'
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 8: Exact Inference (Knowledge Compilation)'
+          - resource_id: darwiche_marquis_2002
+            sections: A Knowledge Compilation Map (JAIR 2002)
+        optional_open_courses:
+          - resource_id: ucla_cs267a
+            optional: true
+            sections: >-
+              Modules on Tractable Probabilistic Circuits & Knowledge
+              Compilation
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Verify the structural properties of decomposability and
+              determinism on a small d-DNNF circuit.
+        checkpoint: >-
+          Explain why decomposability + determinism make WMC linear-time in the
+          size of the compiled circuit.
+      - id: nesy-201-w03-l3
+        title: Arithmetic Circuits & Differentiable Backprop Through Logic
+        estimated_hours: 3
+        readings:
+          - resource_id: hitzler_sarker_2022
+            sections: 'Chapter 6: Tractable Boolean and Arithmetic Circuits (second half)'
+        videos:
+          - title: Variable Elimination & Tensor Computation / Tractable Circuits
+            source: Adnan Darwiche, UCLA Reasoning Lab (YouTube / ECAI 2020)
+            optional: true
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Compute exact $P(q)$ AND partial derivatives $\partial
+              P(q)/\partial p_i$ on a 4-input arithmetic circuit via one forward
+              and one backward pass.
+        checkpoint: >-
+          Explain why arithmetic circuits compiled from d-DNNF/SDDs are
+          naturally smooth and differentiable—forming the engine of DeepProbLog.
+  - week: 4
+    theme: Lifted Inference & Weighted First-Order Model Counting (WFOMC)
+    estimated_hours: 9
+    lessons:
+      - id: nesy-201-w04-l1
+        title: Symmetry Exploitation & Lifted Variable Elimination
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 9: 9.1-9.3 (Lifted Inference & Lifted Variable
+              Elimination)
+          - resource_id: deraedt_starai
+            sections: Lifted inference opening chapters
+        optional_open_courses:
+          - resource_id: ucla_cs267a
+            optional: true
+            sections: Modules on Lifted Probabilistic Inference
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Compare the cost of grounded vs. lifted variable elimination on a
+              symmetric population of $N$ identical individuals.
+        checkpoint: >-
+          Explain how counting elimination exploits exchangeability among
+          indistinguishable domain constants.
+      - id: nesy-201-w04-l2
+        title: Weighted First-Order Model Counting (WFOMC)
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 9: 9.4 Weighted First-Order Model Counting'
+          - resource_id: deraedt_starai
+            sections: WFOMC and first-order knowledge compilation chapters
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Evaluate a symmetric 2-variable first-order formula over $N$
+              people via combinatorial binomial counting instead of $2^N$
+              grounding.
+        checkpoint: >-
+          Define domain-liftable inference (polynomial in domain size $N$) and
+          name the two-variable fragment $FO^2$.
+      - id: nesy-201-w04-l3
+        title: Lifted Inference Limits & Open Frontiers
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 9: 9.5-9.6 (Lifted Inference Algorithms & Limitations)'
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Identify what happens to lifted symmetry when asymmetric observed
+              evidence is introduced for a subset of entities.
+        checkpoint: >-
+          Explain why asymmetric evidence breaks naive lifting and how
+          approximate/clustered lifting responds.
+  - week: 5
+    theme: Approximate, Non-Standard & Algebraic Inference (Semirings)
+    estimated_hours: 9
+    lessons:
+      - id: nesy-201-w05-l1
+        title: Approximate PLP Inference & Weighted Model Sampling
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 10: Approximate Inference (Sampling, Iterative Deepening,
+              k-Best)
+          - resource_id: nesy_frontier_papers
+            sections: >-
+              Maene et al. (2024): Weighted Model Sampling for scalable unbiased
+              NeSy gradients
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Compare truncated $k$-best proof approximation (biased) against
+              unbiased Weighted Model Sampling.
+        checkpoint: >-
+          Explain why exact compilation hits a wall on large combinatorial
+          domains and how sampling-based estimators keep gradients unbiased.
+      - id: nesy-201-w05-l2
+        title: Algebraic ProbLog & Commutative Semirings (AMC)
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 11: 11.3 Algebraic ProbLog (Algebraic Model Counting)'
+        optional_open_courses:
+          - resource_id: ucla_cs267a
+            optional: true
+            sections: Algebraic Model Counting & Semiring Inference pointers
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Verify commutative semiring axioms for (i) Boolean, (ii)
+              Probability, (iii) Viterbi/Max-Product, and (iv) Dual-number
+              gradient semirings.
+        checkpoint: >-
+          Show how automatic differentiation falls directly out of evaluating an
+          arithmetic circuit over the dual-number semiring.
+      - id: nesy-201-w05-l3
+        title: Decision-Theoretic ProbLog & Sensitivity Analysis
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 11: 11.1-11.2 (MPE/MAP, Decision-Theoretic ProbLog)'
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Set up a 2-action Decision-Theoretic ProbLog utility maximization
+              query and compute expected utility.
+        checkpoint: >-
+          Connect semiring Algebraic Model Counting back to Kschischang et al.'s
+          (2001) generalized distributive law from math-203.
+  - week: 6
+    theme: 'Hybrid Continuous-Discrete Inference: Weighted Model Integration (WMI)'
+    estimated_hours: 9
+    lessons:
+      - id: nesy-201-w06-l1
+        title: Hybrid Semantics & SMT Linear Constraints
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 5: Semantics for Hybrid Programs'
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Sketch the feasible polytope in $\mathbb{R}^2$ defined by a
+              Boolean combination of three linear inequalities.
+        checkpoint: >-
+          Contrast purely Boolean SAT constraints with Satisfiability Modulo
+          Theories (SMT) over real linear arithmetic.
+      - id: nesy-201-w06-l2
+        title: Weighted Model Integration (WMI) Formulation
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 12: 12.1-12.2 (Inference for Hybrid Programs & Weighted
+              Model Integration)
+        optional_open_courses:
+          - resource_id: ucla_cs267a
+            optional: true
+            sections: Hybrid Probabilistic Inference / WMI readings
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Set up and evaluate the exact WMI integral for a 2D continuous
+              variable constrained by two linear SMT inequalities.
+        checkpoint: >-
+          Contrast WMC (discrete sum over worlds) with WMI (sum over Boolean
+          assignments of integrals over continuous polytopes).
+      - id: nesy-201-w06-l3
+        title: WMI via Algebraic Model Counting & Approximate Hybrid Inference
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 12: 12.2-12.4 (WMI via AMC & Sampling/Approximate Hybrid
+              Methods)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Explain why exact polytope volume integration becomes intractable
+              in high dimensions and how piecewise-polynomial densities help.
+        checkpoint: >-
+          Identify one NLP or multimodal reasoning scenario that genuinely
+          requires hybrid discrete-continuous inference.
+  - week: 7
+    theme: Parameter & Structure Learning in PLP + NLP Applications
+    estimated_hours: 9
+    lessons:
+      - id: nesy-201-w07-l1
+        title: 'Parameter Learning: EM & Gradient Ascent on Arithmetic Circuits'
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 13: Parameter Learning (EM on BDDs/ACs & Gradient-Based
+              Learning)
+        exercises:
+          - type: coding_optional
+            ref: >-
+              Implement a tiny gradient-based parameter learner over a compiled
+              ProbLog arithmetic circuit for a toy grammar.
+        checkpoint: >-
+          Derive the E-step expected counts for a probabilistic fact directly
+          from the partial derivative $\partial P(q)/\partial p_i$.
+      - id: nesy-201-w07-l2
+        title: Structure Learning & Inductive Logic Programming (ILP) Overview
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 14: Structure Learning (SLIPCOVER / ProbFOIL overview)'
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Explain how hypothesis-space search in ILP differs from continuous
+              weight optimization.
+        checkpoint: >-
+          Summarize the core search bottleneck when learning both logical rules
+          (structure) and rule weights (parameters) jointly.
+      - id: nesy-201-w07-l3
+        title: NLP Applications (PCFGs, HMMs, LDA) & Bridge to DeepProbLog
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 15: 15.2 Natural Language Processing (PCFGs, HMMs) and
+              15.14 LDA
+          - resource_id: hitzler_sarker_2022
+            sections: >-
+              Chapter 7: Neuro-Symbolic AI = Neural + Logical + Probabilistic AI
+              (DeepProbLog bridge)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Encode a 4-rule Probabilistic Context-Free Grammar (PCFG) as a
+              ProbLog program and trace parsing probability.
+        checkpoint: >-
+          Explain cleanly why fuzzy relaxation semantics depend on formula
+          syntax while probabilistic Distribution Semantics depend only on model
+          truth.
+capstone:
+  title: Differentiable Arithmetic-Circuit Engine Design Note
+  deliverable: >-
+    A spec + working toy script compiling a 5-rule probabilistic logic program
+    (encoding a linguistic constraint) into an arithmetic circuit and learning
+    rule probabilities via gradient descent.

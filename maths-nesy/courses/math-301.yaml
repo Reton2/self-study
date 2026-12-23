@@ -1,0 +1,464 @@
+id: math-301
+slug: measure-theory-lebesgue-integration-functional-spaces
+title: Measure Theory, Lebesgue Integration & Functional Spaces
+track: math
+tier: 3
+plan: extended
+level: advanced
+duration_weeks: 8
+weekly_hours: 10
+total_hours: 80
+prerequisites:
+  - math-103
+  - math-201
+prerequisite_skills:
+  - >-
+    Uniform convergence, compactness, metric spaces, Riemann integral defects
+    from math-103
+motivation: >-
+  Advanced probability, diffusion/SDE theory, KL divergence on general spaces,
+  RKHS kernel theory, and infinite-width neural networks rest on Lebesgue
+  integration, Dominated Convergence (justifying swapping gradients and
+  expectations), Radon-Nikodym derivatives, Banach/Hilbert spaces, and compact
+  operators.
+aims:
+  - Develop rigorous measure-theoretic integration and probability spaces.
+  - >-
+    Master Banach, $L^p$, and Hilbert space duality plus spectral theory for
+    compact operators and Fourier transforms.
+learning_outcomes:
+  - >-
+    Construct $\sigma$-algebras, measures, measurable functions, and Lebesgue
+    integrals.
+  - >-
+    Apply Monotone/Dominated Convergence, Fubini-Tonelli, and Radon-Nikodym
+    theorems rigorously.
+  - >-
+    Prove Hölder's inequality, Hahn-Banach, Riesz Representation in Hilbert
+    spaces, and Parseval/Plancherel identities.
+primary_resources:
+  - resource_id: axler_mira
+    focus: Chapters 1-12 (complete open-access textbook)
+supplementary_resources:
+  - resource_id: tao_measure
+    focus: >-
+      Chapter 1 geometric intuition on outer measure, non-measurable sets &
+      Fubini
+optional_open_courses:
+  - resource_id: mit_18_102
+    optional: true
+    focus: >-
+      MIT 18.102 Functional Analysis (Spring 2021, Casey Rodriguez—reordered
+      below to align with Axler MIRA chapters)
+weeks:
+  - week: 1
+    theme: Limits of Riemann Integration, Outer Measure & Sigma-Algebras
+    estimated_hours: 10
+    lessons:
+      - id: math-301-w01-l1
+        title: Riemann Integration Defects & Lebesgue Outer Measure
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 1: Riemann Integration; Chapter 2: 2A Outer Measure'
+          - resource_id: tao_measure
+            sections: Chapter 1.1 (Elementary & Outer Measure intuition)
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lecture 6 (Outer Measure of a Subset of R)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 2A
+        checkpoint: >-
+          Prove countable subadditivity of outer measure and explain why every
+          countable set has outer measure zero.
+      - id: math-301-w01-l2
+        title: Borel Sets, $\sigma$-Algebras & Measurable Spaces
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 2: 2B Measurable Spaces and Functions, 2C Measures and
+              Their Properties
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lecture 8 (Lebesgue Measurable Subsets and Measure)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 2B-2C
+        checkpoint: >-
+          Prove continuity from below and continuity from above for any measure
+          $\mu$, noting where finite measure is needed.
+      - id: math-301-w01-l3
+        title: Lebesgue Measure & Non-Measurable Sets (Vitali)
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 2: 2D Lebesgue Measure (incl. Vitali non-measurable set)'
+          - resource_id: tao_measure
+            sections: Chapter 1.2 (Lebesgue Measurability)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 2D
+        checkpoint: >-
+          Explain why outer measure fails countable additivity on all subsets of
+          $\mathbb{R}$ and how Borel/Lebesgue restriction restores it.
+  - week: 2
+    theme: Measurable Functions, Simple Approximation & Convergence Theorems
+    estimated_hours: 10
+    lessons:
+      - id: math-301-w02-l1
+        title: Simple Functions, Egorov & Luzin Theorems
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 2: 2E Convergence of Measurable Functions'
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lecture 10 (Simple Functions & Approximation)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 2E
+        checkpoint: >-
+          Explain how every nonnegative measurable function is the pointwise
+          increasing limit of simple functions.
+      - id: math-301-w02-l2
+        title: Lebesgue Integral of Nonnegative Functions, MCT & Fatou
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 3: 3A Integration with Respect to a Measure (Monotone
+              Convergence & Fatou's Lemma)
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lecture 11 (Lebesgue Integral of Nonnegative Functions & MCT)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 3A
+        checkpoint: Prove Fatou's Lemma directly from the Monotone Convergence Theorem.
+      - id: math-301-w02-l3
+        title: >-
+          Dominated Convergence Theorem (DCT) & Differentiating Under the
+          Integral
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 3: 3B Limits of Integrals & Approximation (Bounded &
+              Dominated Convergence)
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lecture 12 (Dominated Convergence Theorem)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 3B
+          - type: self_check_derivation
+            ref: >-
+              Use DCT to justify $\nabla_\theta \int f(x;\theta)\,d\mu(x) = \int
+              \nabla_\theta f(x;\theta)\,d\mu(x)$ (score-function VI gradients).
+        checkpoint: >-
+          State the exact dominating-function hypothesis of DCT and construct a
+          sequence where integral-limit interchange fails without it.
+  - week: 3
+    theme: Lebesgue Differentiation & Product Measures
+    estimated_hours: 10
+    lessons:
+      - id: math-301-w03-l1
+        title: Hardy-Littlewood Maximal Function & Lebesgue Differentiation
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 4: Differentiation (Hardy-Littlewood Maximal Inequality &
+              Lebesgue Differentiation Theorem)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Chapter 4 exercises
+        checkpoint: >-
+          State the Lebesgue Differentiation Theorem and explain how it
+          generalizes the Fundamental Theorem of Calculus a.e.
+      - id: math-301-w03-l2
+        title: Product $\sigma$-Algebras & Product Measures
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 5: 5A Products of Measure Spaces'
+          - resource_id: tao_measure
+            sections: Section 1.7 (Product Measure geometric perspective)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 5A
+        checkpoint: >-
+          Explain how product measures formalize joint distributions of
+          independent random variables.
+      - id: math-301-w03-l3
+        title: Tonelli & Fubini Theorems
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 5: 5B Iterated Integrals (Tonelli & Fubini); 5C Lebesgue
+              Integration on $\mathbb{R}^n$
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 5B-5C
+        checkpoint: >-
+          Give an explicit counterexample where Fubini fails without $\int |f| <
+          \infty$, and state the nonnegative Tonelli condition.
+  - week: 4
+    theme: Banach Spaces & Fundamental Functional-Analysis Theorems
+    estimated_hours: 10
+    lessons:
+      - id: math-301-w04-l1
+        title: Normed Vector Spaces, Banach Spaces & Bounded Operators
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 6: 6A Metric & Normed Spaces, 6B Bounded Linear Maps'
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lectures 1-2 (Basic Banach Spaces & Bounded Linear Operators)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 6A-6B
+        checkpoint: >-
+          Prove that a linear map between normed spaces is continuous iff it is
+          bounded.
+      - id: math-301-w04-l2
+        title: Hahn-Banach Theorem & Dual Spaces
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 6: 6C-6D (Dual Spaces & Hahn-Banach Theorem)'
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lecture 5 (Zorn's Lemma & Hahn-Banach)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 6C-6D
+        checkpoint: >-
+          State Hahn-Banach geometrically and connect it directly to separating
+          hyperplanes from math-202.
+      - id: math-301-w04-l3
+        title: Baire Category, Uniform Boundedness, Open Mapping & Closed Graph
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 6: 6E Consequences of Baire''s Theorem'
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lectures 3-4 (Baire/UBP, Open Mapping & Closed Graph Theorems)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 6E
+        checkpoint: >-
+          State the Uniform Boundedness Principle and Open Mapping Theorem and
+          note where completeness of the Banach space is essential.
+  - week: 5
+    theme: L^p Spaces, Hölder & Minkowski Inequalities
+    estimated_hours: 10
+    lessons:
+      - id: math-301-w05-l1
+        title: Young's, Hölder's & Minkowski's Inequalities
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 7: 7A $L^p(\mu)$ Spaces (Hölder & Minkowski)'
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 7A
+        checkpoint: >-
+          Prove Hölder's inequality from Young's inequality and deduce the
+          triangle inequality (Minkowski) for $\|\cdot\|_p$.
+      - id: math-301-w05-l2
+        title: Completeness of $L^p$ (Riesz-Fischer) & Density
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 7: 7B $L^p(\mu)$ as a Banach Space'
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lectures on Completeness of L^p Spaces (Riesz-Fischer)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 7B
+        checkpoint: >-
+          Explain why a Cauchy sequence in $L^p$ has a subsequence converging
+          pointwise almost everywhere.
+      - id: math-301-w05-l3
+        title: Duality of $L^p$ Spaces
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 7: 7C Dual of $L^p(\mu)$'
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 7C
+        checkpoint: >-
+          Identify $(L^p)^* \cong L^{p'}$ for $1 \le p < \infty$ and explain why
+          $(L^\infty)^*$ is strictly larger than $L^1$.
+  - week: 6
+    theme: Hilbert Spaces, Riesz Representation & Compact Spectral Operators
+    estimated_hours: 10
+    lessons:
+      - id: math-301-w06-l1
+        title: Hilbert Spaces, Closest-Point Projection & Riesz Representation
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 8: 8A-8B (Inner Product Spaces, Hilbert Spaces,
+              Projections & Riesz Representation)
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: >-
+              Lectures on Hilbert Spaces, Orthogonal Complements & Riesz
+              Representation
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 8A-8B
+        checkpoint: >-
+          Prove the Riesz Representation Theorem on a Hilbert space and connect
+          it to evaluation functionals in an RKHS.
+      - id: math-301-w06-l2
+        title: Orthonormal Bases, Bessel's Inequality & Parseval's Identity
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 8: 8C Orthonormal Bases'
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 8C
+        checkpoint: >-
+          Prove Parseval's identity $\|f\|^2 = \sum_k |\langle f, e_k
+          \rangle|^2$ for a countable orthonormal basis.
+      - id: math-301-w06-l3
+        title: Adjoints, Compact Operators & Infinite-Dimensional Spectral Theorem
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 10: 10A-10C (Adjoints, Compact Operators, Spectral Theorem
+              & SVD for Compact Operators)
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: >-
+              Lecture 21 (Spectrum and Eigenspaces of Compact Self-Adjoint
+              Operators)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Chapter 10 selected exercises
+        checkpoint: >-
+          Show how Mercer's theorem for kernel integral operators parallels the
+          Spectral Theorem for compact self-adjoint operators.
+  - week: 7
+    theme: Signed Measures, Lebesgue Decomposition & Radon-Nikodym
+    estimated_hours: 10
+    lessons:
+      - id: math-301-w07-l1
+        title: Total Variation, Hahn & Jordan Decompositions
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 9: 9A Total Variation, 9B Hahn & Jordan Decomposition
+              Theorems
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 9A-9B
+        checkpoint: >-
+          Connect the Total Variation norm of the signed measure $P - Q$ to the
+          TV distance $\sup_A |P(A) - Q(A)|$.
+      - id: math-301-w07-l2
+        title: Absolute Continuity, Lebesgue Decomposition & Radon-Nikodym
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 9: 9C Lebesgue Decomposition and Radon-Nikodym Theorem'
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 9C
+        checkpoint: >-
+          Prove the Radon-Nikodym theorem (via von Neumann's Hilbert-space proof
+          in Axler) for $\nu \ll \mu$.
+      - id: math-301-w07-l3
+        title: General KL Divergence & Importance Weights via Radon-Nikodym
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 9: 9C review (change of measure $d\nu = f\,d\mu$)'
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Define $D_{KL}(P \| Q) = \int \log(dP/dQ)\,dP$ when $P \ll Q$ and
+              prove the change-of-measure identity for importance sampling.
+        checkpoint: >-
+          Explain why $D_{KL}(P \| Q) = +\infty$ whenever $P$ is not absolutely
+          continuous with respect to $Q$.
+  - week: 8
+    theme: Fourier Analysis & Measure-Theoretic Probability Foundations
+    estimated_hours: 10
+    lessons:
+      - id: math-301-w08-l1
+        title: Fourier Series & $L^2$ Convergence
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_mira
+            sections: 'Chapter 11: 11A-11B (Fourier Series & Convergence)'
+        optional_open_courses:
+          - resource_id: mit_18_102
+            optional: true
+            sections: Lectures on Fourier Series & Orthonormal Bases in L^2
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 11A-11B
+        checkpoint: >-
+          State the Riemann-Lebesgue Lemma and explain what it says about
+          high-frequency Fourier coefficients.
+      - id: math-301-w08-l2
+        title: Fourier Transform, Convolution & Plancherel's Theorem
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 11: 11C Fourier Transform on $\mathbb{R}$ (Convolution,
+              Inversion, Plancherel)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Exercises 11C
+        checkpoint: >-
+          Relate the Fourier transform of a probability measure to its
+          characteristic function $\varphi_X(t) = \mathbb{E}[e^{itX}]$.
+      - id: math-301-w08-l3
+        title: Measure-Theoretic Probability Spaces, Independence & WLLN
+        estimated_hours: 3.5
+        readings:
+          - resource_id: axler_mira
+            sections: >-
+              Chapter 12: Probability Measures (Probability Spaces,
+              Independence, Borel-Cantelli, LLN)
+        exercises:
+          - type: book_exercise_set
+            ref: Axler MIRA, Chapter 12 exercises
+        checkpoint: >-
+          Formalize a random variable $X: (\Omega, \mathcal{F}, P) \to
+          (\mathbb{R}, \mathcal{B}(\mathbb{R}))$ and its pushforward
+          distribution $P_X$.
+capstone:
+  title: Measure-Theoretic ML Proof Dossier
+  deliverable: >-
+    Rigorous handwritten proofs of differentiation-under-expectation (DCT),
+    general KL divergence via Radon-Nikodym, and RKHS representer theorem
+    intuition via Hilbert projection.

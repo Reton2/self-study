@@ -1,0 +1,525 @@
+id: math-302
+slug: high-dimensional-probability-statistical-learning-theory
+title: High-Dimensional Probability & Statistical Learning Theory
+track: math
+tier: 3
+plan: extended
+level: advanced
+duration_weeks: 8
+weekly_hours: 10
+total_hours: 80
+prerequisites:
+  - math-201
+  - math-202
+  - math-301
+prerequisite_skills:
+  - >-
+    SVD, operator norms, convex duality, KL/f-divergences, measure-theoretic
+    expectation & Hilbert spaces
+motivation: >-
+  Builds the non-asymptotic probability and learning-theory foundations needed
+  to read and prove modern research papers in generalization bounds, random
+  matrix theory, deep learning theory, kernel/RKHS regimes, high-dimensional
+  regression, and non-asymptotic concentration.
+aims:
+  - >-
+    Master non-asymptotic concentration for sub-Gaussian/sub-exponential random
+    variables, vectors, and matrices.
+  - >-
+    Triangulate classical learning theory (Rademacher, VC, stability, online)
+    with modern regression, RKHS rates, and neural-network theory.
+learning_outcomes:
+  - >-
+    Prove Hoeffding, Bernstein, Johnson-Lindenstrauss, and random-matrix
+    operator-norm bounds.
+  - >-
+    Apply symmetrization, contraction, covering numbers, and Dudley's chaining
+    inequality to bound empirical processes.
+  - >-
+    Derive generalization guarantees via Rademacher complexity, stability, RKHS
+    kernel ridge regression, and Barron-space neural bounds.
+primary_resources:
+  - resource_id: vershynin_hdp2
+    focus: >-
+      2nd ed. (2026) Chapters 1-9 (complete non-asymptotic probability spine +
+      200 new exercises)
+  - resource_id: mohri_fml2
+    focus: >-
+      Chapters 2-3, 7-8, 10-11, Appendix D (classical PAC, Rademacher, VC,
+      online, stability)
+  - resource_id: bach_ltfp
+    focus: >-
+      Chapters 2-4, 7, 9 (modern regression, RKHS rates, matrix concentration &
+      neural networks)
+supplementary_resources:
+  - resource_id: shalev_uml
+    focus: Optional conceptual onramp from algorithms to proofs
+  - resource_id: wainwright_hds
+    focus: >-
+      Chapters 2, 4-6, 12 reference cross-checks (sample covariance & minimax
+      lower bounds)
+optional_open_courses:
+  - resource_id: mit_18_657
+    optional: true
+    focus: >-
+      MIT 18.657 Mathematics of Machine Learning (Rigollet, Fall 2015 lecture
+      notes & problem sets)
+  - resource_id: stanford_cs229t
+    optional: true
+    focus: >-
+      Stanford CS229T / Stats 231 Statistical Learning Theory (Percy Liang /
+      John Duchi notes & syllabus)
+weeks:
+  - week: 1
+    theme: Sub-Gaussian & Sub-Exponential Concentration
+    estimated_hours: 10
+    lessons:
+      - id: math-302-w01-l1
+        title: Preliminaries, Tail Bounds & Sub-Gaussian Random Variables
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Appetizer; Chapter 1 (Refresher); Chapter 2: 2.1-2.5 (Hoeffding &
+              Sub-Gaussian Orlicz Norm $\|X\|_{\psi_2}$)
+          - resource_id: mohri_fml2
+            sections: 'Appendix D: Concentration Inequalities'
+        optional_open_courses:
+          - resource_id: stanford_cs229t
+            optional: true
+            sections: Notes on Concentration Inequalities (sub-Gaussian tails)
+        videos:
+          - title: Concentration Inequalities playlist (Hoeffding & sub-Gaussian)
+            source: Gopalan & Tyagi (YouTube)
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e (2026), Chapter 2 exercises (Sections 2.1-2.5)
+        checkpoint: >-
+          Prove General Hoeffding's inequality for sums of independent mean-zero
+          sub-Gaussian random variables.
+      - id: math-302-w01-l2
+        title: General Hoeffding, Khintchine & Sub-Exponential Tails
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 2: 2.6-2.7 (General Hoeffding, Khintchine, Sub-Exponential
+              Norm $\|X\|_{\psi_1}$)
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Chapter 2 exercises (Sections 2.6-2.7)
+        checkpoint: >-
+          Prove that $X$ is sub-Gaussian iff $X^2$ is sub-exponential with
+          $\|X^2\|_{\psi_1} = \|X\|_{\psi_2}^2$.
+      - id: math-302-w01-l3
+        title: Bernstein's Inequality & Sub-Gaussian/Sub-Exponential Crossover
+        estimated_hours: 3
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: 'Chapter 2: 2.8-2.9 (Bernstein''s Inequality & Applications)'
+        optional_open_courses:
+          - resource_id: mit_18_657
+            optional: true
+            sections: Opening notes on Concentration & Empirical Risk Minimization
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Chapter 2 Bernstein exercises
+        checkpoint: >-
+          Identify the exact sub-Gaussian ($t^2$) vs. sub-exponential ($t$) tail
+          crossover in Bernstein's inequality.
+  - week: 2
+    theme: High-Dimensional Geometry & Random Vectors
+    estimated_hours: 10
+    lessons:
+      - id: math-302-w02-l1
+        title: Concentration of the Norm & Thin Spherical Shells
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 3: 3.1-3.2 (Concentration of the Norm & Covariance
+              Matrices)
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Chapter 3 exercises (3.1-3.2)
+        checkpoint: >-
+          Prove that independent sub-Gaussian vectors concentrate sharply within
+          $O(1)$ of the sphere of radius $\sqrt{n}$.
+      - id: math-302-w02-l2
+        title: Isotropic & Sub-Gaussian Random Vectors
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 3: 3.3-3.4 (Spherical, Gaussian & Sub-Gaussian Random
+              Vectors)
+        videos:
+          - title: Concentration Inequalities playlist (Random vectors)
+            source: Gopalan & Tyagi (YouTube)
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Chapter 3 exercises (3.3-3.4)
+        checkpoint: >-
+          Prove that two independent isotropic random vectors in $\mathbb{R}^n$
+          are nearly orthogonal with high probability.
+      - id: math-302-w02-l3
+        title: Johnson-Lindenstrauss Lemma & Random Projections
+        estimated_hours: 3
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: 'Chapter 3: 3.5-3.7 (Application to Grothendieck / JL preview)'
+        optional_open_courses:
+          - resource_id: stanford_cs229t
+            optional: true
+            sections: Notes on Randomized Embeddings & Johnson-Lindenstrauss
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Prove the Johnson-Lindenstrauss lemma showing $m = O(\epsilon^{-2}
+              \log N)$ random projections preserve all pairwise distances among
+              $N$ points.
+        checkpoint: >-
+          Explain why JL embedding dimension depends only logarithmically on $N$
+          and not at all on the ambient dimension $d$.
+  - week: 3
+    theme: Random Matrices, Epsilon-Nets & Covariance Estimation
+    estimated_hours: 10
+    lessons:
+      - id: math-302-w03-l1
+        title: Covering Numbers, Packing & $\epsilon$-Net Arguments
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 4: 4.1-4.2 (Linear Algebra Refresher, Nets, Covering &
+              Packing Numbers)
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Chapter 4 exercises (4.1-4.2)
+        checkpoint: >-
+          Prove the volumetric bound $|\mathcal{N}| \le (3/\epsilon)^n$ for an
+          $\epsilon$-net on the unit sphere $S^{n-1}$.
+      - id: math-302-w03-l2
+        title: Singular Values of Sub-Gaussian Random Matrices
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 4: 4.4-4.6 (Norm of Random Matrices & Two-Sided Singular
+              Value Bounds)
+        videos:
+          - title: >-
+              Waterloo Deep Learning Theory lecture series (selected matrix
+              concentration lectures)
+            source: Ali Ghodsi (YouTube, 2023)
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Chapter 4 exercises (4.4-4.6)
+        checkpoint: >-
+          Use an $\epsilon$-net argument to bound the operator norm $\|A\|
+          \lesssim \sqrt{m} + \sqrt{n}$ of an $m \times n$ sub-Gaussian matrix.
+      - id: math-302-w03-l3
+        title: High-Dimensional Covariance Estimation
+        estimated_hours: 3
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: 'Chapter 4: 4.7 Estimating Covariance Matrices'
+          - resource_id: wainwright_hds
+            sections: Chapter 6 reference on sample covariance concentration
+        optional_open_courses:
+          - resource_id: mit_18_657
+            optional: true
+            sections: Notes on High-Dimensional Covariance & Matrix Concentration
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Section 4.7 exercises
+        checkpoint: >-
+          State the sample complexity $N \gtrsim d$ needed to estimate a $d
+          \times d$ covariance matrix in operator norm.
+  - week: 4
+    theme: Concentration Without Independence & Symmetrization
+    estimated_hours: 10
+    lessons:
+      - id: math-302-w04-l1
+        title: Isoperimetric Inequality & Concentration on the Sphere / Gauss Space
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 5: 5.1-5.2 (Concentration of Lipschitz Functions on the
+              Sphere & Gaussian Space)
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Chapter 5 exercises (5.1-5.2)
+        checkpoint: >-
+          Apply Gaussian Lipschitz concentration to bound $\mathbb{P}(|\|g\|_2 -
+          \mathbb{E}\|g\|_2| \ge t)$ in two lines.
+      - id: math-302-w04-l2
+        title: Matrix Bernstein & Hanson-Wright Inequality
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 5: 5.4 (Matrix Bernstein); Chapter 6: 6.1-6.2 (Decoupling
+              & Hanson-Wright)
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Section 5.4 & 6.2 exercises
+        checkpoint: >-
+          State Hanson-Wright for quadratic forms $X^T A X$ and identify the
+          roles of $\|A\|_F$ and $\|A\|$.
+      - id: math-302-w04-l3
+        title: Symmetrization & Ledoux-Talagrand Contraction
+        estimated_hours: 3
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 6: 6.4-6.7 (Symmetrization, Contraction & Rademacher
+              Averages)
+        optional_open_courses:
+          - resource_id: stanford_cs229t
+            optional: true
+            sections: Notes on Uniform Convergence & Symmetrization
+        videos:
+          - title: >-
+              Concentration Inequalities playlist (Bounded differences,
+              symmetrization, contraction)
+            source: Gopalan & Tyagi (YouTube)
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Sections 6.4-6.7 exercises
+        checkpoint: >-
+          Prove the symmetrization lemma introducing i.i.d. Rademacher signs
+          $\varepsilon_i \in \{\pm 1\}$.
+  - week: 5
+    theme: Random Processes, Covering Numbers & Chaining
+    estimated_hours: 10
+    lessons:
+      - id: math-302-w05-l1
+        title: Gaussian Processes, Sudakov-Fernique & Gaussian Width
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 7: 7.1-7.5 (Random Processes, Slepian/Sudakov-Fernique,
+              Gaussian Width)
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Chapter 7 exercises
+        checkpoint: >-
+          Compute the Gaussian width $w(T)$ of a finite set, the Euclidean ball,
+          and the unit $\ell_1$-ball.
+      - id: math-302-w05-l2
+        title: Dudley's Integral Inequality & Multi-Scale Chaining
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: 'Chapter 8: 8.1-8.2 (Dudley''s Inequality & Empirical Processes)'
+        optional_open_courses:
+          - resource_id: stanford_cs229t
+            optional: true
+            sections: Notes on Entropy Integrals, Dudley Chaining & Empirical Processes
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Chapter 8 exercises (8.1-8.2)
+        checkpoint: >-
+          Explain how Dudley's chaining integral improves over a naive union
+          bound on a single fixed $\epsilon$-net.
+      - id: math-302-w05-l3
+        title: VC Dimension, Sauer-Shelah & Generic Chaining
+        estimated_hours: 3
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: >-
+              Chapter 8: 8.3-8.5 (VC Dimension, Statistical Learning & Generic
+              Chaining)
+        videos:
+          - title: >-
+              Simons Institute: Foundations of Deep Learning (selected theory
+              talks)
+            source: Simons Institute (YouTube)
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Sections 8.3-8.4 exercises
+        checkpoint: >-
+          Connect VC dimension to covering numbers via Haussler's bound and
+          deduce the $O(\sqrt{d/n})$ uniform convergence rate.
+  - week: 6
+    theme: Matrix Deviations & Sparse / Low-Rank Recovery
+    estimated_hours: 10
+    lessons:
+      - id: math-302-w06-l1
+        title: The Matrix Deviation Inequality
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: 'Chapter 9: 9.1 Matrix Deviation Inequality'
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Section 9.1 exercises
+        checkpoint: >-
+          State the Matrix Deviation Inequality and explain how it unifies JL,
+          covariance estimation, and random-matrix bounds.
+      - id: math-302-w06-l2
+        title: Random Projections of Sets & Effective Dimension
+        estimated_hours: 3.5
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: 'Chapter 9: 9.2-9.3 (Random Projections & M* Bound)'
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Sections 9.2-9.3 exercises
+        checkpoint: >-
+          Explain how the stable/effective dimension $d(T) = w(T)^2 /
+          \mathrm{diam}(T)^2$ replaces ambient dimension in high-dimensional
+          geometry.
+      - id: math-302-w06-l3
+        title: Sparse Recovery, Restricted Isometry & High-Dimensional Regression
+        estimated_hours: 3
+        readings:
+          - resource_id: vershynin_hdp2
+            sections: 'Chapter 9: 9.4-9.5 (Sparse Recovery / Compressed Sensing & LASSO)'
+        optional_open_courses:
+          - resource_id: mit_18_657
+            optional: true
+            sections: Notes on Sparse Recovery & High-Dimensional Regression
+        exercises:
+          - type: book_exercise_set
+            ref: Vershynin HDP 2e, Sections 9.4-9.5 exercises
+        checkpoint: >-
+          Explain why $m \gtrsim s \log(en/s)$ random measurements suffice to
+          recover an $s$-sparse vector in $\mathbb{R}^n$ via $\ell_1$
+          minimization.
+  - week: 7
+    theme: 'Classical Statistical Learning Theory: Rademacher, VC, Online & Stability'
+    estimated_hours: 10
+    lessons:
+      - id: math-302-w07-l1
+        title: PAC Learning, Estimation/Approximation Error & Rademacher Complexity
+        estimated_hours: 3.5
+        readings:
+          - resource_id: mohri_fml2
+            sections: >-
+              Chapter 2 (2.4.2-2.4.3 Bayes/Estimation/Approximation Error);
+              Chapter 3 (Rademacher & VC)
+          - resource_id: shalev_uml
+            sections: Optional clarify-if-stuck reference on PAC/VC
+        optional_open_courses:
+          - resource_id: stanford_cs229t
+            optional: true
+            sections: Notes on Rademacher Complexity & VC Dimension
+        exercises:
+          - type: book_exercise_set
+            ref: Mohri et al. 2e, Chapter 3 exercises
+        checkpoint: >-
+          Prove the Rademacher generalization bound via McDiarmid's inequality
+          and symmetrization.
+      - id: math-302-w07-l2
+        title: Online Learning, Regret Bounds & Boosting
+        estimated_hours: 3.5
+        readings:
+          - resource_id: mohri_fml2
+            sections: >-
+              Chapter 7 (7.2 Online Learning & Mistake/Regret Bounds); Chapter 8
+              (8.3.2-8.3.3 Boosting)
+        optional_open_courses:
+          - resource_id: mit_18_657
+            optional: true
+            sections: Notes on Online Learning & Regret
+        exercises:
+          - type: book_exercise_set
+            ref: Mohri et al. 2e, Chapter 7 exercises
+        checkpoint: >-
+          Prove the mistake bound for the Halving algorithm and the $O(\sqrt{T
+          \log N})$ regret bound for Weighted Majority / Hedge.
+      - id: math-302-w07-l3
+        title: Algorithmic Stability & Regularized ERM Generalization
+        estimated_hours: 3
+        readings:
+          - resource_id: mohri_fml2
+            sections: 'Chapter 11: 11.2-11.3 (Uniform Stability & Generalization Bounds)'
+        videos:
+          - title: >-
+              Waterloo Deep Learning Theory lecture videos (generalization &
+              stability)
+            source: Ali Ghodsi (YouTube, 2023)
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: Mohri et al. 2e, Chapter 11 exercises
+        checkpoint: >-
+          Prove that $\lambda$-strongly convex regularized ERM is $O(1/(\lambda
+          n))$-uniformly stable.
+  - week: 8
+    theme: 'Modern Learning Theory: RKHS Rates & Neural Network Approximation'
+    estimated_hours: 10
+    lessons:
+      - id: math-302-w08-l1
+        title: Statistical Learning & Least Squares from First Principles
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bach_ltfp
+            sections: >-
+              Chapters 2-4 (Statistical Learning Framework, Least-Squares &
+              Ridge Regression)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Derive the excess risk decomposition (bias + variance) of ridge
+              regression in terms of the covariance spectrum.
+        checkpoint: >-
+          Explain how effective dimension $\mathrm{tr}(\Sigma(\Sigma + \lambda
+          I)^{-1})$ governs ridge regression variance.
+      - id: math-302-w08-l2
+        title: Reproducing Kernel Hilbert Spaces (RKHS) & Kernel Ridge Rates
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bach_ltfp
+            sections: 'Chapter 7: Kernel Methods & RKHS'
+          - resource_id: mohri_fml2
+            sections: 'Chapter 10: 10.3 Kernel Ridge Regression'
+        optional_open_courses:
+          - resource_id: stanford_cs229t
+            optional: true
+            sections: Notes on RKHS & Random Fourier Features
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Prove the Representer Theorem in an RKHS and derive the
+              closed-form dual Kernel Ridge Regression solution.
+        checkpoint: >-
+          Contrast the primal vs. dual computational cost of KRR and connect
+          Mercer eigenfunctions back to math-301.
+      - id: math-302-w08-l3
+        title: Neural Network Approximation, Barron Spaces & Overparameterization
+        estimated_hours: 3
+        readings:
+          - resource_id: bach_ltfp
+            sections: >-
+              Chapter 9: Neural Networks (Barron Norm, Approximation &
+              Generalization)
+        videos:
+          - title: >-
+              Simons Institute: Foundations of Deep Learning (neural-network
+              generalization & NTK talks)
+            source: Simons Institute (YouTube)
+            optional: true
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Write a 2-page synthesis explaining why classical
+              VC/uniform-convergence bounds fail to explain overparameterized
+              deep networks.
+        checkpoint: >-
+          Contrast the lazy/NTK kernel regime with the feature-learning (Barron
+          / mean-field) regime of neural networks.
+capstone:
+  title: Research Paper Proof Audit
+  deliverable: >-
+    Select one NeurIPS/ICML/COLT theory paper and verify every single lemma and
+    concentration inequality line-by-line in LaTeX.

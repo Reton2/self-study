@@ -1,0 +1,621 @@
+id: math-203
+slug: probabilistic-graphical-models-approximate-inference-causality
+title: Probabilistic Graphical Models, Approximate Inference & Causality
+track: math
+tier: 2
+plan: core
+level: intermediate
+duration_weeks: 8
+weekly_hours: 10
+total_hours: 80
+prerequisites:
+  - math-201
+  - math-202
+prerequisite_skills:
+  - >-
+    MVN block algebra, exponential families, KL/f-divergences, matrix
+    differentials, KKT/convex duality
+motivation: >-
+  Builds probabilistic graphical models and approximate inference from first
+  principles using standard textbooks (Bishop, Barber, Murphy, Koller &
+  Friedman, Peters/Neal/Pearl, Art Owen)—turning directed/undirected PGMs,
+  message passing, EM, VI, VAEs, MCMC, score matching, and causality into
+  permanent fluency.
+aims:
+  - >-
+    Read, specify, factorize, and perform exact/approximate inference across
+    discrete and continuous graphical models by hand.
+  - >-
+    Derive intractable-likelihood estimators (NCE, score matching),
+    ELBO/mean-field VI, amortized VI/VAEs, MCMC/HMC/IS, and causal do-calculus
+    identification.
+learning_outcomes:
+  - >-
+    Determine conditional independencies (d-separation, Markov blankets) and
+    convert between DAGs, MRFs, and factor graphs.
+  - >-
+    Execute Variable Elimination, Sum-Product / Belief Propagation,
+    Forward-Backward (HMMs), and Junction Tree message passing.
+  - >-
+    Derive EM, coordinate-ascent mean-field VI, reparameterized VAEs,
+    Metropolis-Hastings/Gibbs/HMC, and back-door causal adjustment.
+primary_resources:
+  - resource_id: bishop_prml
+    focus: Chapters 8-13 (core exposition for PGMs, EM, VI, Sampling, HMMs)
+  - resource_id: barber_brml
+    focus: Chapters 2-5, 9, 11, 21 (Variable Elimination, Factor Analysis & ICA)
+  - resource_id: murphy_pml2
+    focus: Chapters 4 (4.6), 7-9, 11-13 (modern factor graphs, Kalman, BP, HMC, SMC)
+  - resource_id: neal_ici
+    focus: Chapters 1-6 (ML-grounded causal inference with active reading exercises)
+supplementary_resources:
+  - resource_id: koller_friedman
+    focus: Chapters 1-8 for formal PGM theorems
+  - resource_id: peters_eci
+    focus: Chapters 3 & 6 (SCMs and causal ML / distribution shift)
+  - resource_id: pearl_causality
+    focus: Formal do-calculus reference
+  - resource_id: hernan_robins
+    focus: Part I (nonparametric causal identification)
+  - resource_id: owen_mc
+    focus: Chapters on Simple MC, Variance Reduction, Importance Sampling & MCMC
+  - resource_id: pml_core_papers
+    focus: >-
+      Kschischang et al., Hyvärinen, Gutmann & Hyvärinen, Blei et al., Kingma &
+      Welling, Andrieu et al., Vehtari et al.
+optional_open_courses:
+  - resource_id: pml_edinburgh
+    optional: true
+    focus: >-
+      Edinburgh INFR11298 / INFR11134 Weeks 1-10 slides, notebooks, self-study
+      exercises & past exam archive
+  - resource_id: cmu_10_708
+    optional: true
+    focus: >-
+      CMU 10-708 PGM lectures (Eric P. Xing) covering BNs, MRFs,
+      exact/approximate inference & deep generative models
+  - resource_id: brady_neal_course
+    optional: true
+    focus: >-
+      Recommended companion: Full open course slides & lectures paired with
+      neal_ici (Week 4)
+weeks:
+  - week: 1
+    theme: Directed & Undirected Graphical Models
+    estimated_hours: 10
+    lessons:
+      - id: math-203-w01-l1
+        title: Directed Graphical Models (Bayesian Networks) & d-Separation
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 8: 8.1-8.2 (Bayesian Networks & Conditional Independence)'
+          - resource_id: barber_brml
+            sections: 'Chapter 3: 3.1, 3.3 (excl. 3.3.6)'
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Week 1-2 Directed Graphical Models I-II slides & notes
+          - resource_id: cmu_10_708
+            optional: true
+            sections: Opening lectures on Bayesian Networks & d-separation
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Bishop PRML, Chapter 8 exercises on d-separation and explaining
+              away
+        checkpoint: >-
+          Determine all conditional independencies in a 6-node DAG using
+          d-separation and identify the Markov blanket of any node.
+      - id: math-203-w01-l2
+        title: Undirected Graphical Models (MRFs) & Hammersley-Clifford
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 8: 8.3 Markov Random Fields'
+          - resource_id: barber_brml
+            sections: 'Chapter 4: 4.1-4.2 (Markov Networks)'
+          - resource_id: koller_friedman
+            sections: Chapter 4 (UGMs & Hammersley-Clifford)
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: >-
+              Week 2 Undirected Graphical Models I-II (plus Jordan Sec. 2.2
+              pointer)
+        exercises:
+          - type: book_exercise_set
+            ref: Bishop PRML, Chapter 8 MRF exercises
+        checkpoint: >-
+          State Hammersley-Clifford and explain why positivity $p(x) > 0$ is
+          required for equivalence of global Markov and Gibbs factorization.
+      - id: math-203-w01-l3
+        title: Expressive Power, I-Maps & Moralization
+        estimated_hours: 3
+        readings:
+          - resource_id: koller_friedman
+            sections: Chapter 3 (I-maps, P-maps, Moralization)
+          - resource_id: barber_brml
+            sections: Chapter 2 & Chapter 4.2 (Expressive Power)
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Week 2-3 Expressive Power & Weeks 1-2 self-study exercises
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Construct and verify d-separation, I-map, and moralization
+              exercises on sample DAGs and MRFs
+        checkpoint: >-
+          Construct explicit counterexamples proving DAGs and MRFs have
+          incomparable independence sets (v-structure vs. 4-cycle).
+  - week: 2
+    theme: Factor Graphs, Exact Inference & Message Passing
+    estimated_hours: 10
+    lessons:
+      - id: math-203-w02-l1
+        title: Variable Elimination & Elimination Order Complexity
+        estimated_hours: 3.5
+        readings:
+          - resource_id: barber_brml
+            sections: 'Chapter 5: 5.1 (Variable Elimination in Chains & Trees)'
+          - resource_id: murphy_pml2
+            sections: 'Chapter 9: 9.4-9.5 (Variable Elimination & Treewidth Complexity)'
+        optional_open_courses:
+          - resource_id: cmu_10_708
+            optional: true
+            sections: Lectures on Variable Elimination
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Execute Variable Elimination by hand under two elimination
+              orderings and compare intermediate factor sizes.
+        checkpoint: >-
+          Explain how induced treewidth governs the exponential cost of exact
+          inference.
+      - id: math-203-w02-l2
+        title: Factor Graphs & the Sum-Product Algorithm
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 8: 8.4.1-8.4.4 (Factor Graphs & Sum-Product)'
+          - resource_id: murphy_pml2
+            sections: >-
+              Chapter 4: 4.6.1 Factor Graphs; Chapter 9: 9.1-9.2 (Belief
+              Propagation on Trees)
+          - resource_id: pml_core_papers
+            sections: >-
+              Kschischang, Frey & Loeliger (2001): Factor Graphs and the
+              Sum-Product Algorithm
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Week 3 Exact Inference slides & notes
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Work Kschischang et al. (2001) factor-graph sum-product example on
+              paper.
+        checkpoint: >-
+          Compute exact marginals on a tree factor graph in two passes without
+          forming the full joint distribution.
+      - id: math-203-w02-l3
+        title: Max-Product, Junction Trees & Loopy BP
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 8: 8.4.5-8.4.7 (Max-Sum, Junction Tree, Loopy BP)'
+          - resource_id: barber_brml
+            sections: 'Chapter 5: 5.2-5.4'
+          - resource_id: murphy_pml2
+            sections: 'Chapter 9: 9.3 (Loopy BP)'
+        optional_open_courses:
+          - resource_id: cmu_10_708
+            optional: true
+            sections: Lectures on Junction Trees & Message Passing
+        exercises:
+          - type: book_exercise_set
+            ref: Bishop PRML, Chapter 8 exact inference & max-sum exercises
+        checkpoint: >-
+          Explain why replacing $\sum$ with $\max$ (or $\log$-domain $\max$-sum)
+          computes the exact MAP assignment on a tree.
+  - week: 3
+    theme: 'Sequential Latent Models: HMMs & Linear Dynamical Systems'
+    estimated_hours: 10
+    lessons:
+      - id: math-203-w03-l1
+        title: 'HMM Exact Inference: Forward-Backward & Viterbi'
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: >-
+              Chapter 13: 13.1-13.2.2, 13.2.5 (Markov Models, HMMs,
+              Forward-Backward & Viterbi)
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Week 4 Exact Inference for HMMs (slides & Python notebook)
+        exercises:
+          - type: book_exercise_set
+            ref: Bishop PRML, Chapter 13 HMM inference exercises
+        checkpoint: >-
+          Derive the scaled (or log-space) forward-backward recursion and
+          explain why unscaled messages underflow.
+      - id: math-203-w03-l2
+        title: 'HMM Parameter Learning: Baum-Welch (EM)'
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: >-
+              Chapter 13: 13.2.1, 13.2.4 (Maximum Likelihood for HMMs /
+              Baum-Welch)
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Week 8 HMM Learning slides & notebook
+        exercises:
+          - type: coding_optional
+            ref: >-
+              Implement forward-backward inference and Baum-Welch parameter
+              learning for a discrete HMM
+        checkpoint: >-
+          Derive the M-step transition matrix update $A_{jk}$ from the pairwise
+          posterior marginals $\xi(z_{n-1}, z_n)$.
+      - id: math-203-w03-l3
+        title: Linear Dynamical Systems & Kalman Filtering/Smoothing
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 13: 13.3 Linear Dynamical Systems'
+          - resource_id: murphy_pml2
+            sections: >-
+              Chapter 8: 8.1, 8.5, 8.7 (Bayesian Filtering/Smoothing & Kalman
+              Filter)
+        optional_open_courses:
+          - resource_id: cmu_10_708
+            optional: true
+            sections: Lectures on Temporal / State-Space Models
+        exercises:
+          - type: book_exercise_set
+            ref: Bishop PRML, Chapter 13 Kalman filter exercises
+        checkpoint: >-
+          Derive the Kalman gain $K_n$ directly from Bayes' theorem for
+          linear-Gaussian systems (math-201 Week 2).
+  - week: 4
+    theme: 'Causality: Interventions, SCMs, do-Calculus & Identification'
+    estimated_hours: 10
+    lessons:
+      - id: math-203-w04-l1
+        title: Potential Outcomes, Confounding & Causal DAGs
+        estimated_hours: 3.5
+        readings:
+          - resource_id: neal_ici
+            sections: Chapters 1-3 (Potential Outcomes, Ignorability, Causal Graphs)
+          - resource_id: hernan_robins
+            sections: 'Part I: Chapters 1-3 (Causal Inference Without Models)'
+        optional_open_courses:
+          - resource_id: brady_neal_course
+            optional: true
+            sections: Weeks 1-2 video lectures & slides
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: 'Week 5: Actions and their Effects (Causality)'
+        exercises:
+          - type: book_exercise_set
+            ref: Brady Neal ICI Chapters 1-3 active reading exercises
+        checkpoint: >-
+          Explain Simpson's paradox structurally using a confounder DAG vs. a
+          collider DAG.
+      - id: math-203-w04-l2
+        title: Back-Door, Front-Door & Truncated Factorization
+        estimated_hours: 3.5
+        readings:
+          - resource_id: neal_ici
+            sections: Chapters 4-5 (Causal Models, Backdoor & Frontdoor Adjustment)
+          - resource_id: pearl_causality
+            sections: Chapter 3 (Causal Diagrams & Identification reference)
+        optional_open_courses:
+          - resource_id: brady_neal_course
+            optional: true
+            sections: Weeks 3-4 video lectures
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Work through causal vs. observational query derivations using
+              truncated factorization
+        checkpoint: >-
+          Prove the back-door adjustment formula $p(y|\mathrm{do}(x)) = \sum_z
+          p(y|x,z)p(z)$ from truncated factorization.
+      - id: math-203-w04-l3
+        title: Structural Causal Models, do-Calculus & Distribution Shift
+        estimated_hours: 3
+        readings:
+          - resource_id: neal_ici
+            sections: Chapter 6 (do-Calculus)
+          - resource_id: peters_eci
+            sections: Chapters 3 & 6 (SCMs, Interventions & ML under Distribution Shift)
+        optional_open_courses:
+          - resource_id: brady_neal_course
+            optional: true
+            sections: Week 5 video lectures
+        exercises:
+          - type: book_exercise_set
+            ref: Brady Neal ICI Chapter 6 exercises
+        checkpoint: >-
+          Contrast observational conditioning $p(y|x)$, interventional
+          $p(y|\mathrm{do}(x))$, and counterfactual queries in an SCM.
+  - week: 5
+    theme: Latent Variables, EM, Factor Analysis, ICA & Unnormalised Models
+    estimated_hours: 10
+    lessons:
+      - id: math-203-w05-l1
+        title: Mixture Models & Expectation-Maximization (EM)
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 9: Mixture Models and EM'
+          - resource_id: barber_brml
+            sections: 'Chapter 9: 9.1-9.4 (Learning as Inference & EM)'
+        exercises:
+          - type: book_exercise_set
+            ref: Bishop PRML, Chapter 9 GMM & EM exercises
+        checkpoint: >-
+          Prove monotonic non-decrease of $\log p(X|\theta)$ at every EM
+          iteration via Jensen's inequality / KL decomposition.
+      - id: math-203-w05-l2
+        title: 'Continuous Latent Variables: Probabilistic PCA, Factor Analysis & ICA'
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 12: Continuous Latent Variables (PPCA & Factor Analysis)'
+          - resource_id: barber_brml
+            sections: Chapter 21 (Factor Analysis and ICA)
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Week 7 Factor Analysis & ICA slides + optional ICA notebook
+        exercises:
+          - type: book_exercise_set
+            ref: Bishop PRML, Chapter 12 exercises
+        checkpoint: >-
+          Derive the Factor Analysis EM updates and explain why ICA requires
+          non-Gaussian sources to break rotational ambiguity.
+      - id: math-203-w05-l3
+        title: 'Intractable Likelihoods: Score Matching & NCE'
+        estimated_hours: 3
+        readings:
+          - resource_id: pml_core_papers
+            sections: >-
+              Hyvärinen (2005) Score Matching; Gutmann & Hyvärinen
+              Noise-Contrastive Estimation (NCE)
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: >-
+              Week 7 Intractable Likelihood Functions notes & self-study
+              exercises
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Show how integration by parts eliminates the unknown data score in
+              Hyvärinen's objective.
+        checkpoint: >-
+          Explain how both Score Matching and NCE estimate parameters of
+          $p(x;\theta) = \tilde{p}(x;\theta)/Z(\theta)$ without computing
+          $Z(\theta)$.
+  - week: 6
+    theme: 'Variational Inference: ELBO, Mean-Field & CAVI'
+    estimated_hours: 10
+    lessons:
+      - id: math-203-w06-l1
+        title: ELBO Decomposition & Reverse vs. Forward KL
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: >-
+              Chapter 10: 10.1.1-10.1.2 (Variational Inference & Factorized
+              Distributions)
+          - resource_id: pml_core_papers
+            sections: >-
+              Blei, Kucukelbir & McAuliffe (2017): Variational Inference: A
+              Review for Statisticians (Sec. 1-2)
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Week 8 Variational Inference and EM slides & notes
+          - resource_id: cmu_10_708
+            optional: true
+            sections: Lectures on Variational Inference
+        videos:
+          - title: Shakir Mohamed's Tutorial on Variational Inference
+            source: YouTube
+            optional: true
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Prove $\log p(x) = \mathcal{L}(q) + D_{KL}(q(z) \| p(z|x))$ and
+              contrast mode-seeking vs. mass-covering KL.
+        checkpoint: >-
+          Derive the general mean-field fixed-point update $\log q_j^*(Z_j) =
+          \mathbb{E}_{-j}[\log p(X, Z)] + \mathrm{const}$.
+      - id: math-203-w06-l2
+        title: Coordinate Ascent VI (CAVI) & Mean-Field Gaussians
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: >-
+              Chapter 10: 10.1.3-10.1.4 (Univariate Gaussian & Mean-Field
+              Examples)
+          - resource_id: barber_brml
+            sections: Chapter 11 (Variational Inference & EM)
+          - resource_id: pml_core_papers
+            sections: 'Blei et al. (2017): Section 3 (CAVI for Gaussian Mixtures)'
+        exercises:
+          - type: book_exercise_set
+            ref: Bishop PRML, Chapter 10 mean-field Gaussian exercises
+        checkpoint: >-
+          Execute CAVI derivations for a Bayesian univariate Gaussian with
+          unknown mean and precision.
+      - id: math-203-w06-l3
+        title: Variational Bayes EM & Structured Mean-Field
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: >-
+              Chapter 10: 10.2-10.3 (Variational Mixture of Gaussians & Linear
+              Regression)
+          - resource_id: pml_core_papers
+            sections: 'Blei et al. (2017): Sections 4-5 (Stochastic VI & Open Problems)'
+        exercises:
+          - type: book_exercise_set
+            ref: Bishop PRML, Chapter 10 VBEM exercises
+        checkpoint: >-
+          Explain how Variational Bayes naturally prunes unused mixture
+          components compared to MLE-EM.
+  - week: 7
+    theme: Modern Amortized VI, VAEs & Gradient Estimators
+    estimated_hours: 10
+    lessons:
+      - id: math-203-w07-l1
+        title: Black-Box VI & Score-Function (REINFORCE) Gradients
+        estimated_hours: 3.5
+        readings:
+          - resource_id: murphy_pml2
+            sections: 'Chapter 7: 7.4 Approximate Inference & Black-Box VI'
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Week 9 Modern VI notes (Score-function vs. Pathwise estimators)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Derive $\nabla_\phi \mathbb{E}_{q_\phi}[f(z)] =
+              \mathbb{E}_{q_\phi}[f(z)\nabla_\phi \log q_\phi(z)]$ and show why
+              baseline subtraction keeps it unbiased.
+        checkpoint: >-
+          Explain why REINFORCE works for discrete latents but suffers from high
+          gradient variance.
+      - id: math-203-w07-l2
+        title: The Reparameterization Trick & Variational Autoencoders
+        estimated_hours: 3.5
+        readings:
+          - resource_id: pml_core_papers
+            sections: >-
+              Kingma & Welling (2019): An Introduction to Variational
+              Autoencoders (Sec. 1-2)
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Week 9 VAE slides & optional VAE Python notebook
+          - resource_id: cmu_10_708
+            optional: true
+            sections: Lectures on Deep Generative Models & VAEs
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Derive the closed-form KL between diagonal Gaussian $q_\phi(z|x)$
+              and $\mathcal{N}(0, I)$.
+        checkpoint: >-
+          Contrast amortized inference $q_\phi(z|x)$ with per-datapoint
+          variational parameters $\lambda_i$ in CAVI.
+      - id: math-203-w07-l3
+        title: Tighter Bounds, Posterior Collapse & Amortized Extensions
+        estimated_hours: 3
+        readings:
+          - resource_id: pml_core_papers
+            sections: >-
+              Kingma & Welling (2019): Sections 3-4 (Inference Models, Tighter
+              Bounds, Flows)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Derive the amortization gap and compare score-function vs.
+              pathwise gradient variance
+        checkpoint: >-
+          Explain the amortization gap and why overly expressive decoders can
+          trigger posterior collapse in VAEs.
+  - week: 8
+    theme: Monte Carlo, Importance Sampling, MCMC, HMC & SMC
+    estimated_hours: 10
+    lessons:
+      - id: math-203-w08-l1
+        title: Monte Carlo Integration, Importance Sampling & Variance Reduction
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 11: 11.1 (Basic Sampling & Importance Sampling)'
+          - resource_id: owen_mc
+            sections: >-
+              Chapters on Simple Monte Carlo, Variance Reduction & Importance
+              Sampling
+          - resource_id: murphy_pml2
+            sections: 'Chapter 11: 11.6 Variance Reduction'
+          - resource_id: pml_core_papers
+            sections: 'Vehtari et al.: Pareto Smoothed Importance Sampling (PSIS)'
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Weeks 9-10 Sampling & Monte Carlo Integration notes
+        videos:
+          - title: Iain Murray's Tutorial on Monte Carlo Methods
+            source: YouTube
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Bishop PRML, Chapter 11 importance sampling exercises; Art Owen MC
+              exercises
+        checkpoint: >-
+          Derive the self-normalized importance sampling estimator and explain
+          why effective sample size collapses in high dimensions.
+      - id: math-203-w08-l2
+        title: 'MCMC: Detailed Balance, Metropolis-Hastings & Gibbs'
+        estimated_hours: 3.5
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 11: 11.2-11.3 (Markov Chain Monte Carlo & Gibbs Sampling)'
+          - resource_id: murphy_pml2
+            sections: 'Chapter 12: 12.2 Metropolis-Hastings, 12.6 Diagnostics'
+          - resource_id: pml_core_papers
+            sections: >-
+              Andrieu et al. (2003): An Introduction to MCMC for Machine
+              Learning
+        optional_open_courses:
+          - resource_id: cmu_10_708
+            optional: true
+            sections: Lectures on Gibbs & Metropolis-Hastings
+        exercises:
+          - type: book_exercise_set
+            ref: Bishop PRML, Chapter 11 MCMC exercises
+        checkpoint: >-
+          Prove that Metropolis-Hastings satisfies detailed balance with respect
+          to the target $\pi(x)$ and that Gibbs is a special case with
+          acceptance rate 1.
+      - id: math-203-w08-l3
+        title: Hamiltonian Monte Carlo (HMC), SMC & Timed Synthesis
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: 'Chapter 11: 11.5 Hybrid (Hamiltonian) Monte Carlo'
+          - resource_id: murphy_pml2
+            sections: >-
+              Chapter 12: 12.5 HMC; Chapter 13: 13.2, 13.6 Sequential Monte
+              Carlo
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: Past INFR11134 Exam Archive
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Complete a timed closed-book synthesis covering PGMs, exact
+              message passing, VI/EM, MCMC, and causal adjustment.
+        checkpoint: >-
+          Explain why leapfrog integration in HMC preserves volume and energy
+          well enough to beat random-walk MH in high dimensions.
+capstone:
+  title: Comprehensive Inference Synthesis & Unified Diagram
+  deliverable: >-
+    A closed-book derivation synthesis covering PGMs, EM/VI, MCMC, and causal
+    adjustment, plus a taxonomy diagram contrasting Exact VE/BP, Mean-Field VI,
+    Amortized VI, Score Matching/NCE, MH/HMC, and SMC.

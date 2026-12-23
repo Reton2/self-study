@@ -1,0 +1,363 @@
+id: nesy-101
+slug: formal-logic-fixpoint-semantics-automated-reasoning
+title: Formal Logic, Fixpoint Semantics & Automated Reasoning
+track: nesy
+tier: 1
+plan: core
+level: foundational
+duration_weeks: 6
+weekly_hours: 8
+total_hours: 48
+prerequisites:
+  - math-101
+prerequisite_skills:
+  - >-
+    Proof fluency from math-101; familiarity with basic NLP syntax and semantics
+    concepts (recommended for linguistic examples)
+motivation: >-
+  Focuses directly on the symbolic foundations of Neuro-Symbolic AI: classical
+  logic, SAT, Binary Decision Diagrams (BDDs), modal logics, lattice/fixpoint
+  semantics, and Answer Set Programming (ASP).
+aims:
+  - >-
+    Build rigorous proof-theoretic and model-theoretic mastery of propositional,
+    first-order, and modal logics.
+  - >-
+    Master Binary Decision Diagrams, Horn clauses, well-founded semantics, and
+    stable model semantics (ASP).
+learning_outcomes:
+  - >-
+    Write formal natural-deduction proofs and evaluate satisfiability/entailment
+    across propositional and predicate logic.
+  - >-
+    Compile Boolean functions into Reduced Ordered BDDs (ROBDDs) and connect
+    them to tractable probabilistic circuits.
+  - >-
+    Define least fixpoints of immediate-consequence operators and distinguish
+    program completion, well-founded, and stable-model semantics.
+primary_resources:
+  - resource_id: huth_ryan2
+    focus: Chapters 1, 2, 5, 6 (propositional, predicate, modal logic, BDDs)
+  - resource_id: riguzzi_plp2
+    focus: Chapter 1 (1.1-1.4) and Chapter 6 (6.1-6.2)
+  - resource_id: lifschitz_asp
+    focus: >-
+      Chapters 1, 3-6 (mathematical theory of stable models & worked exercises
+      with solutions)
+supplementary_resources:
+  - resource_id: hitzler_sarker_2022
+    focus: 'Chapter 3 (Logic Meets Learning: From Aristotle to Neural Networks)'
+optional_open_courses: []
+weeks:
+  - week: 1
+    theme: Propositional Logic, Natural Deduction & SAT/CNF
+    estimated_hours: 8
+    lessons:
+      - id: nesy-101-w01-l1
+        title: Propositional Syntax & Natural Deduction
+        estimated_hours: 2.5
+        readings:
+          - resource_id: huth_ryan2
+            sections: 'Chapter 1: 1.1-1.2 (Declarative Sentences & Natural Deduction)'
+          - resource_id: hitzler_sarker_2022
+            sections: 'Chapter 3: Logic Meets Learning: From Aristotle to Neural Networks'
+        exercises:
+          - type: book_exercise_set
+            ref: Huth & Ryan 2e, Exercises 1.2 (natural deduction proofs)
+        checkpoint: >-
+          Construct a natural-deduction proof of $(p \to q) \to (\neg q \to \neg
+          p)$ and proof by contradiction without peeking.
+      - id: nesy-101-w01-l2
+        title: Semantics, Soundness & Completeness
+        estimated_hours: 2.5
+        readings:
+          - resource_id: huth_ryan2
+            sections: >-
+              Chapter 1: 1.3-1.4 (Propositional Logic as a Formal Language &
+              Semantics)
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Huth & Ryan 2e, Exercises 1.4 (semantic entailment &
+              soundness/completeness)
+        checkpoint: >-
+          Distinguish syntactic derivability ($\Gamma \vdash \phi$) from
+          semantic entailment ($\Gamma \models \phi$) and state Soundness vs.
+          Completeness.
+      - id: nesy-101-w01-l3
+        title: Normal Forms (CNF/DNF), Horn Clauses & SAT Solving
+        estimated_hours: 3
+        readings:
+          - resource_id: huth_ryan2
+            sections: 'Chapter 1: 1.5-1.6 (CNF, Horn Clauses & SAT Solvers)'
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Huth & Ryan 2e, Exercises 1.5-1.6 (CNF conversion & Horn-SAT
+              marking)
+        checkpoint: >-
+          Convert an arbitrary formula into equisatisfiable CNF and trace unit
+          propagation on a small 3-SAT instance.
+  - week: 2
+    theme: First-Order (Predicate) Logic, Unification & Compactness
+    estimated_hours: 8
+    lessons:
+      - id: nesy-101-w02-l1
+        title: First-Order Syntax, Quantifiers & NLP Formalization
+        estimated_hours: 2.5
+        readings:
+          - resource_id: huth_ryan2
+            sections: >-
+              Chapter 2: 2.1-2.2 (Need for Richer Language & Predicate Logic as
+              Formal Language)
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Huth & Ryan 2e, Exercises 2.2 (quantifier scope, free/bound
+              variables, substitution)
+        checkpoint: >-
+          Formalize 10 ambiguous English sentences (quantifier scope, donkey
+          anaphora) into FOL without variable capture.
+      - id: nesy-101-w02-l2
+        title: Natural Deduction for Predicate Logic
+        estimated_hours: 2.5
+        readings:
+          - resource_id: huth_ryan2
+            sections: 'Chapter 2: 2.3 Proof Theory of Predicate Logic'
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Huth & Ryan 2e, Exercises 2.3 (quantifier introduction/elimination
+              proofs)
+        checkpoint: >-
+          Prove $\forall x (P(x) \to Q(x)), \exists x P(x) \vdash \exists x
+          Q(x)$ cleanly using natural deduction.
+      - id: nesy-101-w02-l3
+        title: Models, Semantics, Compactness & Undecidability
+        estimated_hours: 3
+        readings:
+          - resource_id: huth_ryan2
+            sections: >-
+              Chapter 2: 2.4-2.6 (Semantics of Predicate Logic, Undecidability,
+              Expressive Power)
+        exercises:
+          - type: book_exercise_set
+            ref: Huth & Ryan 2e, Exercises 2.4 (constructing finite countermodels)
+        checkpoint: >-
+          Construct a finite structure showing $\forall x \exists y R(x,y)
+          \not\models \exists y \forall x R(x,y)$.
+  - week: 3
+    theme: Binary Decision Diagrams (BDDs) & Knowledge Compilation
+    estimated_hours: 8
+    lessons:
+      - id: nesy-101-w03-l1
+        title: Shannon Expansion & Ordered BDDs
+        estimated_hours: 2.5
+        readings:
+          - resource_id: huth_ryan2
+            sections: >-
+              Chapter 6: 6.1 Representing Boolean Functions (Decision Trees &
+              OBDDs)
+        exercises:
+          - type: book_exercise_set
+            ref: Huth & Ryan 2e, Exercises 6.1 (building OBDDs by hand)
+        checkpoint: >-
+          Apply the three reduction rules (duplicate terminals, redundant tests,
+          duplicate non-terminals) to produce a canonical ROBDD.
+      - id: nesy-101-w03-l2
+        title: Variable Ordering Sensitivity & Canonicity
+        estimated_hours: 2.5
+        readings:
+          - resource_id: huth_ryan2
+            sections: >-
+              Chapter 6: 6.1.3-6.1.4 (Reduced OBDDs & Variable Ordering
+              Sensitivity)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Compile $(x_1 \land y_1) \lor (x_2 \land y_2) \lor (x_3 \land
+              y_3)$ into ROBDDs under two variable orderings and compare node
+              counts.
+        checkpoint: >-
+          Explain why ROBDD equivalence checking is $O(1)$ once compiled, while
+          variable ordering can cause exponential blowup.
+      - id: nesy-101-w03-l3
+        title: 'Algorithms on ROBDDs: Apply, Restrict & Weighted Counting Bridge'
+        estimated_hours: 3
+        readings:
+          - resource_id: huth_ryan2
+            sections: >-
+              Chapter 6: 6.2 Algorithms for Reduced OBDDs (Apply, Restrict,
+              Exists)
+        exercises:
+          - type: book_exercise_set
+            ref: Huth & Ryan 2e, Exercises 6.2
+        checkpoint: >-
+          Show how a single bottom-up pass on a ROBDD computes the exact
+          probability of a Boolean formula over independent variables.
+  - week: 4
+    theme: Modal Logics & Multi-Agent / Knowledge Representation
+    estimated_hours: 8
+    lessons:
+      - id: nesy-101-w04-l1
+        title: Basic Modal Logic, Kripke Models & Accessibility Relations
+        estimated_hours: 2.5
+        readings:
+          - resource_id: huth_ryan2
+            sections: 'Chapter 5: 5.1-5.2 (Modes of Truth & Basic Modal Logic K)'
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Huth & Ryan 2e, Exercises 5.2 (evaluating $\Box\phi$ and
+              $\Diamond\phi$ on Kripke frames)
+        checkpoint: >-
+          Evaluate nested modal formulas on a 4-world Kripke model and explain
+          why $\Box(p \to q) \to (\Box p \to \Box q)$ is valid in all frames.
+      - id: nesy-101-w04-l2
+        title: Frame Correspondence (T, 4, 5, S5) & Epistemic Logic
+        estimated_hours: 2.5
+        readings:
+          - resource_id: huth_ryan2
+            sections: >-
+              Chapter 5: 5.3 Logic Engineering (T, D, 4, 5, S5 & Epistemic
+              Logic)
+        exercises:
+          - type: book_exercise_set
+            ref: Huth & Ryan 2e, Exercises 5.3 (frame correspondence proofs)
+        checkpoint: >-
+          Prove frame correspondence between reflexivity of the accessibility
+          relation $R$ and Axiom T ($\Box\phi \to \phi$).
+      - id: nesy-101-w04-l3
+        title: Natural Deduction for Modal Logic & Multi-Agent Knowledge
+        estimated_hours: 3
+        readings:
+          - resource_id: huth_ryan2
+            sections: >-
+              Chapter 5: 5.4-5.5 (Natural Deduction for K/S4/S5 & Multi-Agent
+              Knowledge)
+        exercises:
+          - type: book_exercise_set
+            ref: Huth & Ryan 2e, Exercises 5.4-5.5
+        checkpoint: >-
+          Connect Kripke accessibility relations to relational edges in
+          Description Logics and Knowledge Graphs.
+  - week: 5
+    theme: Orders, Lattices, Fixpoints & Definite Logic Programs
+    estimated_hours: 8
+    lessons:
+      - id: nesy-101-w05-l1
+        title: Partial Orders, Complete Lattices & Knaster-Tarski Fixpoints
+        estimated_hours: 2.5
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 1: 1.1 Orders, Lattices, Ordinals; 1.2 Mappings and
+              Fixpoints
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              State and sketch the proof of Knaster-Tarski for a monotone
+              operator $T$ on a complete lattice.
+        checkpoint: >-
+          Explain why continuity of $T$ guarantees reaching the least fixpoint
+          $\mathrm{lfp}(T)$ in $\omega$ steps.
+      - id: nesy-101-w05-l2
+        title: Definite Horn Programs, Herbrand Models & the $T_P$ Operator
+        estimated_hours: 2.5
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 1: 1.3 Logic Programming (Herbrand Base, Least Herbrand
+              Model, $T_P$)
+          - resource_id: lifschitz_asp
+            sections: >-
+              Chapter 1 (Introduction) & Chapter 4 (Propositional Programs and
+              Minimal Models)
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Lifschitz Answer Set Programming (2019), Chapter 4 exercises
+              (verify against included solutions)
+        checkpoint: >-
+          Compute $\mathrm{lfp}(T_P)$ step-by-step for a recursive
+          graph-reachability logic program.
+      - id: nesy-101-w05-l3
+        title: SLD Resolution & Top-Down vs. Bottom-Up Evaluation
+        estimated_hours: 3
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 1: 1.3 (SLD Resolution & Unification)'
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Trace an SLD resolution tree with most-general unifiers (MGUs) on
+              a 4-rule kinship program.
+        checkpoint: >-
+          Contrast bottom-up $T_P$ grounding (Datalog/ASP) with top-down
+          goal-directed SLD resolution (Prolog).
+  - week: 6
+    theme: Negation as Failure, Well-Founded & Stable Model Semantics (ASP)
+    estimated_hours: 8
+    lessons:
+      - id: nesy-101-w06-l1
+        title: Normal Logic Programs, Clark Completion & Well-Founded Semantics
+        estimated_hours: 2.5
+        readings:
+          - resource_id: riguzzi_plp2
+            sections: >-
+              Chapter 1: 1.4 Normal Logic Programs (1.4.1 Clark Completion,
+              1.4.2 Well-Founded Semantics)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Compute the 3-valued well-founded model (true, false, undefined)
+              for a normal program with an odd negation cycle.
+        checkpoint: >-
+          Explain why naive negation-as-failure breaks monotonicity of $T_P$ and
+          why Clark completion fails on positive recursion.
+      - id: nesy-101-w06-l2
+        title: Gelfond-Lifschitz Reduct & Stable Model Semantics
+        estimated_hours: 2.5
+        readings:
+          - resource_id: lifschitz_asp
+            sections: >-
+              Chapter 5 (Programs with Negation); Chapter 6 (Mathematics of
+              Stable Models)
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 1: 1.4.3 Stable Model Semantics'
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Lifschitz Answer Set Programming (2019), Chapters 5-6 exercises
+              (with complete solutions)
+        checkpoint: >-
+          Compute the Gelfond-Lifschitz reduct $P^I$ by hand and find all stable
+          models of 5 small programs with even/odd negation cycles.
+      - id: nesy-101-w06-l3
+        title: Answer Set Programming in Practice (Generate-Define-Test)
+        estimated_hours: 3
+        readings:
+          - resource_id: lifschitz_asp
+            sections: Chapter 3 (Combinatorial Search in ASP)
+          - resource_id: riguzzi_plp2
+            sections: 'Chapter 6: 6.1-6.2 (Features of ASP)'
+        videos:
+          - title: >-
+              Answer Set Programming (Potassco official lectures & 'ASP in a
+              Nutshell')
+            source: Torsten Schaub / Potassco (YouTube / Simons Institute)
+            optional: true
+        exercises:
+          - type: coding_optional
+            ref: >-
+              Encode a combinatorial graph-coloring or linguistic constraint
+              problem in clingo (Potassco).
+        checkpoint: >-
+          Contrast classical FOL monotonicity with ASP non-monotonic default
+          negation (`not p`) and choice rules.
+capstone:
+  title: Logic-to-ROBDD Compiler & ASP Mini-Engine Exercise
+  deliverable: >-
+    A short Python/notes deliverable compiling a propositional KB with
+    linguistic constraints into a ROBDD and evaluating exact
+    truth-table/weighted queries.

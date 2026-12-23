@@ -1,0 +1,524 @@
+id: math-202
+slug: convex-optimization-duality-theory
+title: Convex Optimization & Duality Theory
+track: math
+tier: 2
+plan: core
+level: intermediate
+duration_weeks: 8
+weekly_hours: 9
+total_hours: 72
+prerequisites:
+  - math-101
+  - math-102
+prerequisite_skills:
+  - PSD matrices, Hessians, quadratic forms, gradients, and inner products
+motivation: >-
+  Optimization is the engine of both classical ML (SVMs, LASSO, logistic
+  regression, max-entropy) and variational/dual relaxations. Knowing duality,
+  KKT, Fenchel conjugates, proximal operators, and oracle convergence rates
+  turns optimization papers from opaque magic into geometry.
+aims:
+  - >-
+    Develop geometric and algebraic fluency in convex sets, functions, conic
+    programs, and Lagrangian/Fenchel duality.
+  - >-
+    Master first-order, proximal, accelerated, Newton, mirror-descent, and
+    stochastic optimization analyses used in modern ML.
+learning_outcomes:
+  - >-
+    Verify convexity using definitions, epigraphs, first/second-order
+    conditions, and convexity-preserving rules.
+  - >-
+    Formulate Lagrange duals, prove Slater's condition / strong duality, and
+    apply KKT conditions to derive SVMs and regularized estimators.
+  - >-
+    Prove convergence rates for gradient descent, Nesterov acceleration,
+    proximal gradient (ISTA), mirror descent, and SGD.
+primary_resources:
+  - resource_id: boyd_cvx
+    focus: Chapters 2-7 plus algorithms chapters (9-11)
+  - resource_id: bubeck_cvx
+    focus: >-
+      Chapters 3, 4, and 6 (proof-level convergence rates for
+      smooth/accelerated/mirror/SGD)
+supplementary_resources:
+  - resource_id: mohri_fml2
+    focus: Section 4.2.3 (SVM dual) and Fenchel duality appendix
+  - resource_id: murphy_pml2
+    focus: Chapter 6 (6.2-6.3, 6.9) stochastic and submodular optimization bridge
+optional_open_courses:
+  - resource_id: stanford_ee364a
+    optional: true
+    focus: >-
+      Recommended companion: Stanford lectures for Weeks 1-4 & 7 (Sets,
+      Functions, Problems, Duality, Newton, Interior Point)
+  - resource_id: cmu_10_725
+    optional: true
+    focus: >-
+      CMU lectures & scribes for Weeks 5-6 (Subgradients, Proximal Gradient,
+      FISTA, Regularization)
+  - resource_id: stanford_ee364b
+    optional: true
+    focus: >-
+      Stanford lectures for Week 8 (Dual Decomposition, ADMM, Mirror Descent,
+      Operator Splitting)
+weeks:
+  - week: 1
+    theme: Convex Sets, Cones & Separating Hyperplanes
+    estimated_hours: 9
+    lessons:
+      - id: math-202-w01-l1
+        title: Affine Sets, Convex Sets, Hyperplanes & Polyhedra
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 2: 2.1-2.2 (Affine/Convex Sets, Hyperplanes, Halfspaces,
+              Balls, Ellipsoids, Polyhedra, PSD Cone)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lecture 2 (Convex Sets I)
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 2 exercises (first third)
+        checkpoint: >-
+          Prove that the positive semidefinite cone $\mathbb{S}_+^n$ is a convex
+          cone.
+      - id: math-202-w01-l2
+        title: Operations Preserving Convexity & Generalized Inequalities
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 2: 2.3-2.4 (Intersection, Affine/Perspective Functions,
+              Linear-Fractional, Proper Cones)
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 2 exercises (middle third)
+        checkpoint: >-
+          Verify that the intersection of an arbitrary family of convex sets is
+          convex and apply this to an arbitrary sublevel set.
+      - id: math-202-w01-l3
+        title: Separating/Supporting Hyperplanes & Dual Cones
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 2: 2.5-2.6 (Separating & Supporting Hyperplane Theorems,
+              Dual Cones)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lecture 3 (Convex Sets II & Separating Hyperplanes)
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Boyd & Vandenberghe, Chapter 2 exercises on separating hyperplanes
+              and dual cones
+        checkpoint: >-
+          Prove that $\mathbb{S}_+^n$ is self-dual under the trace inner product
+          $\langle X, Y \rangle = \mathrm{tr}(XY)$.
+  - week: 2
+    theme: Convex Functions, Epigraphs & Fenchel Conjugates
+    estimated_hours: 9
+    lessons:
+      - id: math-202-w02-l1
+        title: First/Second-Order Conditions, Epigraphs & Jensen's Inequality
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 3: 3.1 (Basic Properties, First/Second-Order Conditions,
+              Epigraphs, Jensen)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lecture 4 (Convex Functions I)
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 3 exercises on proving convexity
+        checkpoint: >-
+          Prove that log-sum-exp $f(x) = \log \sum_i e^{x_i}$ is convex via its
+          Hessian and Cauchy-Schwarz.
+      - id: math-202-w02-l2
+        title: Operations Preserving Convexity & Perspective Functions
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 3: 3.2 (Nonnegative Sums, Pointwise Supremum, Composition,
+              Minimization, Perspective)
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Boyd & Vandenberghe, Chapter 3 composition and perspective
+              exercises
+        checkpoint: >-
+          Prove that KL divergence $D_{KL}(p \| q)$ is jointly convex in $(p,
+          q)$ using the perspective of $-\log t$.
+      - id: math-202-w02-l3
+        title: The Fenchel Conjugate & Quasiconvexity
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 3: 3.3-3.4 (Conjugate Function $f^*$, Quasiconvex
+              Functions)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lecture 5 (Convex Functions II & Conjugates)
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 3 conjugate exercises
+        checkpoint: >-
+          Compute the Fenchel conjugate of the $\ell_p$ norm and of negative
+          entropy $\sum x_i \log x_i$.
+  - week: 3
+    theme: 'Canonical Convex Problems: LP, QP, SOCP, SDP'
+    estimated_hours: 9
+    lessons:
+      - id: math-202-w03-l1
+        title: Standard Form, Equivalent Problems & First-Order Optimality
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 4: 4.1-4.2 (Optimization Problems, Convex Optimization,
+              Global Optimality)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lectures on Convex Optimization Problems I
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 4 exercises (4.1-4.2)
+        checkpoint: >-
+          Prove that every local minimum of a convex problem is globally optimal
+          and derive $\nabla f_0(x^*)^T(y - x^*) \ge 0$.
+      - id: math-202-w03-l2
+        title: Linear, Quadratic & Second-Order Cone Programs (LP, QP, SOCP)
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: 'Chapter 4: 4.3-4.4 (LP, QP, QCQP, SOCP)'
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 4 LP/QP/SOCP formulation exercises
+        checkpoint: >-
+          Reformulate $\ell_1$-norm minimization $\min \|Ax - b\|_1$ as a linear
+          program using epigraph variables.
+      - id: math-202-w03-l3
+        title: Geometric Programming, Semidefinite Programming (SDP) & Conic Form
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 4: 4.5-4.7 (Geometric Programming, Generalized
+              Inequalities, SDP, Vector Optimization)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lectures on Conic & Semidefinite Programming
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 4 SDP exercises
+        checkpoint: >-
+          Express minimizing the maximum eigenvalue $\lambda_{\max}(A(x))$ as a
+          Semidefinite Program.
+  - week: 4
+    theme: Lagrangian Duality, Strong Duality & KKT Conditions
+    estimated_hours: 9
+    lessons:
+      - id: math-202-w04-l1
+        title: Lagrange Dual Function, Weak Duality & Saddle Points
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 5: 5.1-5.4 (Lagrangian, Dual Function, Dual Problem,
+              Geometric & Saddle-Point Views)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lectures on Duality I
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 5 opening exercises
+        checkpoint: >-
+          Prove that the Lagrange dual function $g(\lambda, \nu)$ is always
+          concave, even when the primal problem is non-convex.
+      - id: math-202-w04-l2
+        title: Slater's Condition, Strong Duality & KKT Optimality
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 5: 5.2.3 (Slater's Condition), 5.5 (Optimality Conditions
+              & KKT), 5.6 (Sensitivity)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lectures on Strong Duality & KKT
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 5 KKT exercises
+        checkpoint: >-
+          State all four KKT conditions and explain why complementary slackness
+          forces $\lambda_i^* = 0$ on inactive constraints.
+      - id: math-202-w04-l3
+        title: Fenchel Duality & Support Vector Machine Dual Derivation
+        estimated_hours: 3
+        readings:
+          - resource_id: mohri_fml2
+            sections: 'Chapter 4: 4.2.2-4.2.3 (SVMs & Dual) and Fenchel duality appendix'
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 5: 5.8-5.9 (Theorems of Alternatives & Generalized
+              Inequalities)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Derive the hard-margin and soft-margin SVM dual QP from scratch
+              using KKT and complementary slackness.
+        checkpoint: >-
+          Identify support vectors directly from complementary slackness in the
+          soft-margin SVM dual.
+  - week: 5
+    theme: Approximation, Regularization & Statistical Estimation
+    estimated_hours: 9
+    lessons:
+      - id: math-202-w05-l1
+        title: Norm Approximation, Least-Norm & Robust Regression
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: 'Chapter 6: 6.1-6.2 (Norm Approximation, Least-Norm, Huber Penalty)'
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 6 exercises (6.1-6.2)
+        checkpoint: >-
+          Compare the sensitivity to outliers of $\ell_2$, $\ell_1$, and Huber
+          loss via their influence/derivative functions.
+      - id: math-202-w05-l2
+        title: Regularization, Ridge/LASSO Geometry & Subgradient Sparsity
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: 'Chapter 6: 6.3-6.5 (Regularized Approximation, Robust Fitting)'
+        optional_open_courses:
+          - resource_id: cmu_10_725
+            optional: true
+            sections: Lectures & scribe notes on Subgradients & LASSO
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Derive the soft-thresholding operator for 1D LASSO via
+              subdifferential optimality $0 \in \partial f(x^*)$.
+        checkpoint: >-
+          Prove why an $\ell_1$ penalty induces exact zero coordinates while
+          $\ell_2$ only shrinks them smoothly.
+      - id: math-202-w05-l3
+        title: Statistical Estimation, Optimal Detectors & Chernoff Bounds
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 7: 7.1-7.5 (Parametric/Nonparametric Estimation, Optimal
+              Detectors, Chernoff Bounds)
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 7 exercises
+        checkpoint: >-
+          Show that logistic regression MLE is a convex optimization problem and
+          relate it to MaxEnt duality.
+  - week: 6
+    theme: First-Order Methods, Proximal Gradient & Nesterov Acceleration
+    estimated_hours: 9
+    lessons:
+      - id: math-202-w06-l1
+        title: Smoothness, Strong Convexity & Gradient Descent Rates
+        estimated_hours: 3
+        readings:
+          - resource_id: bubeck_cvx
+            sections: >-
+              Chapter 3: 3.1-3.4 (Projected Subgradient, Smooth GD, Strongly
+              Convex GD)
+          - resource_id: boyd_cvx
+            sections: 'Chapter 9: 9.1-9.4 (Unconstrained Minimization & Gradient Descent)'
+        optional_open_courses:
+          - resource_id: cmu_10_725
+            optional: true
+            sections: Lectures on Gradient Descent & Convergence Rates
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Prove the $O(1/k)$ rate of GD for $L$-smooth convex functions and
+              linear convergence $(1 - \mu/L)^k$ under $\mu$-strong convexity.
+        checkpoint: >-
+          Explain how the condition number $\kappa = L/\mu$ controls gradient
+          descent's zig-zagging speed.
+      - id: math-202-w06-l2
+        title: Proximal Operators, ISTA & Composite Minimization
+        estimated_hours: 3
+        readings:
+          - resource_id: bubeck_cvx
+            sections: 'Chapter 3: Proximal / Composite Optimization sections'
+        optional_open_courses:
+          - resource_id: cmu_10_725
+            optional: true
+            sections: Lectures & scribes on Proximal Gradient Descent (ISTA)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Derive the closed-form proximal operator for $\lambda\|x\|_1$ and
+              for the indicator of the probability simplex.
+        checkpoint: >-
+          Explain how proximal gradient handles non-smooth $g(x)$ without losing
+          the $O(1/k)$ rate of smooth $f(x)$.
+      - id: math-202-w06-l3
+        title: Nesterov Accelerated Gradient (FISTA) & Lower Bounds
+        estimated_hours: 3
+        readings:
+          - resource_id: bubeck_cvx
+            sections: >-
+              Chapter 3: 3.5-3.7 (Oracle Lower Bounds & Nesterov's Accelerated
+              Gradient Descent)
+        optional_open_courses:
+          - resource_id: cmu_10_725
+            optional: true
+            sections: Lectures on Acceleration & FISTA
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Compare the $O(1/k^2)$ rate of Nesterov acceleration against
+              $O(1/k)$ GD and explain why momentum is non-monotone.
+        checkpoint: >-
+          State the black-box first-order oracle lower bound for $L$-smooth
+          convex minimization.
+  - week: 7
+    theme: Newton's Method, Equality Constraints & Interior-Point Methods
+    estimated_hours: 9
+    lessons:
+      - id: math-202-w07-l1
+        title: Newton's Method, Affine Invariance & Quadratic Convergence
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 9: 9.5 (Newton's Method, Damped vs. Quadratically
+              Convergent Phase)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lectures on Newton's Method
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 9 Newton exercises
+        checkpoint: >-
+          Prove Newton's method is affine-invariant (unlike gradient descent)
+          and link this geometrically to natural gradients.
+      - id: math-202-w07-l2
+        title: Equality-Constrained Minimization & KKT Systems
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 10: Equality-Constrained Minimization (Newton Step,
+              Infeasible Start)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lectures on Equality-Constrained Minimization
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 10 selected exercises
+        checkpoint: >-
+          Write the KKT block linear system for an equality-constrained Newton
+          step and solve via block elimination.
+      - id: math-202-w07-l3
+        title: Logarithmic Barriers, Central Path & Interior-Point Methods
+        estimated_hours: 3
+        readings:
+          - resource_id: boyd_cvx
+            sections: >-
+              Chapter 11: 11.1-11.5 (Inequality-Constrained Minimization, Log
+              Barrier, Central Path)
+        optional_open_courses:
+          - resource_id: stanford_ee364a
+            optional: true
+            sections: Lectures on Interior-Point Methods
+        exercises:
+          - type: book_exercise_set
+            ref: Boyd & Vandenberghe, Chapter 11 barrier method exercises
+        checkpoint: >-
+          Derive the duality gap $m / t$ along the central path for a barrier
+          parameter $t$ with $m$ inequality constraints.
+  - week: 8
+    theme: Mirror Descent, ADMM & Stochastic Optimization
+    estimated_hours: 9
+    lessons:
+      - id: math-202-w08-l1
+        title: Bregman Divergences & Mirror Descent
+        estimated_hours: 3
+        readings:
+          - resource_id: bubeck_cvx
+            sections: >-
+              Chapter 4: Optimization in Non-Euclidean Spaces (Bregman
+              Divergence & Mirror Descent)
+        optional_open_courses:
+          - resource_id: stanford_ee364b
+            optional: true
+            sections: Lecture notes on Mirror Descent
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Derive the exponentiated-gradient / softmax update as mirror
+              descent with negative-entropy mirror map on the simplex.
+        checkpoint: >-
+          Explain why mirror descent achieves $O(\sqrt{\log d / T})$ dependence
+          on dimension $d$ over the simplex.
+      - id: math-202-w08-l2
+        title: Dual Decomposition, Augmented Lagrangians & ADMM
+        estimated_hours: 3
+        readings:
+          - resource_id: murphy_pml2
+            sections: 'Chapter 6: 6.9 Submodular / Structured Optimization overview'
+        optional_open_courses:
+          - resource_id: stanford_ee364b
+            optional: true
+            sections: Lecture notes on Dual Decomposition, Proximal Algorithms & ADMM
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Write the three-step ADMM update (x-update, z-update,
+              dual-variable update) for consensus optimization.
+        checkpoint: >-
+          Explain why adding the quadratic augmented Lagrangian term stabilizes
+          dual ascent without changing the optimum.
+      - id: math-202-w08-l3
+        title: Stochastic Gradient Descent (SGD) & Variance-Reduced Methods
+        estimated_hours: 3
+        readings:
+          - resource_id: bubeck_cvx
+            sections: >-
+              Chapter 6: Convex Optimization and Randomness (SGD & Coordinate
+              Descent)
+          - resource_id: murphy_pml2
+            sections: 'Chapter 6: 6.2-6.3 (Autodiff & Stochastic Optimization)'
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Prove the $O(1/\sqrt{T})$ convergence bound for SGD with bounded
+              stochastic gradients and step size $\eta_t = c/\sqrt{t}$.
+        checkpoint: >-
+          Contrast the per-iteration cost vs. convergence rate trade-off of full
+          GD, SGD, and SVRG.
+capstone:
+  title: Convex Duality & Convergence Lab
+  deliverable: >-
+    Handwritten KKT/dual derivations for SVM, LASSO, and MaxEnt, plus a small
+    Python script comparing GD, ISTA, and Newton on logistic regression vs.
+    theoretical bounds.

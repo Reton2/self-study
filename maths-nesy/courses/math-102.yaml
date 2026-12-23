@@ -1,0 +1,396 @@
+id: math-102
+slug: matrix-differential-calculus-multivariate-optimization
+title: Matrix Differential Calculus & Multivariate Optimization
+track: math
+tier: 1
+plan: core
+level: intermediate
+duration_weeks: 6
+weekly_hours: 8
+total_hours: 48
+prerequisites:
+  - math-101
+prerequisite_skills:
+  - Single-variable differentiation and chain rule
+  - Trace, determinant, inverse, rank, and quadratic forms from math-101
+motivation: >-
+  Develops rigorous multivariate matrix differentiation by unifying Magnus &
+  Neudecker's differential notation ($df$, $dX$) with MIT 18.S096's
+  linear-operator viewpoint for Gaussian MLEs, covariance matrices,
+  determinants, eigenvalues, and neural backpropagation.
+aims:
+  - >-
+    Replace fragile layout-convention rules with coordinate-free total
+    differential identification.
+  - >-
+    Develop effortless fluency with Jacobians, Hessians, Kronecker products,
+    adjoints, and constrained optimality.
+learning_outcomes:
+  - >-
+    Compute first and second differentials of scalar-, vector-, and
+    matrix-valued functions.
+  - >-
+    Apply First and Second Identification Theorems to extract exact Jacobians
+    and Hessians.
+  - >-
+    Differentiate trace expressions, determinants, matrix inverses,
+    Moore-Penrose inverses, and eigenproblems.
+primary_resources:
+  - resource_id: magnus_neudecker
+    focus: Chapters 1-11 (rigorous differential calculus spine)
+  - resource_id: mml_2020
+    focus: Chapters 5 (Vector Calculus) and 7 (Continuous Optimization)
+supplementary_resources:
+  - resource_id: parr_howard
+    focus: Deep-learning backpropagation viewpoint in Week 1
+optional_open_courses:
+  - resource_id: mit_18_s096
+    optional: true
+    focus: >-
+      Recommended companion: All 8 IAP 2023 lectures (16 parts) on derivatives
+      as linear operators, Kronecker/vec, adjoints, Hessians, and eigenproblems
+weeks:
+  - week: 1
+    theme: Derivatives as Linear Operators, Vector Calculus & Autodiff
+    estimated_hours: 8
+    lessons:
+      - id: math-102-w01-l1
+        title: Directional Derivatives, Gradients & Linear-Operator View
+        estimated_hours: 2.5
+        readings:
+          - resource_id: mml_2020
+            sections: >-
+              Chapter 5: 5.1-5.3 (Differentiation of Univariate &
+              Partial/Vector-Valued Functions)
+        optional_open_courses:
+          - resource_id: mit_18_s096
+            optional: true
+            sections: >-
+              Lecture 1 (Parts 1-2: Motivation & Derivatives as Linear
+              Operators)
+        exercises:
+          - type: book_exercise_set
+            ref: Deisenroth MML, Chapter 5 opening exercises
+        checkpoint: >-
+          Express the derivative of $f(X) = X^3$ at matrix $X$ as a linear map
+          $df = f'(X)[dX]$ without taking elementwise partials.
+      - id: math-102-w01-l2
+        title: Jacobians, Matrix Functions & Vector Chain Rule
+        estimated_hours: 2.5
+        readings:
+          - resource_id: mml_2020
+            sections: 'Chapter 5: 5.4-5.5 (Gradients of Matrices & Useful Identities)'
+          - resource_id: parr_howard
+            sections: First half (vector calculus rules & total derivative chain rule)
+        optional_open_courses:
+          - resource_id: mit_18_s096
+            optional: true
+            sections: Lecture 2 Part 1 (Jacobians & Matrix-Valued Functions)
+        exercises:
+          - type: book_exercise_set
+            ref: Deisenroth MML, Chapter 5 matrix-gradient exercises
+        checkpoint: >-
+          Compute the Jacobian of $f(x) = \mathrm{softmax}(Wx + b)$ cleanly in
+          matrix form.
+      - id: math-102-w01-l3
+        title: Backpropagation & Reverse-Mode Differentiation
+        estimated_hours: 3
+        readings:
+          - resource_id: mml_2020
+            sections: >-
+              Chapter 5: 5.6-5.8 (Backpropagation, Automatic Differentiation,
+              Higher-Order Derivatives)
+          - resource_id: parr_howard
+            sections: Second half (matrix calculus for neural layers)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Derive forward-mode JVP and reverse-mode VJP for a 2-layer MLP
+              with cross-entropy loss.
+        checkpoint: >-
+          Explain why reverse-mode AD beats forward-mode AD whenever input
+          dimension $n \gg$ output dimension $m$.
+  - week: 2
+    theme: Kronecker Products, vec Operator & Matrix Algebra Toolkit
+    estimated_hours: 8
+    lessons:
+      - id: math-102-w02-l1
+        title: Partitioned Matrices, Trace & Quadratic Forms
+        estimated_hours: 2.5
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 1: Basic matrix algebra (partitioned inverses, Schur
+              complement, trace, quadratic forms)
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Magnus & Neudecker, Chapter 1 exercises on partitioned inverses
+              and trace
+        checkpoint: >-
+          Verify the block matrix inversion formula (Schur complement) by direct
+          block multiplication.
+      - id: math-102-w02-l2
+        title: Kronecker Products & the vec Operator
+        estimated_hours: 3
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 2: Kronecker product, vec operator, and Moore-Penrose
+              inverse
+        optional_open_courses:
+          - resource_id: mit_18_s096
+            optional: true
+            sections: >-
+              Lecture 2 Part 2 (Vectorization) & Lecture 3 Parts 1-2 (Kronecker
+              Products & Jacobians)
+        exercises:
+          - type: book_exercise_set
+            ref: Magnus & Neudecker, Chapter 2 exercises
+        checkpoint: >-
+          Prove $\mathrm{vec}(AXB) = (B^T \otimes A)\mathrm{vec}(X)$ and
+          $\mathrm{tr}(A^T B) = \mathrm{vec}(A)^T \mathrm{vec}(B)$.
+      - id: math-102-w02-l3
+        title: Hadamard Product, Commutation & Duplication Matrices
+        estimated_hours: 2.5
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 3: Hadamard product, commutation matrix $K_{mn}$, and
+              duplication matrix $D_n$
+        exercises:
+          - type: book_exercise_set
+            ref: Magnus & Neudecker, Chapter 3 exercises
+        checkpoint: >-
+          Explain why symmetry constraints on $\Sigma = \Sigma^T$ require the
+          duplication matrix $D_n$ when extracting exact covariance derivatives.
+  - week: 3
+    theme: Rigorous Total Differentials & First Identification Theorem
+    estimated_hours: 8
+    lessons:
+      - id: math-102-w03-l1
+        title: Fréchet Differentiability & Cauchy-Rule Differentials
+        estimated_hours: 2.5
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 4 (mathematical preliminaries); Chapter 5: 5.1-5.6
+              (Differentials & Differentiability)
+        exercises:
+          - type: book_exercise_set
+            ref: Magnus & Neudecker, Chapter 5 opening exercises
+        checkpoint: >-
+          State Cauchy's invariance of the first differential and explain why
+          $df = Df(x)\,dx$ is coordinate-free.
+      - id: math-102-w03-l2
+        title: First Identification Theorem for Scalar & Vector Functions
+        estimated_hours: 2.5
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 5: 5.7-5.14 (First Identification Theorem, Chain Rule,
+              Mean Value Theorem)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Apply the First Identification Theorem to extract $\partial(x^T A
+              x)/\partial x$ and $\partial\,\mathrm{tr}(AXB)/\partial X$.
+        checkpoint: >-
+          Read off the exact Jacobian matrix $Df(X)$ from $d\,\mathrm{vec} F(X)
+          = A\,d\,\mathrm{vec} X$ without ambiguity.
+      - id: math-102-w03-l3
+        title: Frobenius Inner Products & Adjoint Gradient Methods
+        estimated_hours: 3
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 5 review (differential rules for matrix products and inner
+              products)
+        optional_open_courses:
+          - resource_id: mit_18_s096
+            optional: true
+            sections: >-
+              Lecture 4 (Parts 1-2: Gradients in Other Vector Spaces & Adjoint
+              Methods)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Using $\langle A, B \rangle_F = \mathrm{tr}(A^T B)$, derive the
+              gradient of $L(W) = \|Y - XW\|_F^2 + \lambda\|W\|_F^2$ via $dL$.
+        checkpoint: >-
+          Convert any scalar differential $d\phi = \mathrm{tr}(G^T dX)$ directly
+          into the matrix gradient $\nabla_X \phi = G$.
+  - week: 4
+    theme: Second Differentials, Hessians & Static Optimization
+    estimated_hours: 8
+    lessons:
+      - id: math-102-w04-l1
+        title: Second Differentials & the Second Identification Theorem
+        estimated_hours: 3
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 6: The Second Differential (Hessian Matrix & Second
+              Identification Theorem)
+        optional_open_courses:
+          - resource_id: mit_18_s096
+            optional: true
+            sections: >-
+              Lecture 7 Part 2 (Second Derivatives, Bilinear Forms & Hessian
+              Matrices)
+        exercises:
+          - type: book_exercise_set
+            ref: Magnus & Neudecker, Chapter 6 exercises
+        checkpoint: >-
+          Given $d^2 f(x) = (dx)^T B\,dx$, prove that the Hessian is $H(x) =
+          \frac{1}{2}(B + B^T)$.
+      - id: math-102-w04-l2
+        title: Unconstrained & Equality-Constrained Static Optimization
+        estimated_hours: 2.5
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 7: Static Optimization (necessary & sufficient conditions,
+              Lagrange multipliers)
+        exercises:
+          - type: book_exercise_set
+            ref: Magnus & Neudecker, Chapter 7 exercises
+        checkpoint: >-
+          Derive the Hessian of negative log-likelihood for ridge logistic
+          regression via $d^2 f$ and verify positive definiteness.
+      - id: math-102-w04-l3
+        title: Continuous Optimization & Constrained ML Formulations
+        estimated_hours: 2.5
+        readings:
+          - resource_id: mml_2020
+            sections: >-
+              Chapter 7: Continuous Optimization (gradient descent, constrained
+              optimization & Lagrange duality preview)
+        exercises:
+          - type: book_exercise_set
+            ref: Deisenroth MML, Chapter 7 exercises
+        checkpoint: >-
+          Solve $\max_u u^T S u$ subject to $\|u\|_2^2 = 1$ via Lagrange
+          multipliers and verify second-order optimality.
+  - week: 5
+    theme: Differentials of Determinants, Inverses & Eigenvalues
+    estimated_hours: 8
+    lessons:
+      - id: math-102-w05-l1
+        title: Differentials of Matrix Inverses & Determinants
+        estimated_hours: 2.5
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 8: 8.1-8.4 (Inverse, Determinant, Log-Determinant &
+              Adjoint)
+        optional_open_courses:
+          - resource_id: mit_18_s096
+            optional: true
+            sections: Lecture 5 Part 1 (Derivative of Matrix Determinant & Inverse)
+        exercises:
+          - type: book_exercise_set
+            ref: >-
+              Magnus & Neudecker, Chapter 8 exercises on inverses and
+              determinants
+        checkpoint: >-
+          Prove $d(X^{-1}) = -X^{-1}(dX)X^{-1}$ and $d(\log\det X) =
+          \mathrm{tr}(X^{-1}dX)$ for SPD $X$.
+      - id: math-102-w05-l2
+        title: Differentials of Eigenvalues, Eigenvectors & MP Inverses
+        estimated_hours: 2.5
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 8: 8.5-8.9 (Moore-Penrose Inverse, Simple Eigenvalues &
+              Eigenvectors)
+        optional_open_courses:
+          - resource_id: mit_18_s096
+            optional: true
+            sections: Lecture 8 Part 1 (Derivatives of Eigenproblems)
+        exercises:
+          - type: book_exercise_set
+            ref: Magnus & Neudecker, Chapter 8 eigenvalue exercises
+        checkpoint: >-
+          Prove that for a simple eigenvalue $\lambda$ of symmetric $X$ with
+          unit eigenvector $u$, $d\lambda = u^T (dX) u$.
+      - id: math-102-w05-l3
+        title: First-Order Matrix Jacobians & Multivariate Gaussian MLE
+        estimated_hours: 3
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 9: First-Order Differentials and Jacobian Matrices (trace,
+              determinant, powers)
+        exercises:
+          - type: book_exercise_set
+            ref: Magnus & Neudecker, Chapter 9 exercises
+          - type: self_check_derivation
+            ref: >-
+              Derive the MLE for multivariate Gaussian $\mu$, $\Sigma$, and
+              precision $\Lambda = \Sigma^{-1}$ purely via $d\ell$.
+        checkpoint: >-
+          Compute $\partial \ell / \partial \Lambda$ for $\ell(\Lambda) =
+          \frac{N}{2}\log\det\Lambda - \frac{N}{2}\mathrm{tr}(\Lambda S)$ in
+          three lines.
+  - week: 6
+    theme: Second-Order Matrix Hessians, Adjoints & Matrix Inequalities
+    estimated_hours: 8
+    lessons:
+      - id: math-102-w06-l1
+        title: Second-Order Matrix Differentials & Fisher Information
+        estimated_hours: 3
+        readings:
+          - resource_id: magnus_neudecker
+            sections: 'Chapter 10: Second-Order Differentials and Hessian Matrices'
+        exercises:
+          - type: book_exercise_set
+            ref: Magnus & Neudecker, Chapter 10 exercises
+          - type: self_check_derivation
+            ref: >-
+              Derive the Fisher information matrix (negative expected Hessian)
+              of $\mathcal{N}(\mu, \Sigma)$ w.r.t. $\mu$ and
+              $\mathrm{vec}(\Sigma)$.
+        checkpoint: >-
+          Compute $d^2(\log\det X) = -\mathrm{tr}(X^{-1}(dX)X^{-1}(dX))$ and
+          deduce concavity of $\log\det$ on $\mathbb{S}_{++}^n$.
+      - id: math-102-w06-l2
+        title: Rayleigh Quotients & Matrix Variational Inequalities
+        estimated_hours: 2.5
+        readings:
+          - resource_id: magnus_neudecker
+            sections: >-
+              Chapter 11: Inequalities (Cauchy-Schwarz, Rayleigh Quotient,
+              Fischer's Min-Max Theorem)
+        exercises:
+          - type: book_exercise_set
+            ref: Magnus & Neudecker, Chapter 11 exercises
+        checkpoint: >-
+          Derive the stationarity condition of the Rayleigh quotient and confirm
+          its extrema at $\lambda_{\min}$ and $\lambda_{\max}$.
+      - id: math-102-w06-l3
+        title: Dual Numbers, Computational Graphs & Calculus of Variations Preview
+        estimated_hours: 2.5
+        readings:
+          - resource_id: magnus_neudecker
+            sections: Review key differential identities from Chapters 8-10
+        optional_open_courses:
+          - resource_id: mit_18_s096
+            optional: true
+            sections: >-
+              Lecture 5 Parts 2-3, Lecture 6 Part 2 (Calculus of Variations) &
+              Lecture 8 Part 2 (Autodiff on Graphs)
+        exercises:
+          - type: self_check_derivation
+            ref: >-
+              Use dual numbers $a + b\varepsilon$ ($\varepsilon^2 = 0$) to
+              compute exact derivatives of $f(x) = \log(1 + e^{-x})$.
+        checkpoint: >-
+          Explain how functional derivatives in calculus of variations
+          generalize matrix differentials (previewing VI in math-203).
+capstone:
+  title: Matrix Differential Formula Proofbook
+  deliverable: >-
+    A verified derivation notebook deriving Gaussian MLE, Factor Analysis
+    likelihood gradients, ridge/GLS normal equations, and log-det Hessians via
+    $df$ and $d^2 f$.
