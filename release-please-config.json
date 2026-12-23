@@ -16,7 +16,7 @@
       ]
     },
     "maths-nesy": {
-      "component": "sample-curriculum",
+      "component": "maths-nesy",
       "extra-files": [
         {
           "type": "yaml",
