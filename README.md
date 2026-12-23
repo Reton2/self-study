@@ -12,16 +12,16 @@ JSON Schemas in `schemas/`:
 To run formatter/linter:
 
 ```bash
-pip install pyyaml jsonschema
+npm install
 
 # Check formatting and schema compliance
-python3 scripts/yaml_tool.py check
+npm run yaml:check
 
 # Format all program.yaml and courses/*.yaml files in place
-python3 scripts/yaml_tool.py format
+npm run yaml:format
 ```
 
-The **Format & Lint YAML** workflow runs `check` on PR commit and merge to main to Validate.
+The **Format & Lint YAML** workflow runs `check` on PRs (and as a prerequisite to **Release Programs** on `main`) using `js-yaml` with default options to match Release Please's YAML updater.
 
 ## Releases
 
@@ -35,7 +35,7 @@ Each folder containing a `program.yaml` is released independently as a `.zip` pa
 
 1. Add `<folder>/program.yaml` and `<folder>/courses/*.yaml` matching the JSON Schemas in `schemas/`.
 2. Register `<folder>` in `release-please-config.json` (with `type: "yaml"` and `jsonpath: "$.program.version"`) and `.release-please-manifest.json`.
-3. Run `python3 scripts/yaml_tool.py format` and `python3 scripts/yaml_tool.py check`.
+3. Run `npm run yaml:format` and `npm run yaml:check`.
 
 ## License
 

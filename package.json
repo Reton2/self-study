@@ -1,0 +1,13 @@
+{
+  "name": "self-study-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "yaml:check": "node scripts/yaml_tool.mjs check",
+    "yaml:format": "node scripts/yaml_tool.mjs format"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "js-yaml": "^4.1.0"
+  }
+}
