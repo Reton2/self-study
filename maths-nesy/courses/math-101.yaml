@@ -1,0 +1,400 @@
+id: math-101
+slug: proof-writing-abstract-linear-algebra-spectral-theory
+title: "Proof Writing, Abstract Linear Algebra & Spectral Theory"
+track: math
+tier: 1
+plan: core
+level: foundational
+duration_weeks: 8
+weekly_hours: 8
+total_hours: 64
+prerequisites: []
+prerequisite_skills:
+  - "Introductory vectors, matrices, and basic complex numbers"
+  - "Basic Python/NumPy fluency"
+motivation: "Builds the operator-first linear algebra and formal proof mechanics underlying machine learning theory—covering linear operators, inner products, projections, spectral decompositions, and quadratic forms from first principles."
+aims:
+  - "Rebuild formal mathematical proof fluency alongside operator-first linear algebra."
+  - "Master the geometric and spectral theorems behind PCA, ridge regression, covariance matrices, and low-rank approximations."
+learning_outcomes:
+  - "Construct direct, contrapositive, contradiction, and induction proofs cleanly."
+  - "Prove and apply the Fundamental Theorem of Linear Maps, Spectral Theorem, and Singular Value Decomposition (SVD)."
+  - "Manipulate positive (semi)definite operators, quadratic forms, bilinear forms, pseudoinverses, and Cholesky/QR factorizations."
+primary_resources:
+  - resource_id: axler_ladr4
+    focus: "Chapters 1-9 (complete proof-based spine)"
+  - resource_id: mml_2020
+    focus: "Chapters 2-4 for ML geometric grounding"
+supplementary_resources:
+  - resource_id: hammack_proof
+    focus: "Proof-writing ramp in Week 1"
+  - resource_id: strang_lald
+    focus: "ML matrix factorization bridge (Weeks 6-7)"
+optional_open_courses:
+  - resource_id: mit_18_065
+    optional: true
+    focus: "SPD matrices, SVD, Eckart-Young, norms, and PCA (Weeks 5-7)"
+  - resource_id: mit_18_06
+    optional: true
+    focus: "Selective repair on Four Fundamental Subspaces & Orthogonality"
+weeks:
+  - week: 1
+    theme: "Proof Mechanics & Vector Spaces"
+    estimated_hours: 8
+    lessons:
+      - id: "math-101-w01-l1"
+        title: "Direct, Contrapositive & Contradiction Proofs"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: hammack_proof
+            sections: "Chapters 4-6 (Direct Proof, Contrapositive, Contradiction)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Hammack Book of Proof, 6-8 odd exercises across Ch. 4-6"
+        checkpoint: "Prove $\\sqrt{2}$ is irrational and prove $n^2$ even $\\implies n$ even via contrapositive without notes."
+      - id: "math-101-w01-l2"
+        title: "Mathematical Induction & Vector Space Axioms"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: hammack_proof
+            sections: "Chapter 10 (Mathematical Induction)"
+          - resource_id: axler_ladr4
+            sections: "Chapter 1: 1A $\\mathbb{R}^n$ and $\\mathbb{C}^n$, 1B Definition of Vector Space"
+        videos:
+          - title: "LADR 1A-1B companion videos"
+            source: "Sheldon Axler (linear.axler.net)"
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 1B"
+        checkpoint: "Verify whether $\\mathbb{R}^2$ with non-standard scalar multiplication satisfies all 8 vector space axioms."
+      - id: "math-101-w01-l3"
+        title: "Subspaces, Sums & Direct Sums"
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 1: 1C Subspaces"
+        videos:
+          - title: "LADR 1C companion video"
+            source: "Sheldon Axler (linear.axler.net)"
+            optional: true
+          - title: "Essence of Linear Algebra (Vectors, linear combinations, span)"
+            source: "3Blue1Brown (YouTube)"
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 1C (subspace criteria and direct-sum proofs)"
+        checkpoint: "Prove $U \\subseteq V$ is a subspace iff $0 \\in U$ and $U$ is closed under addition and scalar multiplication."
+  - week: 2
+    theme: "Finite-Dimensional Vector Spaces: Span, Basis & Dimension"
+    estimated_hours: 8
+    lessons:
+      - id: "math-101-w02-l1"
+        title: "Span & Linear Independence"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 2: 2A Span and Linear Independence"
+          - resource_id: mml_2020
+            sections: "Chapter 2: 2.1-2.5 (Systems, Matrices, Vector Spaces, Linear Independence)"
+        optional_open_courses:
+          - resource_id: mit_18_06
+            optional: true
+            sections: "Lecture on Independence, Basis, and Dimension"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 2A (Linear Dependence Lemma applications)"
+        checkpoint: "Prove the Linear Dependence Lemma and explain why a linearly independent list cannot exceed a spanning list in length."
+      - id: "math-101-w02-l2"
+        title: "Bases & Extension/Reduction Theorems"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 2: 2B Bases"
+          - resource_id: mml_2020
+            sections: "Chapter 2: 2.6 Basis and Rank"
+        videos:
+          - title: "LADR 2B companion video"
+            source: "Sheldon Axler (linear.axler.net)"
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 2B"
+        checkpoint: "Prove that every linearly independent list in a finite-dimensional vector space extends to a basis."
+      - id: "math-101-w02-l3"
+        title: "Dimension & Subspace Sum Formula"
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 2: 2C Dimension"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 2C"
+        checkpoint: "Prove that every two bases of $V$ have equal length and derive $\\dim(U_1 + U_2) = \\dim U_1 + \\dim U_2 - \\dim(U_1 \\cap U_2)$."
+  - week: 3
+    theme: "Linear Maps, Matrices & Isomorphisms"
+    estimated_hours: 8
+    lessons:
+      - id: "math-101-w03-l1"
+        title: "Linear Maps, Null Spaces & Rank-Nullity"
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 3: 3A Vector Space of Linear Maps, 3B Null Spaces and Ranges"
+        optional_open_courses:
+          - resource_id: mit_18_06
+            optional: true
+            sections: "Lectures on The Four Fundamental Subspaces"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 3A-3B"
+        checkpoint: "Prove the Fundamental Theorem of Linear Maps: $\\dim V = \\dim \\operatorname{null} T + \\dim \\operatorname{range} T$."
+      - id: "math-101-w03-l2"
+        title: "Matrices of Linear Maps & Change of Basis"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 3: 3C Matrices"
+          - resource_id: mml_2020
+            sections: "Chapter 2: 2.7 Linear Mappings"
+        videos:
+          - title: "LADR 3C companion video"
+            source: "Sheldon Axler (linear.axler.net)"
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 3C"
+        checkpoint: "Derive the matrix representation of a linear operator under a change-of-basis transformation $P^{-1}AP$."
+      - id: "math-101-w03-l3"
+        title: "Invertibility, Isomorphisms & Dual Spaces"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 3: 3D Invertibility and Isomorphisms; skim 3F Duality (linear functionals)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 3D"
+        checkpoint: "Prove that for $T \\in \\mathcal{L}(V)$ on finite-dimensional $V$, injectivity, surjectivity, and invertibility are equivalent."
+  - week: 4
+    theme: "Polynomials, Eigenvalues & Upper-Triangular Form"
+    estimated_hours: 8
+    lessons:
+      - id: "math-101-w04-l1"
+        title: "Polynomials, Invariant Subspaces & Existence of Eigenvalues"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 4: Polynomials; Chapter 5: 5A Invariant Subspaces"
+        videos:
+          - title: "LADR 5A companion video"
+            source: "Sheldon Axler (linear.axler.net)"
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 5A"
+        checkpoint: "Prove every operator on a finite-dimensional nonzero complex vector space has an eigenvalue without using determinants."
+      - id: "math-101-w04-l2"
+        title: "Minimal Polynomial & Upper-Triangular Matrices"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 5: 5B The Minimal Polynomial, 5C Upper-Triangular Matrices"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 5B-5C"
+        checkpoint: "Prove that an operator has an upper-triangular matrix iff its minimal polynomial factors into linear factors."
+      - id: "math-101-w04-l3"
+        title: "Diagonalizability & Commuting Operators"
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 5: 5D Diagonalizable Operators, 5E Commuting Operators"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 5D-5E"
+        checkpoint: "State and prove the necessary and sufficient condition for simultaneous diagonalization of commuting operators."
+  - week: 5
+    theme: "Inner Product Spaces, Projections & Pseudoinverses"
+    estimated_hours: 8
+    lessons:
+      - id: "math-101-w05-l1"
+        title: "Inner Products, Norms & Cauchy-Schwarz"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 6: 6A Inner Products and Norms"
+          - resource_id: mml_2020
+            sections: "Chapter 3: 3.1-3.4 (Norms, Inner Products, Lengths, Angles)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 6A"
+        checkpoint: "Prove the Cauchy-Schwarz Inequality and Triangle Inequality from inner-product axioms alone."
+      - id: "math-101-w05-l2"
+        title: "Orthonormal Bases, Gram-Schmidt & Riesz Representation"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 6: 6B Orthonormal Bases"
+          - resource_id: mml_2020
+            sections: "Chapter 3: 3.5-3.8 (Orthogonality, Orthonormal Basis, Projections)"
+        optional_open_courses:
+          - resource_id: mit_18_065
+            optional: true
+            sections: "Opening lectures on orthogonality and least squares"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 6B"
+        checkpoint: "Prove the finite-dimensional Riesz Representation Theorem: every linear functional is $\\langle \\cdot, u \\rangle$ for a unique $u$."
+      - id: "math-101-w05-l3"
+        title: "Orthogonal Projections, Least Squares & Pseudoinverse"
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 6: 6C Orthogonal Projections and Minimization Problems (incl. pseudoinverse)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 6C"
+        checkpoint: "Derive the normal equations and geometric interpretation of the Moore-Penrose pseudoinverse on paper."
+  - week: 6
+    theme: "Spectral Theorem, Positive Operators & Matrix Factorizations"
+    estimated_hours: 8
+    lessons:
+      - id: "math-101-w06-l1"
+        title: "Adjoints, Self-Adjoint & Normal Operators"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 7: 7A Self-Adjoint and Normal Operators"
+        videos:
+          - title: "LADR 7A-7B companion videos"
+            source: "Sheldon Axler (linear.axler.net)"
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 7A"
+        checkpoint: "Prove every eigenvalue of a self-adjoint operator is real and eigenvectors for distinct eigenvalues are orthogonal."
+      - id: "math-101-w06-l2"
+        title: "Real & Complex Spectral Theorems"
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 7: 7B The Spectral Theorem"
+          - resource_id: mml_2020
+            sections: "Chapter 4: 4.1-4.4 (Determinants, Eigenvalues, Diagonalization)"
+        optional_open_courses:
+          - resource_id: mit_18_065
+            optional: true
+            sections: "Lectures on Symmetric Positive Definite Matrices & Eigenvalues"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 7B"
+        checkpoint: "Prove the Real Spectral Theorem: a real matrix is symmetric iff it is orthogonally diagonalizable."
+      - id: "math-101-w06-l3"
+        title: "Positive Operators, QR & Cholesky Factorizations"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 7: 7C Positive Operators, 7D Isometries, Unitary Operators, and Matrix Factorization"
+          - resource_id: strang_lald
+            sections: "Selected sections on SPD matrices, QR, and Cholesky"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 7C-7D"
+        checkpoint: "Prove that $A$ is SPD iff $A = R^T R$ (Cholesky) and relate SPD matrices to covariance ellipsoids."
+  - week: 7
+    theme: "Singular Value Decomposition & Low-Rank Approximation"
+    estimated_hours: 8
+    lessons:
+      - id: "math-101-w07-l1"
+        title: "Constructing & Proving the Singular Value Decomposition"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 7: 7E Singular Value Decomposition"
+          - resource_id: mml_2020
+            sections: "Chapter 4: 4.5 Singular Value Decomposition"
+        optional_open_courses:
+          - resource_id: mit_18_065
+            optional: true
+            sections: "Lectures on Singular Value Decomposition"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 7E"
+        checkpoint: "Derive SVD from the Spectral Theorem applied to $T^* T$ and interpret left/right singular vectors geometrically."
+      - id: "math-101-w07-l2"
+        title: "Operator Norms, Polar Decomposition & Eckart-Young"
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 7: 7F Consequences of Singular Value Decomposition"
+          - resource_id: strang_lald
+            sections: "Sections on Eckart-Young Theorem & Matrix Norms"
+        optional_open_courses:
+          - resource_id: mit_18_065
+            optional: true
+            sections: "Lectures on Eckart-Young Low-Rank Approximation & Matrix Norms"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 7F"
+        checkpoint: "Prove that the operator norm $\\|T\\|$ equals the largest singular value $s_1(T)$ and state Eckart-Young."
+      - id: "math-101-w07-l3"
+        title: "PCA from First Principles"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: mml_2020
+            sections: "Chapter 10: Dimensionality Reduction with PCA"
+        exercises:
+          - type: self_check_derivation
+            ref: "Prove that maximum-variance projection and minimum squared reconstruction error yield identical PCA subspaces."
+          - type: coding_optional
+            ref: "Deisenroth MML PCA notebook"
+        checkpoint: "Derive PCA via SVD of the centered data matrix without forming the $d \\times d$ covariance matrix explicitly."
+  - week: 8
+    theme: "Generalized Eigenvectors, Quadratic Forms & Multilinear Algebra"
+    estimated_hours: 8
+    lessons:
+      - id: "math-101-w08-l1"
+        title: "Generalized Eigenvectors & Nilpotent Operators"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 8: 8A Generalized Eigenvectors and Nilpotent Operators"
+        videos:
+          - title: "LADR Chapter 8 companion videos"
+            source: "Sheldon Axler (linear.axler.net)"
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 8A"
+        checkpoint: "Explain why non-diagonalizable operators decompose into generalized eigenspaces and verify $N^{\\dim V} = 0$ for nilpotent $N$."
+      - id: "math-101-w08-l2"
+        title: "Bilinear Forms, Quadratic Forms & Ellipsoids"
+        estimated_hours: 3
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 9: 9A Bilinear Forms and Quadratic Forms"
+        optional_open_courses:
+          - resource_id: mit_18_065
+            optional: true
+            sections: "Lookup on quadratic forms and covariance ellipsoids"
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 9A"
+        checkpoint: "Diagonalize a symmetric quadratic form $x^T A x$ and relate its level sets to $n$-dimensional ellipsoids."
+      - id: "math-101-w08-l3"
+        title: "Alternating Multilinear Forms, Determinants & Tensor Products"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: axler_ladr4
+            sections: "Chapter 9: 9B Alternating Multilinear Forms, 9C Determinants; skim 9D Tensor Products"
+        videos:
+          - title: "LADR Chapter 9 companion videos"
+            source: "Sheldon Axler (linear.axler.net)"
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: "Axler LADR 4e, Exercises 9C (determinant as volume scaling & product of eigenvalues)"
+        checkpoint: "Prove $\\det(AB) = \\det(A)\\det(B)$ and connect $|\\det J|$ to volume distortion in multivariate integration."
+capstone:
+  title: "Linear Algebra Theorem & Geometry Portfolio"
+  deliverable: "A closed-book handwritten proof sheet covering Fundamental Theorem of Linear Maps, Cauchy-Schwarz, Spectral Theorem, SVD, and quadratic-form diagonalization."

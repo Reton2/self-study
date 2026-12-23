@@ -1,0 +1,374 @@
+id: math-103
+slug: real-analysis-foundations-of-limits
+title: "Real Analysis & Foundations of Limit Arguments"
+track: math
+tier: 1
+plan: extended
+level: foundational
+duration_weeks: 8
+weekly_hours: 8
+total_hours: 64
+prerequisites:
+  - math-101
+prerequisite_skills:
+  - "Direct, contradiction, and induction proof fluency from math-101"
+motivation: "Bridges informal calculus to rigorous epsilon-delta, completeness, compactness, and uniform convergence arguments required before measure theory (math-301), stochastic optimization proofs, and functional analysis."
+aims:
+  - "Build complete rigor around limits, continuity, compactness, differentiation, and series of functions."
+  - "Train mathematical skepticism by examining counterexamples where naive limit interchanges fail."
+learning_outcomes:
+  - "Prove core theorems involving the Axiom of Completeness, Cauchy sequences, Bolzano-Weierstrass, and compactness."
+  - "Distinguish pointwise vs. uniform convergence and justify interchanging limits with derivatives or integrals."
+  - "Characterize Riemann integrability, Banach contractions in metric spaces, and why Lebesgue measure theory becomes necessary."
+primary_resources:
+  - resource_id: abbott_ua2
+    focus: "Chapters 1-8 (complete rigorous real analysis arc)"
+supplementary_resources: []
+optional_open_courses:
+  - resource_id: mit_18_100a
+    optional: true
+    focus: "Full Fall 2020 OCW lecture notes & videos (Casey Rodriguez—direct continuity into MIT 18.102 in math-301)"
+weeks:
+  - week: 1
+    theme: "The Real Numbers & Completeness"
+    estimated_hours: 8
+    lessons:
+      - id: "math-103-w01-l1"
+        title: "Irrationality, Sets & The Axiom of Completeness"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 1: 1.1-1.3 (Irrationality of $\\sqrt{2}$, Preliminaries, Axiom of Completeness)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures 1-3 (Sets, Ordered Fields & Completeness)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott Understanding Analysis 2e, Exercises 1.3 (suprema and infima)"
+        checkpoint: "Prove that if $s = \\sup A$, then for every $\\epsilon > 0$ there exists $a \\in A$ with $s - \\epsilon < a \\le s$."
+      - id: "math-103-w01-l2"
+        title: "Consequences of Completeness: Nested Intervals & Density of $\\mathbb{Q}$"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 1: 1.4 Consequences of Completeness"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures 4-5 (Archimedean Property & Density of Q)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 1.4"
+        checkpoint: "Prove the Archimedean Property and density of $\\mathbb{Q}$ in $\\mathbb{R}$ directly from completeness."
+      - id: "math-103-w01-l3"
+        title: "Cardinality & Uncountability of $\\mathbb{R}$"
+        estimated_hours: 3
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 1: 1.5-1.6 (Cardinality & Cantor's Theorem)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lecture 6 (Countability & Uncountability)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 1.5-1.6"
+        checkpoint: "Prove $\\mathbb{Q}$ is countable while $\\mathbb{R}$ is uncountable via Cantor's diagonal argument."
+  - week: 2
+    theme: "Sequences, Limits, Subsequences & Series"
+    estimated_hours: 8
+    lessons:
+      - id: "math-103-w02-l1"
+        title: "Limit of a Sequence & Algebraic Limit Theorems"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 2: 2.2-2.3 (Limit of a Sequence, Algebraic & Order Limit Theorems)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Sequences & Limit Laws"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 2.2-2.3"
+        checkpoint: "Write a clean $\\epsilon$-$N$ proof that $\\lim (a_n b_n) = ab$ using the triangle inequality."
+      - id: "math-103-w02-l2"
+        title: "Monotone Convergence, Bolzano-Weierstrass & Cauchy Criterion"
+        estimated_hours: 3
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 2: 2.4-2.6 (Monotone Convergence, Subsequences, Bolzano-Weierstrass, Cauchy Criterion)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Monotone Convergence, Bolzano-Weierstrass & Cauchy Sequences"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 2.4-2.6"
+        checkpoint: "Prove the Bolzano-Weierstrass theorem and the Cauchy Criterion in $\\mathbb{R}$."
+      - id: "math-103-w02-l3"
+        title: "Infinite Series, Absolute Convergence & Rearrangements"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 2: 2.7-2.8 (Properties of Infinite Series & Double Summations)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 2.7"
+        checkpoint: "Explain why conditional convergence allows arbitrary rearrangements (Riemann's theorem) whereas absolute convergence does not."
+  - week: 3
+    theme: "Basic Topology of R: Open/Closed Sets & Compactness"
+    estimated_hours: 8
+    lessons:
+      - id: "math-103-w03-l1"
+        title: "Open Sets, Closed Sets, Limit Points & Closure"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 3: 3.1-3.2 (The Cantor Set, Open & Closed Sets)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Open/Closed Sets & Limit Points"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 3.2"
+        checkpoint: "Prove that a set $F \\subseteq \\mathbb{R}$ is closed iff it contains all its limit points (equivalently, its complement is open)."
+      - id: "math-103-w03-l2"
+        title: "Compactness & The Heine-Borel Theorem"
+        estimated_hours: 3
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 3: 3.3 Compact Sets"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Compactness & Heine-Borel"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 3.3"
+        checkpoint: "Prove Heine-Borel for subsets of $\\mathbb{R}$: $K$ is compact iff $K$ is closed and bounded."
+      - id: "math-103-w03-l3"
+        title: "Perfect Sets, Connectedness & Baire's Theorem Preview"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 3: 3.4-3.5 (Perfect Sets, Connected Sets & Baire's Theorem)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 3.4"
+        checkpoint: "Show that the Cantor set is compact, uncountable, and has length zero (previewing measure-zero sets in math-301)."
+  - week: 4
+    theme: "Functional Limits, Continuity & Uniform Continuity"
+    estimated_hours: 8
+    lessons:
+      - id: "math-103-w04-l1"
+        title: "Functional Limits & Continuity"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 4: 4.2-4.3 (Functional Limits & Continuous Functions)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Functional Limits & Continuity"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 4.2-4.3"
+        checkpoint: "Prove the sequential characterization of continuity: $f$ is continuous at $c$ iff $x_n \\to c \\implies f(x_n) \\to f(c)$."
+      - id: "math-103-w04-l2"
+        title: "Continuous Functions on Compact Sets & Uniform Continuity"
+        estimated_hours: 3
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 4: 4.4 Continuous Functions on Compact Sets (Extreme Value Theorem & Uniform Continuity)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Continuity on Compact Sets & Uniform Continuity"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 4.4"
+        checkpoint: "Prove that a continuous function on a compact set attains its global minimum (existence theorem for ML optimization)."
+      - id: "math-103-w04-l3"
+        title: "Intermediate Value Theorem & Sets of Discontinuity"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 4: 4.5-4.6 (Intermediate Value Theorem & Sets of Discontinuity)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 4.5"
+        checkpoint: "Prove the Intermediate Value Theorem and show that $f(x) = x^2$ is continuous on $\\mathbb{R}$ but not uniformly continuous on $\\mathbb{R}$."
+  - week: 5
+    theme: "The Derivative & Mean Value Theorem"
+    estimated_hours: 8
+    lessons:
+      - id: "math-103-w05-l1"
+        title: "Derivatives, Chain Rule & Darboux's Theorem"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 5: 5.1-5.2 (Derivatives, Algebraic Rules & Darboux's Theorem)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Differentiation"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 5.2"
+        checkpoint: "Prove that differentiability at $c$ implies continuity at $c$, and give a counterexample to the converse."
+      - id: "math-103-w05-l2"
+        title: "Rolle's Theorem, Mean Value Theorem & Lipschitz Bounds"
+        estimated_hours: 3
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 5: 5.3 The Mean Value Theorem"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Rolle's Theorem & MVT"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 5.3"
+        checkpoint: "Use MVT to prove the Lipschitz bound $|f(x) - f(y)| \\le L|x - y|$ whenever $|f'| \\le L$."
+      - id: "math-103-w05-l3"
+        title: "Weierstrass's Continuous Nowhere-Differentiable Function"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 5: 5.4 A Continuous Nowhere-Differentiable Function"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lecture 18 (Weierstrass Nowhere-Differentiable Function)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 5.4"
+        checkpoint: "Explain why a uniform limit of smooth functions can still be nowhere differentiable without uniform convergence of derivatives."
+  - week: 6
+    theme: "Sequences & Series of Functions (Uniform Convergence)"
+    estimated_hours: 8
+    lessons:
+      - id: "math-103-w06-l1"
+        title: "Pointwise vs. Uniform Convergence & Continuity Preservation"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 6: 6.1-6.2 (Pointwise vs. Uniform Convergence & Cauchy Criterion)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Pointwise vs. Uniform Convergence"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 6.2"
+        checkpoint: "Construct a pointwise-convergent sequence of continuous functions whose limit is discontinuous, then prove uniform convergence preserves continuity."
+      - id: "math-103-w06-l2"
+        title: "Uniform Convergence, Differentiation & Weierstrass M-Test"
+        estimated_hours: 3
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 6: 6.3-6.4 (Uniform Convergence & Differentiation; Series of Functions)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 6.3-6.4"
+        checkpoint: "State the exact hypotheses required to justify $(\\lim f_n)' = \\lim (f_n')$ and prove the Weierstrass M-Test."
+      - id: "math-103-w06-l3"
+        title: "Power Series & Taylor Series"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 6: 6.5-6.6 (Power Series & Taylor Series)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Power Series & Taylor's Theorem"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 6.5-6.6"
+        checkpoint: "Give an example of a $C^\\infty$ function ($e^{-1/x^2}$) whose Taylor series at $0$ converges everywhere yet does not equal the function."
+  - week: 7
+    theme: "Riemann Integration & Its Limitations"
+    estimated_hours: 8
+    lessons:
+      - id: "math-103-w07-l1"
+        title: "Upper/Lower Darboux Sums & Integrability Criterion"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 7: 7.1-7.3 (Definition of Riemann Integral & Integrating Functions with Discontinuities)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on Riemann Integration"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 7.2-7.3"
+        checkpoint: "Prove that every continuous function on $[a, b]$ is Riemann integrable using uniform continuity."
+      - id: "math-103-w07-l2"
+        title: "Properties of the Integral & Fundamental Theorem of Calculus"
+        estimated_hours: 3
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 7: 7.4-7.5 (Properties of the Integral & Fundamental Theorem of Calculus)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Lectures on the Fundamental Theorem of Calculus"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 7.4-7.5"
+        checkpoint: "Prove both parts of the Fundamental Theorem of Calculus and show uniform convergence justifies $\\lim \\int f_n = \\int \\lim f_n$."
+      - id: "math-103-w07-l3"
+        title: "Lebesgue's Criterion & Why Riemann Integration Fails"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 7: 7.6 Lebesgue's Criterion for Riemann Integrability"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 7.6"
+        checkpoint: "Explain why Dirichlet's indicator function on $\\mathbb{Q} \\cap [0,1]$ fails Riemann integration—motivating math-301."
+  - week: 8
+    theme: "Metric Spaces, Contractions, Baire Category & Fourier Preview"
+    estimated_hours: 8
+    lessons:
+      - id: "math-103-w08-l1"
+        title: "Metric Spaces, Completeness & Contraction Mappings"
+        estimated_hours: 3
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 8: 8.2 Metric Spaces and the Baire Category Theorem (plus Banach Contraction Mapping)"
+        optional_open_courses:
+          - resource_id: mit_18_100a
+            optional: true
+            sections: "Closing lectures on Metric Spaces & Contraction Mapping"
+        exercises:
+          - type: self_check_derivation
+            ref: "Prove the Banach Fixed-Point Theorem for a $k$-contraction on a complete metric space."
+        checkpoint: "Verify the triangle inequality for $d_1$, $d_2$, and $d_\\infty$ metrics on $\\mathbb{R}^n$ and $C([0,1])$."
+      - id: "math-103-w08-l2"
+        title: "Fourier Series Preview"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 8: 8.3 Fourier Series"
+        exercises:
+          - type: book_exercise_set
+            ref: "Abbott 2e, Exercises 8.3"
+        checkpoint: "Explain orthogonality of $\\{\\sin(nx), \\cos(nx)\\}$ on $[-\\pi, \\pi]$ as an infinite-dimensional inner product."
+      - id: "math-103-w08-l3"
+        title: "Construction of $\\mathbb{R}$ & Convergence Audit"
+        estimated_hours: 2.5
+        readings:
+          - resource_id: abbott_ua2
+            sections: "Chapter 8: 8.4 A Construction of $\\mathbb{R}$ from $\\mathbb{Q}$"
+        exercises:
+          - type: self_check_derivation
+            ref: "Compile a 10-item counterexample table of failed limit interchanges paired with the exact theorem that rescues each."
+        checkpoint: "Summarize how Dedekind cuts or Cauchy equivalence classes construct $\\mathbb{R}$ with completeness built in."
+capstone:
+  title: "Counterexample & Convergence Audit"
+  deliverable: "A compact reference table of 10 classic limit-interchange failures (limits vs. derivatives, integrals, continuity) paired with the exact hypothesis that rescues each."

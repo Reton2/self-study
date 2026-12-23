@@ -1,0 +1,571 @@
+program:
+  id: ml-math-nesy-mastery
+  title: "Machine Learning Mathematics & Neuro-Symbolic AI"
+  version: "3.0.0"
+  updated: "2026-12-22"
+  weekly_hour_target: 10
+
+  taxonomies:
+    tracks:
+      math: { label: "Mathematics & Theory", accent: "blue" }
+      nesy: { label: "Neuro-Symbolic AI", accent: "violet" }
+    plans:
+      core: { label: "Core Track", description: "8 courses · 59 weeks · 177 lessons · 519h" }
+      extended: { label: "Extended Track", description: "3 courses · 24 weeks · 72 lessons · 224h" }
+    levels:
+      foundational: { label: "Foundational", order: 1 }
+      intermediate: { label: "Intermediate", order: 2 }
+      advanced: { label: "Advanced", order: 3 }
+    resource_kinds:
+      book: { label: "Book", priority: 1 }
+      open_course: { label: "University Open Course", priority: 2 }
+      paper: { label: "Paper / Monograph", priority: 3 }
+      video_series: { label: "Video Series", priority: 4 }
+    exercise_types:
+      book_exercise_set: { label: "Textbook Exercises" }
+      self_check_derivation: { label: "Pen-and-Paper Derivation" }
+      coding_optional: { label: "Optional Coding Lab" }
+
+  pacing_profiles:
+    intensive_core:
+      weekly_hours: 10
+      target_plan: "core"
+      courses: [math-101, math-102, math-201, math-202, math-203, nesy-101, nesy-201, nesy-301]
+      total_weeks: 59
+      total_lessons: 177
+      total_hours: 519
+    full_extended:
+      weekly_hours: 10
+      target_plan: "all"
+      total_weeks: 83
+      total_lessons: 249
+      total_hours: 743
+      recommended_insertion: "Take math-103 immediately before math-301 and math-302."
+    sustainable_part_time:
+      weekly_hours: 5
+      core_subset: [math-101, math-102, math-201, math-202]
+      subset_hours: 256
+      approx_years_full_program: 3
+
+  dependency_order:
+    - math-101
+    - math-102
+    - math-201
+    - math-202
+    - math-203
+    - nesy-101
+    - nesy-201
+    - nesy-301
+    - math-103
+    - math-301
+    - math-302
+
+resources:
+  # === TIER 1: BOOKS ===
+  axler_ladr4:
+    kind: book
+    priority_tier: 1
+    title: "Linear Algebra Done Right"
+    authors: ["Sheldon Axler"]
+    edition: "4th ed., Springer, 2024"
+    access: "open_pdf"
+    url: "https://linear.axler.net/LADR4e.pdf"
+  hammack_proof:
+    kind: book
+    priority_tier: 1
+    title: "Book of Proof"
+    authors: ["Richard Hammack"]
+    edition: "3rd ed., 2018"
+    access: "book_open_text"
+    url: https://richardhammack.github.io/BookOfProof/
+  mml_2020:
+    kind: book
+    priority_tier: 1
+    title: "Mathematics for Machine Learning"
+    authors: ["Marc Peter Deisenroth", "A. Aldo Faisal", "Cheng Soon Ong"]
+    edition: "Cambridge University Press, 2020"
+    access: "open_pdf"
+    url: "https://mml-book.com/"
+  strang_lald:
+    kind: book
+    priority_tier: 1
+    title: "Linear Algebra and Learning from Data"
+    authors: ["Gilbert Strang"]
+    edition: "Wellesley-Cambridge Press, 2019"
+    isbn: "9780692196380"
+    access: "published_book"
+    url: null
+  magnus_neudecker:
+    kind: book
+    priority_tier: 1
+    title: "Matrix Differential Calculus with Applications in Statistics and Econometrics"
+    authors: ["Jan R. Magnus", "Heinz Neudecker"]
+    edition: "3rd ed., Wiley, 2019"
+    isbn: "9781119541202"
+    access: "published_book"
+    url: null
+  abbott_ua2:
+    kind: book
+    priority_tier: 1
+    title: "Understanding Analysis"
+    authors: ["Stephen Abbott"]
+    edition: "2nd ed., Springer, 2015"
+    access: "published_book"
+    url: null
+  axler_mira:
+    kind: book
+    priority_tier: 1
+    title: "Measure, Integration & Real Analysis"
+    authors: ["Sheldon Axler"]
+    edition: "Springer, 2020"
+    isbn: "9783030331429"
+    access: "open_pdf"
+    url: "https://measure.axler.net/MIRA.pdf"
+  tao_measure:
+    kind: book
+    priority_tier: 1
+    title: "An Introduction to Measure Theory"
+    authors: ["Terence Tao"]
+    edition: "AMS Graduate Studies in Mathematics Vol. 126, 2011"
+    access: "published_book"
+    url: null
+  wasserman_aos:
+    kind: book
+    priority_tier: 1
+    title: "All of Statistics: A Concise Course in Statistical Inference"
+    authors: ["Larry Wasserman"]
+    edition: "Springer, 2004"
+    access: "published_book"
+    url: null
+  bishop_prml:
+    kind: book
+    priority_tier: 1
+    title: "Pattern Recognition and Machine Learning"
+    authors: ["Christopher M. Bishop"]
+    edition: "Springer, 2006"
+    access: "open_pdf"
+    url: "https://www.microsoft.com/en-us/research/wp-content/uploads/2006/01/Bishop-Pattern-Recognition-and-Machine-Learning-2006.pdf"
+  cover_thomas2:
+    kind: book
+    priority_tier: 1
+    title: "Elements of Information Theory"
+    authors: ["Thomas M. Cover", "Joy A. Thomas"]
+    edition: "2nd ed., Wiley"
+    isbn: "9781118585771"
+    access: "published_book"
+    url: null
+  mackay_itila:
+    kind: book
+    priority_tier: 1
+    title: "Information Theory, Inference, and Learning Algorithms"
+    authors: ["David J. C. MacKay"]
+    edition: "Cambridge University Press, 2003"
+    isbn: "9780521642989"
+    access: "open_pdf"
+    url: "https://www.inference.org.uk/mackay/itila/"
+  polyanskiy_wu:
+    kind: book
+    priority_tier: 1
+    title: "Information Theory: From Coding to Learning"
+    authors: ["Yury Polyanskiy", "Yihong Wu"]
+    edition: "Cambridge University Press (open PDF via MIT)"
+    access: "open_prepub_pdf"
+    url: "https://people.lids.mit.edu/yp/homepage/papers.shtml"
+  boyd_cvx:
+    kind: book
+    priority_tier: 1
+    title: "Convex Optimization"
+    authors: ["Stephen Boyd", "Lieven Vandenberghe"]
+    edition: "Cambridge University Press, 2004"
+    access: "open_pdf"
+    url: "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+  bubeck_cvx:
+    kind: book
+    priority_tier: 1
+    title: "Convex Optimization: Algorithms and Complexity"
+    authors: ["Sébastien Bubeck"]
+    edition: "Foundations and Trends in Machine Learning, 2015"
+    access: "open_pdf"
+    url: "https://arxiv.org/abs/1405.4980"
+  barber_brml:
+    kind: book
+    priority_tier: 1
+    title: "Bayesian Reasoning and Machine Learning"
+    authors: ["David Barber"]
+    edition: "Cambridge University Press, 2012"
+    access: "open_online"
+    url: null
+  murphy_pml2:
+    kind: book
+    priority_tier: 1
+    title: "Probabilistic Machine Learning: Advanced Topics"
+    authors: ["Kevin Patrick Murphy"]
+    edition: "MIT Press, 2023"
+    isbn: "9780262048439"
+    access: "open_online"
+    url: "https://probml.github.io/book2"
+  koller_friedman:
+    kind: book
+    priority_tier: 1
+    title: "Probabilistic Graphical Models: Principles and Techniques"
+    authors: ["Daphne Koller", "Nir Friedman"]
+    edition: "MIT Press, 2009"
+    access: "published_book"
+    url: null
+  neal_ici:
+    kind: book
+    priority_tier: 1
+    title: "Introduction to Causal Inference from a Machine Learning Perspective"
+    authors: ["Brady Neal"]
+    edition: "Course Lecture Notes, 2020"
+    access: "open_pdf"
+    url: "https://www.bradyneal.com/Introduction_to_Causal_Inference-Dec17_2020-Neal.pdf"
+  peters_eci:
+    kind: book
+    priority_tier: 1
+    title: "Elements of Causal Inference: Foundations and Learning Algorithms"
+    authors: ["Jonas Peters", "Dominik Janzing", "Bernhard Schölkopf"]
+    edition: "MIT Press, 2017"
+    isbn: "9780262037310"
+    access: "published_book"
+    url: null
+  pearl_causality:
+    kind: book
+    priority_tier: 1
+    title: "Causality: Models, Reasoning, and Inference"
+    authors: ["Judea Pearl"]
+    edition: "2nd ed., Cambridge University Press, 2009"
+    access: "published_book"
+    url: null
+  hernan_robins:
+    kind: book
+    priority_tier: 1
+    title: "Causal Inference: What If"
+    authors: ["Miguel A. Hernán", "James M. Robins"]
+    edition: "CRC Press / Open PDF"
+    access: "open_pdf"
+    url: null
+  owen_mc:
+    kind: book
+    priority_tier: 1
+    title: "Monte Carlo Theory, Methods and Examples"
+    authors: ["Art B. Owen"]
+    edition: "Stanford Online Monograph, 2013+"
+    access: "open_online"
+    url: "https://artowen.su.domains/mc/"
+  vershynin_hdp2:
+    kind: book
+    priority_tier: 1
+    title: "High-Dimensional Probability: An Introduction with Applications in Data Science"
+    authors: ["Roman Vershynin"]
+    edition: "2nd ed., Cambridge University Press, 2026"
+    isbn: "9781009490641"
+    access: "open_prepub_pdf"
+    url: "https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-2.pdf"
+  mohri_fml2:
+    kind: book
+    priority_tier: 1
+    title: "Foundations of Machine Learning"
+    authors: ["Mehryar Mohri", "Afshin Rostamizadeh", "Ameet Talwalkar"]
+    edition: "2nd ed., MIT Press, 2018"
+    isbn: "9780262364126"
+    access: "open_pdf"
+    url: "https://cs.nyu.edu/~mohri/mlbook/"
+  bach_ltfp:
+    kind: book
+    priority_tier: 1
+    title: "Learning Theory from First Principles"
+    authors: ["Francis Bach"]
+    edition: "MIT Press, 2024"
+    access: "published_book"
+    url: null
+  shalev_uml:
+    kind: book
+    priority_tier: 1
+    title: "Understanding Machine Learning: From Theory to Algorithms"
+    authors: ["Shai Shalev-Shwartz", "Shai Ben-David"]
+    edition: "Cambridge University Press, 2014"
+    access: "open_online"
+    url: null
+  wainwright_hds:
+    kind: book
+    priority_tier: 1
+    title: "High-Dimensional Statistics: A Non-Asymptotic Viewpoint"
+    authors: ["Martin J. Wainwright"]
+    edition: "Cambridge University Press, 2019"
+    access: "published_book"
+    url: null
+  huth_ryan2:
+    kind: book
+    priority_tier: 1
+    title: "Logic in Computer Science: Modelling and Reasoning about Systems"
+    authors: ["Michael Huth", "Mark Ryan"]
+    edition: "2nd ed., Cambridge University Press, 2004"
+    isbn: "9780521543101"
+    access: "published_book"
+    url: null
+  lifschitz_asp:
+    kind: book
+    priority_tier: 1
+    title: "Answer Set Programming"
+    authors: ["Vladimir Lifschitz"]
+    edition: "Springer, 2019 (open author PDF via UT Austin)"
+    access: "open_prepub_pdf"
+    url: "https://www.cs.utexas.edu/~vl/teaching/378/ASP.pdf"
+  riguzzi_plp2:
+    kind: book
+    priority_tier: 1
+    title: "Foundations of Probabilistic Logic Programming: Languages, Semantics, Inference and Learning"
+    authors: ["Fabrizio Riguzzi"]
+    edition: "2nd ed."
+    access: "book_companion"
+    url: "https://ml.unife.it/plp-book/"
+  deraedt_starai:
+    kind: book
+    priority_tier: 1
+    title: "Statistical Relational Artificial Intelligence: Logic, Probability, and Computation"
+    authors: ["Luc De Raedt", "Kristian Kersting", "Sriraam Natarajan", "David Poole"]
+    edition: "Synthesis Lectures on AI & ML, 2016"
+    access: "published_book"
+    url: null
+  hitzler_sarker_2022:
+    kind: book
+    priority_tier: 1
+    title: "Neuro-Symbolic Artificial Intelligence: The State of the Art"
+    authors: ["Pascal Hitzler", "Md Kamruzzaman Sarker"]
+    edition: "IOS Press, 2022"
+    isbn: "978-1-64368-244-0"
+    access: "published_book"
+    url: null
+  hitzler_compendium_2023:
+    kind: book
+    priority_tier: 1
+    title: "Compendium of Neurosymbolic Artificial Intelligence"
+    authors: ["Pascal Hitzler", "Md Kamruzzaman Sarker", "Aaron Eberhart"]
+    edition: "IOS Press, 2023"
+    isbn: "978-1-64368-406-2"
+    access: "published_book"
+    url: null
+  garcez_2002:
+    kind: book
+    priority_tier: 1
+    title: "Neural-Symbolic Learning Systems: Foundations and Applications"
+    authors: ["Artur S. d'Avila Garcez", "Krysia Broda", "Dov M. Gabbay"]
+    edition: "Springer, 2002"
+    isbn: "978-1-85233-512-0"
+    access: "published_book"
+    url: null
+
+  # === TIER 2: UNIVERSITY OPEN COURSES (OPTIONAL) ===
+  mit_18_06:
+    kind: open_course
+    priority_tier: 2
+    institution: "MIT"
+    title: "MIT 18.06: Linear Algebra"
+    authors: ["Gilbert Strang"]
+    edition: "MIT OpenCourseWare (Spring 2010)"
+    access: "open_course"
+    url: "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+  mit_18_065:
+    kind: open_course
+    priority_tier: 2
+    institution: "MIT"
+    title: "MIT 18.065: Matrix Methods in Data Analysis, Signal Processing, and Machine Learning"
+    authors: ["Gilbert Strang"]
+    edition: "MIT OpenCourseWare (Spring 2018)"
+    access: "open_course"
+    url: "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/"
+  mit_18_s096:
+    kind: open_course
+    priority_tier: 2
+    institution: "MIT"
+    title: "MIT 18.S096: Matrix Calculus for Machine Learning and Beyond"
+    authors: ["Alan Edelman", "Steven G. Johnson"]
+    edition: "MIT OpenCourseWare (IAP 2023)"
+    access: "open_course"
+    url: "https://ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/"
+  mit_18_100a:
+    kind: open_course
+    priority_tier: 2
+    institution: "MIT"
+    title: "MIT 18.100A: Real Analysis"
+    authors: ["Casey Rodriguez"]
+    edition: "MIT OpenCourseWare (Fall 2020)"
+    access: "open_course"
+    url: "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/"
+  mit_18_102:
+    kind: open_course
+    priority_tier: 2
+    institution: "MIT"
+    title: "MIT 18.102: Introduction to Functional Analysis"
+    authors: ["Casey Rodriguez"]
+    edition: "MIT OpenCourseWare (Spring 2021)"
+    access: "open_course"
+    url: "https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/"
+  mit_6_041:
+    kind: open_course
+    priority_tier: 2
+    institution: "MIT"
+    title: "MIT 6.041SC: Probabilistic Systems Analysis and Applied Probability"
+    authors: ["John Tsitsiklis"]
+    edition: "MIT OpenCourseWare (Fall 2013)"
+    access: "open_course"
+    url: "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/"
+  mit_18_650:
+    kind: open_course
+    priority_tier: 2
+    institution: "MIT"
+    title: "MIT 18.650: Statistics for Applications"
+    authors: ["Philippe Rigollet"]
+    edition: "MIT OpenCourseWare (Fall 2016; Lectures 10 & 16 lack video—use Wasserman)"
+    access: "open_course"
+    url: "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
+  mit_18_657:
+    kind: open_course
+    priority_tier: 2
+    institution: "MIT"
+    title: "MIT 18.657: Mathematics of Machine Learning"
+    authors: ["Philippe Rigollet"]
+    edition: "MIT OpenCourseWare (Fall 2015)"
+    access: "open_course"
+    url: "https://ocw.mit.edu/courses/18-657-mathematics-of-machine-learning-fall-2015/"
+  cambridge_mackay:
+    kind: open_course
+    priority_tier: 2
+    institution: "University of Cambridge"
+    title: "Information Theory, Pattern Recognition, and Neural Networks (16 Lectures)"
+    authors: ["David J. C. MacKay"]
+    edition: "University of Cambridge (2012 lecture series)"
+    access: "open_course"
+    url: "https://www.inference.org.uk/mackay/itila/"
+  stanford_ee364a:
+    kind: open_course
+    priority_tier: 2
+    institution: "Stanford University"
+    title: "Stanford EE364a: Convex Optimization I"
+    authors: ["Stephen Boyd"]
+    edition: "Stanford Open Course"
+    access: "open_course"
+    url: "https://web.stanford.edu/class/ee364a/"
+  stanford_ee364b:
+    kind: open_course
+    priority_tier: 2
+    institution: "Stanford University"
+    title: "Stanford EE364b: Convex Optimization II"
+    authors: ["Stephen Boyd", "Mert Pilanci"]
+    edition: "Stanford Open Course"
+    access: "open_course"
+    url: "https://web.stanford.edu/class/ee364b/lectures.html"
+  cmu_10_725:
+    kind: open_course
+    priority_tier: 2
+    institution: "Carnegie Mellon University"
+    title: "CMU 10-725: Convex Optimization"
+    authors: ["Ryan Tibshirani"]
+    edition: "CMU Open Course (Slides, Scribes & Videos)"
+    access: "open_course"
+    url: null
+  pml_edinburgh:
+    kind: open_course
+    priority_tier: 2
+    institution: "University of Edinburgh"
+    title: "INFR11298 / INFR11134: Probabilistic Machine Learning (PML)"
+    authors: ["Michael Gutmann"]
+    edition: "University of Edinburgh OpenCourse (Autumn 2026)"
+    access: "open_course"
+    url: "https://opencourse.inf.ed.ac.uk/pml"
+  cmu_10_708:
+    kind: open_course
+    priority_tier: 2
+    institution: "Carnegie Mellon University"
+    title: "CMU 10-708: Probabilistic Graphical Models"
+    authors: ["Eric P. Xing"]
+    edition: "CMU Open Course (Spring 2019/2020)"
+    access: "open_course"
+    url: "https://sailinglab.github.io/pgm-spring-2019/"
+  brady_neal_course:
+    kind: open_course
+    priority_tier: 2
+    institution: "Mila / University of Montreal"
+    title: "Introduction to Causal Inference (Open Course, Slides & Videos)"
+    authors: ["Brady Neal"]
+    edition: "Fall 2020 Open Course"
+    access: "open_course"
+    url: "https://www.bradyneal.com/causal-inference-course"
+  stanford_cs229t:
+    kind: open_course
+    priority_tier: 2
+    institution: "Stanford University"
+    title: "Stanford CS229T / Stats 231: Statistical Learning Theory"
+    authors: ["Percy Liang", "John Duchi"]
+    edition: "Stanford Open Course Notes & Syllabus"
+    access: "open_course"
+    url: "https://web.stanford.edu/class/cs229t/2017/syllabus.html"
+  ucla_cs267a:
+    kind: open_course
+    priority_tier: 2
+    institution: "UCLA"
+    title: "UCLA CS267A: Probabilistic Programming and Relational Learning"
+    authors: ["Guy Van den Broeck"]
+    edition: "UCLA Open Course Syllabus (Spring 2025)"
+    access: "open_course"
+    url: "https://web.cs.ucla.edu/~guyvdb/teaching/cs267a/2025s/"
+  harvard_cs2520r:
+    kind: open_course
+    priority_tier: 2
+    institution: "Harvard University"
+    title: "Harvard CS2520R: Neurosymbolic Programming Seminar"
+    authors: ["Course Staff"]
+    edition: "Harvard Open Seminar Syllabus"
+    access: "open_course"
+    url: "https://neurosymbolic.metareflection.club/syllabus.html"
+
+  # === TIER 3: PAPERS & MONOGRAPHS ===
+  parr_howard:
+    kind: paper
+    priority_tier: 3
+    title: "The Matrix Calculus You Need for Deep Learning"
+    authors: ["Terence Parr", "Jeremy Howard"]
+    edition: "arXiv:1802.01528, 2018"
+    access: "paper_open"
+    url: null
+  pml_core_papers:
+    kind: paper
+    priority_tier: 3
+    title: "Edinburgh PML Optional Classics (Kschischang 2001; Hyvärinen 2005; Gutmann & Hyvärinen NCE; Blei et al. VI; Kingma & Welling VAE; Andrieu et al. MCMC; Vehtari et al. PSIS)"
+    authors: ["Various"]
+    edition: "2001-2024"
+    access: "open_papers"
+    url: "https://opencourse.inf.ed.ac.uk/pml/optional-material"
+  darwiche_marquis_2002:
+    kind: paper
+    priority_tier: 3
+    title: "A Knowledge Compilation Map (JAIR 2002) & Tractable Compilation of Binary Neural Networks (Shi, Shih, Darwiche & Choi, KR 2020)"
+    authors: ["Adnan Darwiche", "Pierre Marquis", "Weijia Shi", "Andy Shih", "Arthur Choi"]
+    edition: "JAIR 2002 / KR 2020"
+    access: "paper_open"
+    url: null
+  marra_2024:
+    kind: paper
+    priority_tier: 3
+    title: "From Statistical Relational to Neurosymbolic Artificial Intelligence: A Survey"
+    authors: ["Giuseppe Marra", "Sebastijan Dumančić", "Robin Manhaeve", "Luc De Raedt"]
+    edition: "Artificial Intelligence, Vol. 328, 104062 (2024)"
+    access: "paper_open"
+    url: "https://arxiv.org/abs/2108.11451"
+  chaudhuri_2021:
+    kind: paper
+    priority_tier: 3
+    title: "Neurosymbolic Programming (Monograph & Merged Tutorial Slides)"
+    authors: ["Swarat Chaudhuri", "Kevin Ellis", "Oleksandr Polozov", "Rishabh Singh", "Armando Solar-Lezama", "Yisong Yue"]
+    edition: "Foundations and Trends in Programming Languages, Vol. 7 Issue 3, 2021"
+    access: "open_pdf"
+    url: "https://www.cs.utexas.edu/~swarat/pubs/nsp-tutorial-merged.pdf"
+  nesy_frontier_papers:
+    kind: paper
+    priority_tier: 3
+    title: "NeSy Frontier Papers (Kautz AAAI 2020; Ellis et al. 2021 Morpho-Phonology; Maene et al. 2024 Weighted Model Sampling; Dagstuhl 25291; 2025-2026 NeSy-LLM Reviews)"
+    authors: ["Various"]
+    edition: "2020-2026"
+    access: "open_web_and_arxiv"
+    url: null

@@ -1,0 +1,409 @@
+id: math-201
+slug: linear-algebraic-probability-inference-information-theory
+title: "Linear-Algebraic Probability, Statistical Inference & Information Theory"
+track: math
+tier: 2
+plan: core
+level: intermediate
+duration_weeks: 8
+weekly_hours: 9
+total_hours: 72
+prerequisites:
+  - math-101
+  - math-102
+prerequisite_skills:
+  - "Block/partitioned matrices, eigenvalues, positive definiteness, Jacobian determinants"
+  - "Univariate discrete and continuous random variables"
+motivation: "Develops linear-algebraic probability theory—block-covariance conditioning, precision matrices, exponential families, Bayesian updates, asymptotic convergence, and KL/f-divergence identities—as the foundation for probabilistic machine learning."
+aims:
+  - "Achieve fluid mastery of multivariate random vectors, Gaussians, change-of-variables Jacobians, and conjugate exponential families."
+  - "Consolidate frequentist/Bayesian asymptotic inference alongside Shannon, MacKay, and modern ML information theory ($f$-divergences)."
+learning_outcomes:
+  - "Derive marginal, conditional, and Bayes-updated multivariate Gaussians using Schur complements and block precision matrices."
+  - "Apply Markov, Chebyshev, Jensen, LLN, CLT, MLE asymptotics, and Cramér-Rao bounds cleanly."
+  - "Compute discrete/differential entropy, KL and $f$-divergences, mutual information, and maximum-entropy distributions."
+primary_resources:
+  - resource_id: wasserman_aos
+    focus: "Chapters 1-16 (probability, convergence, inference, Bayes, decision theory, multivariate)"
+  - resource_id: bishop_prml
+    focus: "Chapters 1-4 (probability, Gaussians, exponential family, decision theory, Laplace)"
+  - resource_id: cover_thomas2
+    focus: "Chapters 1-4, 8, 11-12 (structured theorems and exercise bank)"
+  - resource_id: polyanskiy_wu
+    focus: "Selected ML chapters on f-divergences, variational representations, and lower bounds (Weeks 7-8)"
+supplementary_resources:
+  - resource_id: mackay_itila
+    focus: "Unifying coding, entropy, and Bayesian inference (Weeks 7-8)"
+  - resource_id: mml_2020
+    focus: "Chapter 6: Probability and Distributions"
+optional_open_courses:
+  - resource_id: mit_6_041
+    optional: true
+    focus: "Targeted probability repair (transforms, conditioning, LLN/CLT)"
+  - resource_id: mit_18_650
+    optional: true
+    focus: "Rigorous mathematical statistics & asymptotics (note: Lectures 10 & 16 lack videos—use Wasserman)"
+  - resource_id: cambridge_mackay
+    optional: true
+    focus: "16 Cambridge lectures unifying information theory and Bayesian inference"
+  - resource_id: pml_edinburgh
+    optional: true
+    focus: "Week 1 Probability Background & Week 6 Decision Making notes"
+weeks:
+  - week: 1
+    theme: "Probability Axioms, Transformations & Jacobians"
+    estimated_hours: 9
+    lessons:
+      - id: "math-201-w01-l1"
+        title: "Probability Axioms, Conditioning & Independence"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 1: Probability"
+          - resource_id: mml_2020
+            sections: "Chapter 6: 6.1-6.3 (Probability Spaces, Discrete/Continuous, Sum & Product Rules)"
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: "Week 1: Probability Background slides & notes"
+        exercises:
+          - type: book_exercise_set
+            ref: "Wasserman All of Statistics, Chapter 1 exercises"
+        checkpoint: "Prove Bayes' theorem and the law of total probability cleanly from Kolmogorov's axioms."
+      - id: "math-201-w01-l2"
+        title: "Random Variables, CDFs & Joint/Conditional Densities"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 2: 2.1-2.8 (Random Variables, Distributions, Bivariate & Marginal)"
+        optional_open_courses:
+          - resource_id: mit_6_041
+            optional: true
+            sections: "Unit II: Lectures 8-10 (General Random Variables)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Wasserman All of Statistics, Chapter 2 exercises (first half)"
+        checkpoint: "Compute marginal and conditional densities from a non-separable 2D joint density on a triangular domain."
+      - id: "math-201-w01-l3"
+        title: "Multivariate Change of Variables & Jacobian Determinants"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 2: 2.9-2.10 (Transformations of Random Variables)"
+          - resource_id: mml_2020
+            sections: "Chapter 6: 6.7 Change of Variables / Inverse Transform"
+        optional_open_courses:
+          - resource_id: mit_6_041
+            optional: true
+            sections: "Unit II: Lectures 11-12 (Derived Distributions)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Deisenroth MML, Chapter 6 change-of-variables exercises"
+          - type: self_check_derivation
+            ref: "Selected multivariate change-of-variables and Jacobian transformation derivations"
+        checkpoint: "Derive the density of $Y = g(X)$ for a diffeomorphism $g: \\mathbb{R}^d \\to \\mathbb{R}^d$ via $|\\det J_{g^{-1}}(y)|$."
+  - week: 2
+    theme: "Expectation, Covariance Matrices & Linear-Algebraic Gaussians"
+    estimated_hours: 9
+    lessons:
+      - id: "math-201-w02-l1"
+        title: "Expectation, Law of Total Variance & Covariance Matrices"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 3: Expectation (3.1-3.6, incl. Conditional Expectation & Covariance)"
+          - resource_id: mml_2020
+            sections: "Chapter 6: 6.4 Summary Statistics and Independence"
+        optional_open_courses:
+          - resource_id: mit_6_041
+            optional: true
+            sections: "Lectures on Conditional Expectation & Law of Total Variance"
+        exercises:
+          - type: book_exercise_set
+            ref: "Wasserman All of Statistics, Chapter 3 exercises"
+        checkpoint: "Prove the Law of Total Variance: $\\mathrm{Var}(Y) = \\mathbb{E}[\\mathrm{Var}(Y|X)] + \\mathrm{Var}(\\mathbb{E}[Y|X])$."
+      - id: "math-201-w02-l2"
+        title: "Partitioned Multivariate Gaussians: Conditional & Marginal"
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: "Chapter 2: 2.3.1 Conditional Gaussian Distributions, 2.3.2 Marginal Gaussian Distributions"
+        exercises:
+          - type: book_exercise_set
+            ref: "Bishop PRML, Chapter 2 Gaussian conditioning and marginalization exercises"
+        checkpoint: "Using completing-the-square and the Schur complement, derive $\\mu_{a|b}$ and $\\Sigma_{a|b}$ from a joint precision matrix $\\Lambda$."
+      - id: "math-201-w02-l3"
+        title: "Bayes' Theorem for Linear-Gaussian Systems"
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: "Chapter 2: 2.3.3 Bayes' Theorem for Gaussian Variables, 2.3.4-2.3.5"
+        exercises:
+          - type: self_check_derivation
+            ref: "Given $p(x) = \\mathcal{N}(\\mu, \\Lambda^{-1})$ and $p(y|x) = \\mathcal{N}(Ax + b, L^{-1})$, derive $p(y)$ and $p(x|y)$ in closed form."
+        checkpoint: "Derive the posterior precision $\\Sigma^{-1} = \\Lambda + A^T L A$ without peeking at Bishop 2.116."
+  - week: 3
+    theme: "Inequalities, Modes of Convergence, LLN & CLT"
+    estimated_hours: 9
+    lessons:
+      - id: "math-201-w03-l1"
+        title: "Markov, Chebyshev, Jensen & Hoeffding Inequalities"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 4: Inequalities"
+        videos:
+          - title: "Concentration Inequalities playlist (Markov, Chebyshev, Chernoff)"
+            source: "Gopalan & Tyagi (YouTube)"
+            optional: true
+        exercises:
+          - type: book_exercise_set
+            ref: "Wasserman All of Statistics, Chapter 4 exercises"
+        checkpoint: "Prove Chebyshev's inequality from Markov's and explain why exponential moment bounds beat Chebyshev."
+      - id: "math-201-w03-l2"
+        title: "Modes of Convergence, WLLN & SLLN"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 5: 5.1-5.3 (Convergence in Probability, Quadratic Mean, Distribution, LLN)"
+        optional_open_courses:
+          - resource_id: mit_6_041
+            optional: true
+            sections: "Unit IV: Lectures 19-20 (Weak Law of Large Numbers & Convergence)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Wasserman All of Statistics, Chapter 5 convergence exercises"
+        checkpoint: "State the implication hierarchy between almost sure, $L^2$, in-probability, and in-distribution convergence."
+      - id: "math-201-w03-l3"
+        title: "Central Limit Theorem, Delta Method & Statistical Models"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 5: 5.4-5.6 (CLT & Delta Method); Chapter 6 (Models & Statistical Inference)"
+        optional_open_courses:
+          - resource_id: mit_18_650
+            optional: true
+            sections: "Opening lectures on Modes of Convergence, CLT & Delta Method"
+        exercises:
+          - type: book_exercise_set
+            ref: "Wasserman All of Statistics, Chapters 5-6 exercises on CLT and Delta Method"
+        checkpoint: "Use the Delta Method to derive the asymptotic variance of $\\log \\bar{X}_n$ for i.i.d. positive $X_i$."
+  - week: 4
+    theme: "Exponential Families, Conjugate Priors & Sufficient Statistics"
+    estimated_hours: 9
+    lessons:
+      - id: "math-201-w04-l1"
+        title: "Beta-Binomial & Dirichlet-Multinomial Conjugacy"
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: "Chapter 2: 2.1 Binary Variables (Beta), 2.2 Multinomial Variables (Dirichlet)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Bishop PRML, Chapter 2 exercises on Beta/Dirichlet posteriors and predictive distributions"
+        checkpoint: "Derive the posterior predictive probability for a Dirichlet-Multinomial model and interpret pseudocounts."
+      - id: "math-201-w04-l2"
+        title: "Student-t, Wishart & Conjugate Priors for Gaussians"
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: "Chapter 2: 2.3.6-2.3.9 (Bayesian Inference for the Gaussian, Student-t, Mixtures)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Bishop PRML, Chapter 2 exercises on Gaussian-Gamma / Gaussian-Wishart conjugacy"
+        checkpoint: "Explain why marginalizing out the precision of a Gaussian with a Gamma prior yields a heavy-tailed Student-t distribution."
+      - id: "math-201-w04-l3"
+        title: "The Exponential Family & Log-Partition Cumulants"
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: "Chapter 2: 2.4 The Exponential Family"
+        optional_open_courses:
+          - resource_id: mit_18_650
+            optional: true
+            sections: "Lectures on MLE, Fisher Information, and Exponential Families (use Wasserman where Lecture 10 lacks video)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Bishop PRML, Chapter 2 exponential family exercises"
+        checkpoint: "Prove $\\nabla_\\eta A(\\eta) = \\mathbb{E}[T(x)]$ and $\\nabla_\\eta^2 A(\\eta) = \\mathrm{Cov}(T(x))$ for the log-partition function $A(\\eta)$."
+  - week: 5
+    theme: "Parametric Inference, Bootstrap, Hypothesis Testing & Bayes"
+    estimated_hours: 9
+    lessons:
+      - id: "math-201-w05-l1"
+        title: "ECDF, Plug-in Estimators & The Bootstrap"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 7 (Estimating the CDF); Chapter 8 (The Bootstrap)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Wasserman All of Statistics, Chapters 7-8 exercises"
+        checkpoint: "State the Dvoretzky-Kiefer-Wolfowitz (DKW) inequality and explain how it gives a nonparametric confidence band for the CDF."
+      - id: "math-201-w05-l2"
+        title: "Parametric Inference, MLE Asymptotics & Fisher Information"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 9: Parametric Inference (Method of Moments, MLE, Fisher Info, Cramér-Rao)"
+        optional_open_courses:
+          - resource_id: mit_18_650
+            optional: true
+            sections: "Lectures on MLE Asymptotic Normality & Cramér-Rao Lower Bound"
+        exercises:
+          - type: book_exercise_set
+            ref: "Wasserman All of Statistics, Chapter 9 exercises"
+        checkpoint: "Prove the Cramér-Rao lower bound for an unbiased estimator using Cauchy-Schwarz."
+      - id: "math-201-w05-l3"
+        title: "Hypothesis Testing, Likelihood Ratios & Bayesian Linear Regression"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 10 (Hypothesis Testing); Chapter 11 (Bayesian Inference)"
+          - resource_id: bishop_prml
+            sections: "Chapter 3: 3.3 Bayesian Linear Regression"
+        optional_open_courses:
+          - resource_id: mit_18_650
+            optional: true
+            sections: "Lectures on Hypothesis Testing, Neyman-Pearson & LRT (use Wasserman for Lecture 16)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Wasserman Chapters 10-11 exercises; Bishop 3.3 posterior predictive derivation"
+        checkpoint: "Derive the posterior predictive distribution of Bayesian linear regression (Bishop 3.3.2)."
+  - week: 6
+    theme: "Decision Theory & Linear Regression/Classification Geometry"
+    estimated_hours: 9
+    lessons:
+      - id: "math-201-w06-l1"
+        title: "Statistical Decision Theory, Risk & Bayes Rules"
+        estimated_hours: 3
+        readings:
+          - resource_id: wasserman_aos
+            sections: "Chapter 12: Statistical Decision Theory"
+          - resource_id: bishop_prml
+            sections: "Chapter 1: 1.5 Decision Theory"
+        optional_open_courses:
+          - resource_id: pml_edinburgh
+            optional: true
+            sections: "Week 6: Decision Making under Uncertainty (slides & notes)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Bishop PRML, Chapter 1 decision-theory exercises"
+        checkpoint: "Prove that the Bayes-optimal predictor under squared loss is $\\mathbb{E}[Y|X]$ and under absolute loss is the conditional median."
+      - id: "math-201-w06-l2"
+        title: "Bias-Variance, Linear Regression & Evidence Approximation"
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: "Chapter 3: 3.1-3.2, 3.4-3.5 (Linear Basis Models, Bias-Variance, Evidence Approximation)"
+          - resource_id: wasserman_aos
+            sections: "Chapter 13 (Linear and Logistic Regression)"
+        optional_open_courses:
+          - resource_id: mit_18_650
+            optional: true
+            sections: "Lectures on Generalized Linear Models & Regression"
+        exercises:
+          - type: book_exercise_set
+            ref: "Bishop PRML, Chapter 3 exercises on bias-variance and evidence"
+        checkpoint: "Prove the exact bias-variance decomposition of expected squared prediction error."
+      - id: "math-201-w06-l3"
+        title: "Probabilistic Classification & Laplace Approximation"
+        estimated_hours: 3
+        readings:
+          - resource_id: bishop_prml
+            sections: "Chapter 4: 4.3 Probabilistic Discriminative Models, 4.4-4.5 Laplace Approximation"
+          - resource_id: wasserman_aos
+            sections: "Chapters 14-16 (Multivariate Models overview)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Bishop PRML, Chapter 4 Laplace approximation exercises"
+        checkpoint: "Derive the Gaussian Laplace approximation to a non-Gaussian posterior $p(\\theta|\\mathcal{D})$ around $\\theta_{\\mathrm{MAP}}$."
+  - week: 7
+    theme: "Discrete Entropy, KL Divergence, Mutual Information & AEP"
+    estimated_hours: 9
+    lessons:
+      - id: "math-201-w07-l1"
+        title: "Entropy, Joint/Conditional Entropy & Chain Rules"
+        estimated_hours: 3
+        readings:
+          - resource_id: cover_thomas2
+            sections: "Chapter 1; Chapter 2: 2.1-2.5 (Entropy, Chain Rules)"
+          - resource_id: mackay_itila
+            sections: "Chapters 1-2 (Entropy & Information Content)"
+        optional_open_courses:
+          - resource_id: cambridge_mackay
+            optional: true
+            sections: "Lectures 1-3 (Information Content & Source Coding)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Cover & Thomas 2e, Chapter 2 opening Problems"
+        checkpoint: "Prove the chain rule $H(X_1, \\dots, X_n) = \\sum_i H(X_i | X_1, \\dots, X_{i-1})$ and $H(X|Y) \\le H(X)$."
+      - id: "math-201-w07-l2"
+        title: "KL Divergence, Mutual Information & Data Processing Inequality"
+        estimated_hours: 3
+        readings:
+          - resource_id: cover_thomas2
+            sections: "Chapter 2: 2.6-2.9 (Jensen's Inequality, Log-Sum Inequality, Data Processing, Fano)"
+          - resource_id: bishop_prml
+            sections: "Chapter 1: 1.6 Information Theory"
+        optional_open_courses:
+          - resource_id: cambridge_mackay
+            optional: true
+            sections: "Lectures 4-6 (KL Divergence & Inference)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Cover & Thomas 2e, Chapter 2 Problems on KL and Data Processing"
+        checkpoint: "Prove Gibbs' inequality $D_{KL}(P \\| Q) \\ge 0$ and the Data Processing Inequality for a Markov chain $X \\to Y \\to Z$."
+      - id: "math-201-w07-l3"
+        title: "Asymptotic Equipartition Property (AEP) & Entropy Rates"
+        estimated_hours: 3
+        readings:
+          - resource_id: cover_thomas2
+            sections: "Chapter 3 (AEP & Typical Sets); Chapter 4 (Entropy Rates of Stochastic Processes)"
+          - resource_id: mackay_itila
+            sections: "Chapter 4 (Typicality)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Cover & Thomas 2e, Chapter 3 Problems"
+        checkpoint: "Explain why almost all probability mass of $n$ i.i.d. draws concentrates in a typical set of size $\\approx 2^{nH(X)}$."
+  - week: 8
+    theme: "Differential Entropy, MaxEnt & Modern ML f-Divergences"
+    estimated_hours: 9
+    lessons:
+      - id: "math-201-w08-l1"
+        title: "Differential Entropy & Maximum Entropy Distributions"
+        estimated_hours: 3
+        readings:
+          - resource_id: cover_thomas2
+            sections: "Chapter 8: 8.1-8.6 (Differential Entropy); Chapter 12 (Maximum Entropy)"
+        exercises:
+          - type: book_exercise_set
+            ref: "Cover & Thomas 2e, Chapter 8 and Chapter 12 Problems"
+        checkpoint: "Prove via Lagrange multipliers that $\\mathcal{N}(\\mu, \\Sigma)$ maximizes differential entropy for a fixed covariance matrix."
+      - id: "math-201-w08-l2"
+        title: "Fisher Information, de Bruijn & Cramér-Rao Information Links"
+        estimated_hours: 3
+        readings:
+          - resource_id: cover_thomas2
+            sections: "Chapter 11: 11.4-11.10 (Sanov's Theorem, Chernoff-Stein, Fisher Info & Cramér-Rao)"
+        optional_open_courses:
+          - resource_id: cambridge_mackay
+            optional: true
+            sections: "Selected later lectures connecting Information Theory to Bayesian Inference"
+        exercises:
+          - type: book_exercise_set
+            ref: "Cover & Thomas 2e, Chapter 11 selected Problems"
+        checkpoint: "Connect the local second-order Taylor expansion of $D_{KL}(p_\\theta \\| p_{\\theta + \\delta})$ directly to the Fisher Information Matrix."
+      - id: "math-201-w08-l3"
+        title: "Modern ML f-Divergences, Pinsker & Donsker-Varadhan"
+        estimated_hours: 3
+        readings:
+          - resource_id: polyanskiy_wu
+            sections: "Chapters on f-Divergences (TV, Hellinger, chi-squared, KL), Pinsker's inequality, and Donsker-Varadhan variational representation"
+        exercises:
+          - type: self_check_derivation
+            ref: "Prove the Donsker-Varadhan variational form of $D_{KL}(P \\| Q)$ and state Pinsker's inequality $\\mathrm{TV}(P,Q) \\le \\sqrt{\\frac{1}{2}D_{KL}(P\\|Q)}$."
+        checkpoint: "Show how the variational form of $f$-divergences directly motivates $f$-GANs and mutual-information neural estimators."
+capstone:
+  title: "Gaussian, Exponential-Family & Divergence Proofbook"
+  deliverable: "A single handwritten document deriving MVN marginal/conditional/Bayes rules, log-partition cumulants, Laplace approximation, Gibbs' inequality, Donsker-Varadhan, and MaxEnt Gaussian."
