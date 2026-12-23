@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Reton2/self-study/schemas/course.schema.json",
+  "title": "Self-Study Course",
+  "description": "Schema for courses/*.yaml files within a program folder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slug",
+    "title",
+    "track",
+    "tier",
+    "plan",
+    "level",
+    "duration_weeks",
+    "weekly_hours",
+    "total_hours",
+    "motivation",
+    "aims",
+    "learning_outcomes",
+    "weeks",
+    "capstone"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "track": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "plan": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "type": "string",
+      "minLength": 1
+    },
+    "duration_weeks": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "weekly_hours": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "total_hours": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "prerequisites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "prerequisite_skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "motivation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aims": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "learning_outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "primary_resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resourceRef"
+      }
+    },
+    "supplementary_resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resourceRef"
+      }
+    },
+    "optional_open_courses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/optionalResourceRef"
+      }
+    },
+    "weeks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["week", "theme", "estimated_hours"],
+        "anyOf": [
+          { "required": ["lessons"] },
+          { "required": ["objectives"] }
+        ],
+        "properties": {
+          "week": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "theme": {
+            "type": "string",
+            "minLength": 1
+          },
+          "estimated_hours": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "lessons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/lesson"
+            }
+          },
+          "objectives": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/lesson"
+            }
+          }
+        }
+      }
+    },
+    "capstone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "deliverable"],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deliverable": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "resourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource_id", "focus"],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "focus": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "optionalResourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resource_id", "optional", "focus"],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "focus": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "checkpoint"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "estimated_hours": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "readings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["resource_id", "sections"],
+            "properties": {
+              "resource_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sections": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "exercises": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "ref"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ref": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "source"],
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "optional": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "optional_open_courses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["resource_id", "optional", "sections"],
+            "properties": {
+              "resource_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "optional": {
+                "type": "boolean"
+              },
+              "sections": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "checkpoint": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
